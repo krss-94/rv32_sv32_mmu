@@ -70,13 +70,21 @@ def rows(repo):
     out.append(("Random lockstep vs Spike, BRAM core A/C/ablation", v, "bram/seed_10*.log", s))
 
     def fus():
-        p = R("bram", "lockstep_fusion", "rand_fus", "rand_summary.json")
+        import re
+        p = R("bram", "lockstep_fusion", "fus_5x1000.log")
         if not os.path.exists(p):
             return "not measured", "MISSING"
-        d = json.load(open(p))["summary"]; f = json.load(open(p))["failures"]
-        return f"{d['PASS']}/{d['programs']} programs PASS, failures={len(f)}", "OK" if d["PASS"] == d["programs"] and not f else "MISMATCH"
+        t = open(p).read()
+        seeds = re.findall(r"^seed (\d+): programs=(\d+) PASS=(\d+) DIV=(\d+) GENFAIL=(\d+)", t, re.M)
+        m = re.search(r"^programs=(\d+) PASS=(\d+) DIV=(\d+) GENFAIL=(\d+)", t, re.M)
+        if not m or len(seeds) != 5:
+            return "not measured", "MISSING"
+        n, ps, dv, gf = map(int, m.groups())
+        ok = (n == ps == 5000 and dv == 0 and gf == 0 and
+              all(int(x[1]) == int(x[2]) == 1000 and int(x[3]) == 0 and int(x[4]) == 0 for x in seeds))
+        return f"{ps}/{n} programs PASS (seeds 101-105 x 1000), DIV={dv}, GENFAIL={gf}", "OK" if ok else "MISMATCH"
     v, s = fus()
-    out.append(("Random lockstep, BRAM core, fusion cfgs B/D/X/Y", v, "bram/lockstep_fusion/rand_fus/rand_summary.json", s))
+    out.append(("Random lockstep, BRAM core, fusion cfgs B/D/X/Y", v, "bram/lockstep_fusion/fus_5x1000.log", s))
 
     def vivsweep():
         p = R("sweep", "sweep_vivado.csv")
