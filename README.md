@@ -14,7 +14,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 |---|---|---|
 | Random lockstep vs Spike, fusion configs B/D/X/Y, after the Finding 1 fix | seeds 101-105 x 1000 programs (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/b11c_wrapup.md, b11b_f1/ |
 | Random lockstep vs Spike, BRAM core, configs A/C/ablation | seeds 101-105 x 1000, PASS=1000 DIV=0 GENFAIL=0 per seed | docs/results/b13d_bram.md, bram/seed_10*.log |
-| Lockstep, BRAM core, fusion configs B/D/X/Y | 100 programs, PASS=100, DIV=0, 6,856,728 Spike-side events (smaller than the 5 x 1000 runs) | docs/results/bram/lockstep_fusion/rand_fus/rand_summary.json |
+| Lockstep, BRAM core, fusion configs B/D/X/Y | seeds 101-105 x 1000 (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/bram/lockstep_fusion/fus_5x1000.log |
 | Directed suite vs Spike (patched core) | 50/50 PASS (+ MPRV 2/2 on BRAM core, session log only) | b11c_wrapup.md, b13d_bram.md |
 | Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
 | Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
@@ -69,7 +69,7 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 
 ## Honest limitations
 
-- **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. The BRAM-core fusion lockstep is 100 programs, not 5 x 1000. Baseline paging work ran with FUSION_EN=0 (D3).
+- **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. Baseline paging work ran with FUSION_EN=0 (D3).
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
 - SVA is simulation-only. CI (GitHub Actions run 48247428375, 2026-12-09, docs/results/ci_run.txt): `verify` (lint, pytest, sim, sva, formal, cov) and `mutants` jobs passed on a fresh checkout.
 - Vivado: single seed, 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.

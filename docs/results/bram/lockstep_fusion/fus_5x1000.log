@@ -1,0 +1,14 @@
+nohup: ignoring input
+== sim B_fusion_only: /tmp/ls_fus5/core_B_fusion_only/ls_B_fusion_only md5 b87681f95107bdaec6f6fc9830a76eed
+== sim D_proposed: /tmp/ls_fus5/core_D_proposed/ls_D_proposed md5 55c24573f93ded10339ce5f5737fec1e
+== sim X_fusion_isol_br: /tmp/ls_fus5/core_X_fusion_isol_br/ls_X_fusion_isol_br md5 91bf25ef15f3bf16db1d18388b097669
+== sim Y_fusion_br: /tmp/ls_fus5/core_Y_fusion_br/ls_Y_fusion_br md5 cf139255e0736f83ee58db5e56cb67d8
+seed 101: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (1826s)
+seed 102: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (3557s)
+seed 103: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (5138s)
+seed 104: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (6640s)
+seed 105: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (8183s)
+
+=== RANDOM LOCKSTEP SUMMARY ===
+programs=5000 PASS=5000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=343206698
+page-fault/ecall traps taken (Spike side), by cause: 2:14547, 8:2203, 9:23985, 12:31365, 13:152877, 15:103904
