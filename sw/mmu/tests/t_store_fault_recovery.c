@@ -42,3 +42,4 @@ void s_main(void) {
     W32(TV(6)) = 0x999u; CHECK(W32(DP(6)) == 0x999u && tl_n == 0);
     T_DONE("t_store_fault_recovery");
 }
+// SPDX-License-Identifier: Apache-2.0

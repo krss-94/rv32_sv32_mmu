@@ -20,3 +20,4 @@ void s_main(void) {
     CHECK(*pte_l0(TV(2)) == PTE_OF(DP(0), PTE_U | PTE_R | PTE_D | PTE_V));
     T_DONE("t_ad_fault_load");
 }
+// SPDX-License-Identifier: Apache-2.0

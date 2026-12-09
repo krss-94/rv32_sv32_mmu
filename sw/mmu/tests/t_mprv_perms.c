@@ -26,3 +26,4 @@ void s_main(void) {
     csr_sstatus_clr(SSTATUS_SUM | SSTATUS_MXR);
     T_DONE("t_mprv_perms");
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -16,3 +16,4 @@ echo "$W: BMC(depth $D): ${b:-NO_RESULT} | PDR: ${p:-NO_RESULT}"
 case "${b:-}" in *"asserted in frame"*) exit 1;; "") exit 3;; esac
 case "${p:-}" in *DISPROVED*|*"was asserted"*) exit 1;; esac
 exit 0
+# SPDX-License-Identifier: Apache-2.0

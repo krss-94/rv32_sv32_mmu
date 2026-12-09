@@ -24,3 +24,4 @@ for _ in range(n_ops):
     lines.append("%x %x %x %x %x %x %x %x %x %x %x %x %x %x" % (op, vpn, asid, ppn, sup, flags, idx, va_v, as_v, eh, ei, ep, es, ef))
 open(out, "w").write("\n".join(lines) + "\n")
 print(f"vectors seed={seed} entries={entries} ops={n_ops} lookups={looks} hits={hits}")
+# SPDX-License-Identifier: Apache-2.0

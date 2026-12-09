@@ -225,3 +225,4 @@ def main():
     sys.exit(1 if any(c['FAIL'] or c['XPASS'] for c in out['summary'].values()) else 0)
 
 if __name__ == '__main__': main()
+# SPDX-License-Identifier: Apache-2.0

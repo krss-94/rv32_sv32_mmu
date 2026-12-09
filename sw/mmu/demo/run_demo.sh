@@ -27,3 +27,4 @@ grep -q '^PASS demo_demand_paging' $O/spike.uart || { echo "FAIL: no PASS on Spi
 grep -q '^PASS demo_demand_paging' $O/rtl.uart || { echo "FAIL: no PASS on RTL"; tail -5 $O/rtl.uart; exit 1; }
 cmp $O/spike.uart $O/rtl.uart || { diff $O/spike.uart $O/rtl.uart | head; echo "FAIL: logs differ"; exit 1; }
 echo "=== DEMO PASS: Spike and RTL logs identical ($(wc -l < $O/rtl.uart) lines) ==="
+# SPDX-License-Identifier: Apache-2.0

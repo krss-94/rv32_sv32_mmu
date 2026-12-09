@@ -35,3 +35,4 @@ void s_main(void) {
     CHECK(good == 24 && W32(DP(1)) == 0x21);
     T_DONE("t_back_to_back_faults");
 }
+// SPDX-License-Identifier: Apache-2.0

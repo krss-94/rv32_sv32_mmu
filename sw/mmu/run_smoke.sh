@@ -21,3 +21,4 @@ for elf in $B/t_*.elf; do t=$(basename $elf .elf); ok=1; msg=""
   else F=$((F+1)); echo "FAIL $t$msg"; diff $O/$t.snorm $O/$t.rnorm | head -6; fi
 done
 echo "=== SMOKE PASS=$P FAIL=$F ==="; [ $F = 0 ]
+# SPDX-License-Identifier: Apache-2.0

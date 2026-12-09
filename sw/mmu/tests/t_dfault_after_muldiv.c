@@ -35,3 +35,4 @@ void s_main(void) {
     }
     T_DONE("t_dfault_after_muldiv");
 }
+// SPDX-License-Identifier: Apache-2.0

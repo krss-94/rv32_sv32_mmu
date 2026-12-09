@@ -155,3 +155,4 @@ def main():
     vsc.write_coverage_db(prefix + ".xml", fmt="xml")
 
 main()
+# SPDX-License-Identifier: Apache-2.0

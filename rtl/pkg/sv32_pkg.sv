@@ -51,3 +51,4 @@ package sv32_pkg;
 endpackage
 // verilator lint_on UNUSEDSIGNAL
 // verilator lint_on UNUSEDPARAM
+// SPDX-License-Identifier: Apache-2.0

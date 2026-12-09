@@ -37,3 +37,4 @@ module arb_formal (input logic clk, input logic rst_n, input logic req_i, input 
     c_both_u:    assert (!(grant_valid && req_i && req_d));
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

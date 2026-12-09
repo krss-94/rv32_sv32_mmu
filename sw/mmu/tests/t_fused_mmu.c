@@ -78,3 +78,4 @@ void s_main(void) {
       CHECK(at_a2 == TV(7) + 4 && at_a1 == 4); }                        /* the ADD (first of the pair) retired before the fetch fault */
     T_DONE("t_fused_mmu");
 }
+// SPDX-License-Identifier: Apache-2.0

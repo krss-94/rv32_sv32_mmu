@@ -26,3 +26,4 @@ void s_main(void) {
     CHECK(probe(0, TV(0)) == 0 && pr_val == 0x77 && probe(2, CV) == 0);
     T_DONE("t_invalid_l1");
 }
+// SPDX-License-Identifier: Apache-2.0

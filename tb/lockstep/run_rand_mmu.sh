@@ -20,3 +20,4 @@ done
 f1=(); [ "${FINDING1:-0}" = 1 ] && f1=(--finding1)
 exec python3 -I "$REPO/tb/lockstep/rand_prog.py" run --spike "$SPIKE" --cc "$CC" --objcopy "$OBJCOPY" --objdump "$OBJDUMP" --work "${RWORK:-/tmp/rand_mmu}" \
   --seeds ${SEEDS:-101 102 103 104 105} --n "${N:-1000}" "${f1[@]}" "${sims[@]}" "$@"
+# SPDX-License-Identifier: Apache-2.0

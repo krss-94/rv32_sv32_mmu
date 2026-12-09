@@ -126,3 +126,4 @@ def check(prog, emit, allow_f1=None):
                 if ev[2] & RP.SSTATUS_MXR: w.mxr = 0
         if len(w.viol) >= 8: break
     return w.viol
+# SPDX-License-Identifier: Apache-2.0

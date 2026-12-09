@@ -68,3 +68,4 @@ async def random_vs_reference(dut):
             drive_idle(dut)
     dut._log.info(f"TLB_RANDOM seed={SEED} entries={N} ops={OPS} lookups={lookups} hits={hits} mismatches={mism}")
     assert mism == 0
+# SPDX-License-Identifier: Apache-2.0

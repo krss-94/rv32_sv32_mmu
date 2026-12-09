@@ -56,3 +56,4 @@ module tb_ptw #(parameter string MEM = "mem.txt", parameter string VEC = "vec.tx
     $finish;
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

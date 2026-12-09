@@ -20,3 +20,4 @@ for p in cocotb pyuvm pyvsc; do
     && echo "PY_${p^^}=\"$v\"" >> "$out" || echo "PY_${p^^}=\"MISSING\"" >> "$out"
 done
 cat "$out"
+# SPDX-License-Identifier: Apache-2.0

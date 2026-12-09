@@ -22,3 +22,4 @@ with open(os.path.join(outdir, "vec.txt"), "w") as f:
         dist["OK-L%d" % r.level if r.ok else r.reason] += 1
         f.write("%x %x %x %x %x %x %x %x %x\n" % (va, acc, s, sum_, mxr, int(not r.ok), r.cause, r.pa if r.ok else 0, r.reads))
 print("seed=%d n=%d" % (seed, n), dict(sorted(dist.items())))
+# SPDX-License-Identifier: Apache-2.0

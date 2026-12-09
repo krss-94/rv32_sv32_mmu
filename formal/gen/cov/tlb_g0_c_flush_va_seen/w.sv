@@ -73,3 +73,4 @@ module tlb_formal (input logic clk, input logic rst_n,
     if (p_valid && p_hit && p_sf && p_sf_va && p_sf_as && p_va_m && p_as_eq) c_flush_both_seen: assume (1'b1);
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

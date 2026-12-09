@@ -21,3 +21,4 @@ s_trap_entry:
     addi  sp, sp, 64
     csrrw sp, sscratch, sp         /* user sp back, sscratch re-armed */
     sret
+// SPDX-License-Identifier: Apache-2.0

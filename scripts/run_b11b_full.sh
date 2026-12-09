@@ -15,3 +15,4 @@ for s in $SEEDS; do
 done
 wait "${pids[@]}"
 echo "=== B11b FULL SUMMARY ==="; grep -H -E "^seed |^programs=|group \[|exit=" "$OUT"/seed_*.log
+# SPDX-License-Identifier: Apache-2.0

@@ -30,3 +30,4 @@ void m_fatal(uint32_t mcause, uint32_t mepc, uint32_t mtval) {
     uart_puts(" mtval="); uart_puthex(mtval); uart_putc('\n');
     test_done("m-mode-trap", 0);
 }
+// SPDX-License-Identifier: Apache-2.0

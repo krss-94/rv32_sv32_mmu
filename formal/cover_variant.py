@@ -52,3 +52,4 @@ if __name__ == "__main__":
     elif sys.argv[2] == "--list-asserts": print("\n".join(alabels(src)))
     elif sys.argv[2] == "--keep": open(sys.argv[4], "w").write(keep_assert(src, sys.argv[3]))
     else: open(sys.argv[2], "w").write(variant(src, sys.argv[3]))
+# SPDX-License-Identifier: Apache-2.0

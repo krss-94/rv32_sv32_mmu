@@ -17,3 +17,4 @@ for t in "$@"; do ok=1; msg=""
   if [ $ok = 1 ]; then P=$((P+1)); echo "PASS $t"; else F=$((F+1)); echo "FAIL $t$msg"; diff $O/$t.snorm $O/$t.rnorm | head -4; fi
 done
 echo "=== RTL-vs-SPIKE PASS=$P FAIL=$F ==="; [ $F = 0 ]
+# SPDX-License-Identifier: Apache-2.0

@@ -43,3 +43,4 @@ void s_main(void) {
     CHECK(callv2(CV + 0xfb8, 0, 0, &o1) == exp && tl_nfault == 0);
     T_DONE("t_ptw_during_muldiv_stall");
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -101,3 +101,4 @@ void s_main(void) {
     tl_fix = 0;
     T_DONE("t_fused_mmu2");
 }
+// SPDX-License-Identifier: Apache-2.0

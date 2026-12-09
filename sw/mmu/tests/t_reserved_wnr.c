@@ -21,3 +21,4 @@ void s_main(void) {
     }
     T_DONE("t_reserved_wnr");
 }
+// SPDX-License-Identifier: Apache-2.0

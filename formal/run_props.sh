@@ -27,3 +27,4 @@ for l in $labs; do
   case "$r" in *"No output asserted"*) echo "PROP_HOLDS   $ARB/$l  (BMC $D)";; *"asserted in frame"*) echo "PROP_FAILS   $ARB/$l  (${r##*frame })"; fail=1;; *) echo "PROP_NO_RESULT $ARB/$l"; fail=1;; esac
 done
 exit $fail
+# SPDX-License-Identifier: Apache-2.0

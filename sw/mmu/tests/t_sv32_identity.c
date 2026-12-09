@@ -13,3 +13,4 @@ void s_main(void) {
     CHECK(tl_nfault == 0);
     T_DONE("t_sv32_identity");
 }
+// SPDX-License-Identifier: Apache-2.0

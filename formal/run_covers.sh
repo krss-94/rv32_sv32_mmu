@@ -58,3 +58,4 @@ case "${COVERS:-all}" in
            for l in $(python3 cover_variant.py gen/sv32_mmu_top.sv --list); do cat gen/cov/out_top_$l.txt; done
            grep -q -E "UNREACHED|MODEL_ERROR" gen/cov/out_top_*.txt && fail=1;; esac
 exit $fail
+# SPDX-License-Identifier: Apache-2.0

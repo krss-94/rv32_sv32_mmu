@@ -34,3 +34,4 @@ module perm_formal (
     c_mxr_use:   cover (acc == 0 && !r && x && mxr && ok);
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

@@ -14,3 +14,4 @@ void s_main(void) {
     CHECK(W32(TV(0)) == 0x200 && W32(TV(1)) == 0x201 && callv(CV, 0, 0) == 0xB);
     T_DONE("t_sfence_all");
 }
+// SPDX-License-Identifier: Apache-2.0

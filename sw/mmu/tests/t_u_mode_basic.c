@@ -31,3 +31,4 @@ void s_main(void) {
     }
     T_DONE("t_u_mode_basic");
 }
+// SPDX-License-Identifier: Apache-2.0

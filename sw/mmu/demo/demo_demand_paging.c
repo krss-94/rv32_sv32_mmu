@@ -96,3 +96,4 @@ void s_main(void) {
     ok &= demand_faults == NPAGES && pages_mapped == NPAGES;
     test_done("demo_demand_paging", ok);
 }
+// SPDX-License-Identifier: Apache-2.0

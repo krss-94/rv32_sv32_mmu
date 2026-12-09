@@ -17,3 +17,4 @@ void s_main(void) {
     CHECK(probe(0, TV(0)) == 0 && pr_val == 0x77);
     T_DONE("t_nonleaf_adu_bits");
 }
+// SPDX-License-Identifier: Apache-2.0

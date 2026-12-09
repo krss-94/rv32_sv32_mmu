@@ -54,3 +54,4 @@ module mmu_top_formal (
   always @* if (!pend_q) assume (!mem_rvalid);
   always @* if (pend_q && lc >= 2'd2) assume (mem_rvalid);
 endmodule
+// SPDX-License-Identifier: Apache-2.0

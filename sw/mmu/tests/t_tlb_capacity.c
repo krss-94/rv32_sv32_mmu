@@ -23,3 +23,4 @@ void s_main(void) {
     sfence_all(); CHECK(W32(TV(0)) == 0x6005);
     T_DONE("t_tlb_capacity");
 }
+// SPDX-License-Identifier: Apache-2.0

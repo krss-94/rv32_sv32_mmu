@@ -24,3 +24,4 @@ void s_main(void) {
     CHECK(probe(1, TV(1)) == 15 && W32(DP(1)) == 0x101);
     T_DONE("t_stale_tlb_without_sfence");
 }
+// SPDX-License-Identifier: Apache-2.0

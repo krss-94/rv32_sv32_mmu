@@ -27,3 +27,4 @@ void s_main(void) {
     CHECK(callv2(CV, 0, s0, &o1) == 0x10 && csr_satp_r() == s0 && tl_nfault == 0);
     T_DONE("t_satp_write_then_fetch");
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -20,3 +20,4 @@ for t in ("line", "branch", "toggle"):
 if want_list:
     for t in miss:
         for k in sorted(miss[t]): print("MISS", t, k[0], "line", k[1], k[4], k[5])
+# SPDX-License-Identifier: Apache-2.0

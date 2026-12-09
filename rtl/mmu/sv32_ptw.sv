@@ -127,3 +127,4 @@ module sv32_ptw #(
   assign resp_vpn    = va_q[31:12];
   assign resp_nreads = nreads;
 endmodule
+// SPDX-License-Identifier: Apache-2.0

@@ -22,3 +22,4 @@ void s_main(void) {
     CHECK(u_cause == 8 && W32(DP(2)) == 0x1234);
     T_DONE("t_ad_fault_store");
 }
+// SPDX-License-Identifier: Apache-2.0

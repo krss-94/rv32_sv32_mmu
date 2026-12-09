@@ -20,3 +20,4 @@ void s_main(void) {
     CHECK(W32(DP(4)) == 0xC000u + 0x11u * 4);
     T_DONE("t_sv32_superpage_4m");
 }
+// SPDX-License-Identifier: Apache-2.0

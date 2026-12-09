@@ -21,3 +21,4 @@ void s_main(void) {
     CHECK(callv(CV + 0x1000, 0, 0) == 0xA);
     T_DONE("t_sfence_va");
 }
+// SPDX-License-Identifier: Apache-2.0

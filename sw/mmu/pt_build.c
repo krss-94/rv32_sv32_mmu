@@ -54,3 +54,4 @@ void enable_paging(uint32_t asid) {
     uint32_t satp = (1u << 31) | ((asid & 0x1ffu) << 22) | (root_pa() >> 12);
     __asm__ volatile("csrw satp, %0\n\tsfence.vma zero, zero" :: "r"(satp) : "memory");
 }
+// SPDX-License-Identifier: Apache-2.0

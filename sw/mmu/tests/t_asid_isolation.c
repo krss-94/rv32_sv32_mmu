@@ -34,3 +34,4 @@ void s_main(void) {
     CHECK(W32(TV(1)) == 0xC2);
     T_DONE("t_asid_isolation");
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -578,3 +578,4 @@ def main():
     sys.exit({'run': cmd_run, 'repro': cmd_repro, 'runasm': cmd_runasm, 'gen': cmd_gen, 'check': cmd_check}[a.cmd](a))
 
 if __name__ == '__main__': main()
+# SPDX-License-Identifier: Apache-2.0

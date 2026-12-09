@@ -23,3 +23,4 @@ uint32_t m_svc_c(uint32_t op, uint32_t a, uint32_t b, uint32_t c) {
     m_in_svc = 0;
     return v;
 }
+// SPDX-License-Identifier: Apache-2.0

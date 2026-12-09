@@ -19,3 +19,4 @@ void s_main(void) {
     CHECK(probe(1, SV(0) + off) == 0 && W32(DP(1)) == (0x5a5a0000u ^ (SV(0) + off)));
     T_DONE("t_ad_super");
 }
+// SPDX-License-Identifier: Apache-2.0

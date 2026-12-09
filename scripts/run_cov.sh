@@ -32,3 +32,4 @@ echo "== functional coverage (pyvsc) =="
 python3 $R/tb/cov/mmu_cov.py $B/functional $TR | grep -v '^cg.typename' | tee $B/functional.txt
 echo "== Verilator coverage (RTL only, merged over all runs) =="
 python3 $R/tb/cov/vl_cov_summary.py --list $DAT | tee $B/verilator.txt | grep -v '^MISS'
+# SPDX-License-Identifier: Apache-2.0

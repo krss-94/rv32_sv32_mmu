@@ -68,3 +68,4 @@ else res sby MISSING; fi
 if command -v mcy >/dev/null; then mcy --help >/dev/null 2>&1 && res mcy PASS || res mcy FAIL; else res mcy MISSING; fi
 command -v spike >/dev/null && res spike PASS || res spike MISSING
 command -v riscv32-unknown-elf-gcc >/dev/null && res riscv-gcc PASS || res riscv-gcc MISSING
+# SPDX-License-Identifier: Apache-2.0

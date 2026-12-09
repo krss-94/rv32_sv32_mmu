@@ -22,3 +22,4 @@ mutant() { # name tb top sed-expr
 mutant mut_i_cause tb/mmu/tb_mmu_top.sv tb_mmu_top 's/: CAUSE_INSTR_PF;/: 4'"'"'d13;/'
 mutant mut_d_bypass tb/mmu/tb_mmu_d4.sv tb_mmu_d4 's/: d_va;$/: {d_va[31:12], 12'"'"'d0};/'
 echo "SVA: clean runs PASS, 2/2 planted mutants caught"
+# SPDX-License-Identifier: Apache-2.0

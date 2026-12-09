@@ -316,3 +316,4 @@ module sv32_mmu_top #(
   end
 `endif
 endmodule
+// SPDX-License-Identifier: Apache-2.0

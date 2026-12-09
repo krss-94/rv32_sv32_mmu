@@ -22,3 +22,4 @@ void s_main(void) {
     CHECK(W32(SV(4) + (DP(0) - RAM_BASE)) == 0x0123u && tl_n == 0);
     T_DONE("t_sv32_super_misaligned_fault");
 }
+// SPDX-License-Identifier: Apache-2.0

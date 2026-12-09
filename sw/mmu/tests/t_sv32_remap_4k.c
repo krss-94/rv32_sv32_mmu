@@ -18,3 +18,4 @@ void s_main(void) {
     CHECK(tl_n == 0);
     T_DONE("t_sv32_remap_4k");
 }
+// SPDX-License-Identifier: Apache-2.0

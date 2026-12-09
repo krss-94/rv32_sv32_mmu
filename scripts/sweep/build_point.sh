@@ -35,3 +35,4 @@ verilator --cc $MMU ../rtl/alu.sv ../rtl/imm_gen.sv ../rtl/regfile.sv ../rtl/reg
 fi
 CCACHE_DISABLE=1 make -C $OBJ -f Vcore_top_pipelined.mk "$BIN" LINK=g++ > $OBJ.mklog 2>&1 || { tail -5 $OBJ.mklog; echo "make incomplete (rerun to resume)"; exit 2; }
 md5sum "$BIN"
+# SPDX-License-Identifier: Apache-2.0

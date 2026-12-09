@@ -88,3 +88,4 @@ module ptw_formal (input logic clk, input logic rst_n,
     if (!init && resp_valid && resp_fault && resp_nreads == 2'd2) c_fault_l0: cover (1);
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

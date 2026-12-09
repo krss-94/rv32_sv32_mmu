@@ -14,3 +14,4 @@ void s_main(void) {
     ok = ok && *q == 7 && trap_count == 2;
     test_done("t_smoke_demand", ok);
 }
+// SPDX-License-Identifier: Apache-2.0

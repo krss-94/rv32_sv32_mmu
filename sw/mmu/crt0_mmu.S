@@ -113,3 +113,4 @@ m_unexpected:                       /* unexpected M-mode trap: report and stop *
     la    sp, __stack_top
     call  m_fatal
 3:  j     3b
+// SPDX-License-Identifier: Apache-2.0

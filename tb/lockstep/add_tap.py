@@ -32,3 +32,4 @@ b = 'top->clk = 1; top->eval();  // commit\n'
 assert s.count(a) == 1 and s.count(b) == 1, 'testbench anchors not found'
 s = s.replace(a, a + pre).replace(b, b + post)
 open(p, 'w').write(s)
+# SPDX-License-Identifier: Apache-2.0

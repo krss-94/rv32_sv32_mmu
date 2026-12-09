@@ -100,3 +100,4 @@ def translate(va: int, acc: int, priv: int, satp: int, read_word: Callable[[int]
             return Result(False, cause=cause, level=0, reads=reads, reason="nonleaf-at-L0")
         a = ((pte >> 10) & 0x3FFFFF) << PAGE
     raise AssertionError("unreachable")
+# SPDX-License-Identifier: Apache-2.0

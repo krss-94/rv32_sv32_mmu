@@ -18,3 +18,4 @@ void s_main(void) {
     ok = ok && trap_count == 0;
     test_done("t_smoke_paging", ok);
 }
+// SPDX-License-Identifier: Apache-2.0

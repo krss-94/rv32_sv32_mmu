@@ -36,3 +36,4 @@ void s_main(void) {
     CHECK(tl_nfault == 1 && tl_log[0].cause == 12 && tl_log[0].tval == CV + 0x1000 && tl_log[0].epc == CV + 0x1000);
     T_DONE("t_ifetch_fault_recovery");
 }
+// SPDX-License-Identifier: Apache-2.0

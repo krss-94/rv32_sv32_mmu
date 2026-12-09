@@ -15,3 +15,4 @@ void s_main(void) {
     ok = ok && sp1 == sp0 && ss1 == ss0 && sp0 != ss0;         /* sp preserved, sscratch re-armed, the two stacks differ */
     test_done("t_smoke_boot", ok);
 }
+// SPDX-License-Identifier: Apache-2.0

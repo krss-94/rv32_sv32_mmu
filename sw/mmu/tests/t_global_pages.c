@@ -24,3 +24,4 @@ void s_main(void) {
     CHECK(W32(TV(0)) == 0xA3 && W32(TV(1)) == 0xA2);
     T_DONE("t_global_pages");
 }
+// SPDX-License-Identifier: Apache-2.0

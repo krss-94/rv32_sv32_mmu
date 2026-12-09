@@ -45,3 +45,4 @@ for pt in a.points.split(","):
                 row = dict(I=I, D=D, map="4M" if m else "4K", kernel=name, kn=kn, status="FAILED")
             row["map"] = "4M" if m else "4K"; w.writerow(row); fo.flush()
 print("complete", time.time() - t0)
+# SPDX-License-Identifier: Apache-2.0

@@ -8,3 +8,4 @@ for t in $ts; do
   if [ "$((x31))" = "$((0x600d))" ]; then P=$((P+1)); echo "PASS $t"; else F=$((F+1)); echo "FAIL $t x31=$x31 x30(first failing line, valid only on FAIL)=$x30"; fi
 done
 echo "=== SPIKE PASS=$P FAIL=$F ==="
+# SPDX-License-Identifier: Apache-2.0

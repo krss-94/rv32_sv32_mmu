@@ -32,3 +32,4 @@ void s_main(void) {
     CHECK(tl_n == 0);                                                 /* TV(0)+0xffc is still inside the mapped page */
     T_DONE("t_stval_offsets");
 }
+// SPDX-License-Identifier: Apache-2.0

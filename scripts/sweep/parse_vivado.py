@@ -20,3 +20,4 @@ w = csv.DictWriter(open(out, "w", newline=""), list(rows[0].keys()) if rows else
 have = {(r["I"], r["D"]) for r in rows}
 miss = [f"{i}x{d}" for i in (2, 4, 8) for d in (2, 4, 8, 16) if (str(i), str(d)) not in have]
 print(len(rows), "mmu runs;", "missing design points:", ",".join(miss) or "none")
+# SPDX-License-Identifier: Apache-2.0

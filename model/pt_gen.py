@@ -96,3 +96,4 @@ class PageTables:
             return (base | self.rng.getrandbits(12)) & 0xFFFFFFFF if self.rng.random() < 0.5 \
                 else (base | (self.rng.getrandbits(10) << 12 if base & 0xFFC00000 == base else 0) | self.rng.getrandbits(12))
         return self.rng.getrandbits(32)
+# SPDX-License-Identifier: Apache-2.0

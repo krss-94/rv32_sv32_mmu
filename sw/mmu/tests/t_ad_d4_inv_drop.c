@@ -17,3 +17,4 @@ void s_main(void) {
     sfence_all();
     T_DONE("t_ad_d4_inv_drop");
 }
+// SPDX-License-Identifier: Apache-2.0

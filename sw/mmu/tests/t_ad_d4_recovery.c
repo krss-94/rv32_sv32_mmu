@@ -38,3 +38,4 @@ void s_main(void) {
     }
     T_DONE("t_ad_d4_recovery");
 }
+// SPDX-License-Identifier: Apache-2.0

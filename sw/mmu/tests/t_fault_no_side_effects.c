@@ -35,3 +35,4 @@ void s_main(void) {
     CHECK(sn[0] == lk);                                           /* jalr itself retired: ra = pc+4 */
     T_DONE("t_fault_no_side_effects");
 }
+// SPDX-License-Identifier: Apache-2.0

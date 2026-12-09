@@ -23,3 +23,4 @@ void s_main(void) {
     sw(1, 2); CHECK(W32(TV(0)) == 0x202);
     T_DONE("t_sfence_va_asid");
 }
+// SPDX-License-Identifier: Apache-2.0

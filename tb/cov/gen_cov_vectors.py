@@ -42,3 +42,4 @@ with open(os.path.join(outdir, "ivec.txt"), "w") as fi, open(os.path.join(outdir
         cnt[side][int(not r.ok)] += 1
         (fi if side == "i" else fd).write(line)
 print("seed=%d ok/fault  I=%s  D=%s  supers=%d leaf4k=%d" % (seed, cnt["i"], cnt["d"], len(sup), len(k4)))
+# SPDX-License-Identifier: Apache-2.0

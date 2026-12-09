@@ -24,3 +24,4 @@ void s_main(void) {
     CHECK(W32(TV(0)) == 0xB2u + 2u && tl_nfault == 0);
     T_DONE("t_satp_bare_off");
 }
+// SPDX-License-Identifier: Apache-2.0

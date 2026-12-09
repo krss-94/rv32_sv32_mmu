@@ -35,3 +35,4 @@ void s_main(void) {
     csr_sstatus_clr(SSTATUS_MXR | SSTATUS_SUM);
     T_DONE("t_mxr_on_off");
 }
+// SPDX-License-Identifier: Apache-2.0

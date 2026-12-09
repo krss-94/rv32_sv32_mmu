@@ -24,3 +24,4 @@ for c in $CONFIGS; do
   sims+=(--sim "$c=$WORK/core_$c/ls_$c")
 done
 exec python3 -I "$REPO/tb/lockstep/lockstep.py" --spike "$SPIKE" --sw "$REPO/sw/mmu" --json "${JSON:-$WORK/lockstep_summary.json}" "${sims[@]}" "$@"
+# SPDX-License-Identifier: Apache-2.0

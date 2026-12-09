@@ -37,3 +37,4 @@ module arb_formal (input logic clk, input logic rst_n, input logic req_i, input 
     c_both:    assume (1'b1);
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

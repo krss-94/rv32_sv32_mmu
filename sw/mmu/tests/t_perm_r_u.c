@@ -7,3 +7,4 @@ void s_main(void) {
     CHECK(bad == 0);
     T_DONE("t_perm_r_u");
 }
+// SPDX-License-Identifier: Apache-2.0

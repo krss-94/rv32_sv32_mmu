@@ -30,3 +30,4 @@ void s_main(void) {
     CHECK(run_u(U_NOP, 6, 0) == 6 && u_cause == 8);
     T_DONE("t_ecall_paging");
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -97,3 +97,4 @@ extern uint32_t snap[12];
 void snap_frame(void);                                                 /* copy the S trap frame (ra,t0..t2,a0..a7) into snap[] */
 #define SNAP_A(n) snap[4 + (n)]                                        /* saved a<n> at trap time */
 #endif
+// SPDX-License-Identifier: Apache-2.0

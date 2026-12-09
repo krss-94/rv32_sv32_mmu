@@ -14,3 +14,4 @@ static inline uint32_t rp_sstatus(void)       { uint32_t v; __asm__ volatile("cs
 static inline void rp_sstatus_set(uint32_t m) { __asm__ volatile("csrs sstatus, %0" :: "r"(m) : "memory"); }
 #endif
 #endif
+// SPDX-License-Identifier: Apache-2.0

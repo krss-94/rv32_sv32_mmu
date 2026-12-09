@@ -39,3 +39,4 @@ void s_main(void) {
     CHECK(W32(TV(0)) == 0x42 && callv(CV, 0, 0) == 0xA && tl_nfault == 0);
     T_DONE("t_nested_fault_in_handler");
 }
+// SPDX-License-Identifier: Apache-2.0

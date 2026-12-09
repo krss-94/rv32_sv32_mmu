@@ -11,3 +11,4 @@ module tlb_struct_formal #(parameter int N = `ifdef N4 4 `else 2 `endif) (input 
   always @* if (init) assume (!rst_n); else assume (rst_n);
   always @* if (init) assume (!fill_v && !inv_v && !sf_v);
 endmodule
+// SPDX-License-Identifier: Apache-2.0

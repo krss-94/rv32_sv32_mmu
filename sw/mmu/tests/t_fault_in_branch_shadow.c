@@ -24,3 +24,4 @@ void s_main(void) {
     }
     T_DONE("t_fault_in_branch_shadow");
 }
+// SPDX-License-Identifier: Apache-2.0

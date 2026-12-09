@@ -30,3 +30,4 @@ void s_main(void) {
     CHECK(W32(TV(0)) == 0xCD);
     T_DONE("t_mprv_loadstore");
 }
+// SPDX-License-Identifier: Apache-2.0

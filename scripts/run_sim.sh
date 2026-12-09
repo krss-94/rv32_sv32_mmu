@@ -44,3 +44,4 @@ run mmu_flags tb_mmu_flags $MMU $R/tb/mmu/tb_mmu_flags.sv
 (cd $B/mmu_flags && ./obj_dir/Vtb_mmu_flags | grep MMU_FLAGS | tee ../mmu_flags.out)
 if grep -L PASS $B/*.out | grep -q .; then echo "SIM FAILED"; exit 1; fi
 echo "ALL SIM PASS ($(ls $B/*.out | wc -l) runs)"
+# SPDX-License-Identifier: Apache-2.0

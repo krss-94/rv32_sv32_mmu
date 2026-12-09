@@ -69,3 +69,4 @@ module tb_mmu_flags;
     $finish;
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

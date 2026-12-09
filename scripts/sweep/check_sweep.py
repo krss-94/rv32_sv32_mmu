@@ -21,3 +21,4 @@ for k in {(x["kernel"], x["kn"], x["map"]) for x in r}:
     tot = {int(x["dtlb_hit"]) + int(x["dtlb_miss"]) for x in r if (x["kernel"], x["kn"], x["map"]) == k}
     chk(max(tot) - min(tot) <= 8, f"data lookup totals vary across points for {k}: {sorted(tot)[:4]}")
 print("OK" if not bad else f"{bad} problems"); sys.exit(1 if bad else 0)
+# SPDX-License-Identifier: Apache-2.0

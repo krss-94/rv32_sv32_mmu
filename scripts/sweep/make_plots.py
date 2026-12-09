@@ -44,3 +44,4 @@ with open(os.path.join(d, "sweep_summary.md"), "w") as f:
             for I, D in ((2, 2), (4, 4), (8, 8), (8, 16)):
                 x = get(I, D, m, k, kn); f.write(f"| {k}{'' if k=='mixed' else ' '+str(kn)+'p'} | {m} | {I} | {D} | {x['cycles']} | {x['itlb_miss']} | {x['dtlb_miss']} | {x['ptw_reads']} |\n")
 print("wrote", out)
+# SPDX-License-Identifier: Apache-2.0

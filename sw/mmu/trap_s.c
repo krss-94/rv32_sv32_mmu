@@ -18,3 +18,4 @@ uint32_t s_trap_c(uint32_t scause, uint32_t stval, uint32_t sepc) {
     }
     fail(scause, stval, sepc);
 }
+// SPDX-License-Identifier: Apache-2.0

@@ -46,3 +46,4 @@ module sv32_mmu_sva (
   c_two_reads: cover property (@(posedge clk) disable iff (!rst_n) rd_cnt == 2);
   c_sf_during_walk: cover property (@(posedge clk) disable iff (!rst_n) sf_v && arb_busy);
 endmodule
+// SPDX-License-Identifier: Apache-2.0

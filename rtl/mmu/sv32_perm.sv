@@ -12,3 +12,4 @@ module sv32_perm (
   assign ok           = perm_ok(pte_flags, acc, eff_s, sum, mxr);
   assign ad_only_fail = only_ad_fail(pte_flags, acc, eff_s, sum, mxr);
 endmodule
+// SPDX-License-Identifier: Apache-2.0

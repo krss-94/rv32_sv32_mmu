@@ -20,3 +20,4 @@ while True:
         if c == b'\n' and pause:
             time.sleep(pause)
         i = j + len(tag) + 1
+# SPDX-License-Identifier: Apache-2.0

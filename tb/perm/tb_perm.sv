@@ -23,3 +23,4 @@ module tb_perm;
     $finish;
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

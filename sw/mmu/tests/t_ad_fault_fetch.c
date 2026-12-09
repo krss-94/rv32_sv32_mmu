@@ -18,3 +18,4 @@ void s_main(void) {
     CHECK(u_cause == 8);
     T_DONE("t_ad_fault_fetch");
 }
+// SPDX-License-Identifier: Apache-2.0

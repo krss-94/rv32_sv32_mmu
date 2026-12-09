@@ -32,3 +32,4 @@ module sv32_ptw_arb #(
     end
   end
 endmodule
+// SPDX-License-Identifier: Apache-2.0

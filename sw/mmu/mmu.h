@@ -54,3 +54,4 @@ void fail(uint32_t scause, uint32_t stval, uint32_t sepc) __attribute__((noretur
 void m_fatal(uint32_t mcause, uint32_t mepc, uint32_t mtval) __attribute__((noreturn));
 void s_main(void);                                        /* each test defines this */
 #endif
+// SPDX-License-Identifier: Apache-2.0
