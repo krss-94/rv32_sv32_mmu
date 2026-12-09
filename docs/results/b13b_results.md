@@ -37,7 +37,7 @@ Source: fpga/runs/run_20261209_v15 .. v26, parsed into docs/results/sweep/sweep_
 | 8 | 8 | 1249 | 1081 | -0.610 | 8.61 ns = 116.1 MHz |
 | 8 | 16 | 1853 | 1546 | -1.895 | 9.895 ns = 101.1 MHz |
 
-- **Area grows roughly linearly with entries**: about FILL_MIN-FILL_MAX LUTs per added TLB entry (slope varies by point; see sweep_vivado.csv) (I side or D side). 4x4 -> 8x8: +569 LUTs (+84%), +453 FFs (+72%).
+- **Area grows roughly linearly with entries**: about 63-84 (and 55-59 FFs) LUTs per added TLB entry (slope varies by point; see sweep_vivado.csv) (I side or D side). 4x4 -> 8x8: +569 LUTs (+84%), +453 FFs (+72%).
 - **Only 2 of 12 points meet 8.0 ns**: I=2 D=2 (WNS +0.205), I=4 D=2 (WNS +0.116). All D=16 points are the worst (WNS -2.331 to -1.743).
 - **Fmax estimates from failing runs are rough.** The same flow on the same input is repeatable (8x8 at 8.0 ns gave -0.610 both times), but the 4x4 design gave Fmax estimates of 8.02 ns (7 ns target), 8.755 ns (8 ns), 9.47 ns (10 ns). Spread of ~1.4 ns across targets for one design. The estimates here range 96.8-128.3 MHz.
 - **The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn**: at the same 8.0 ns target 4x4 estimates 8.755 ns and 8x8 8.61 ns.
