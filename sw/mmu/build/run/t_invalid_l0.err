@@ -1,3 +1,0 @@
-build/t_invalid_l0.bin: 1: “““““““““: not found
-build/t_invalid_l0.bin: 2: “: not found
-build/t_invalid_l0.bin: 3: Syntax error: word unexpected (expecting ")")

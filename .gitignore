@@ -11,3 +11,5 @@ fpga/runs/*/
 !fpga/runs/.gitkeep
 *.jou
 *.log
+sw/mmu/build/
+sw/mmu/build_ss/
