@@ -15,7 +15,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Random lockstep vs Spike, fusion configs B/D/X/Y, after the Finding 1 fix | seeds 101-105 x 1000 programs (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/b11c_wrapup.md, b11b_f1/ |
 | Random lockstep vs Spike, BRAM core, configs A/C/ablation | seeds 101-105 x 1000, PASS=1000 DIV=0 GENFAIL=0 per seed | docs/results/b13d_bram.md, bram/seed_10*.log |
 | Lockstep, BRAM core, fusion configs B/D/X/Y | seeds 101-105 x 1000 (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/bram/lockstep_fusion/fus_5x1000.log |
-| Directed suite vs Spike (patched core) | 50/50 PASS (+ MPRV 2/2 on BRAM core, session log only) | b11c_wrapup.md, b13d_bram.md |
+| Directed suite vs Spike (patched core) | 50/50 PASS (patched core); BRAM core, config A: 50/50 + MPRV 2/2 | b11c_wrapup.md, bram/bram_directed_A.log, bram/bram_mprv_A.log |
 | Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
 | Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
 | TLB yosys mutations | 135/142 killed; the 7 survivors proven equivalent by 1-step induction | tlb_mutants_all142.csv, b13c_limits.md |

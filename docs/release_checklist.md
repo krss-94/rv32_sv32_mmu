@@ -15,7 +15,7 @@
 - [x] Fresh checkout lint/pytest/sim/sva/formal/cov/mutants green in CI. Not covered by CI: core rebuild from the patch chain
 - [x] SPDX headers added at end of file (keeps line numbers); CI green after (run 48249682660)
 - [ ] Demo GIF/video (sw/mmu/demo, docs/demo_script.md)
-- [ ] Spike directed 50/50 and MPRV 2/2 on the BRAM core: terminal paste only (docs/results/bram/directed_suite_terminal.txt), no raw log
+- [x] Spike directed 50/50 and MPRV 2/2 on the BRAM core (config A): docs/results/bram/bram_directed_A.log, bram_mprv_A.log
 - [x] 12-point MMU Vivado sweep rerun 2026-12-09 (fpga/runs v15..v26, raw reports in repo). The 2026-12-07 raw reports stay missing but are superseded
 - [x] close_limits /2, /5, /6 run: 14/15 mutants killed (m15 survives at system level, killed at unit level), revert control fails t_fused_mmu and t_fused_mmu2 and passes with the patch; the 0x1900 sweep gap is the UART store at PA 0x80000000 (docs/results/close_limits_*.log)
 - [x] Reproduce path: env/env_b13.sh defaults to CORE=$HOME/core_b11c and can be overridden (`CORE=/path/to/core_b11c source env/env_b13.sh`); the zip has the core at ../core_b11c
