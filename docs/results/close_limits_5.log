@@ -1,0 +1,25 @@
+OK  code kn=10 map=4K spike=fa0 rtl=['fa0']
+OK  code kn=10 map=4M spike=fa0 rtl=['fa0']
+OK  code kn=2 map=4K spike=320 rtl=['320']
+OK  code kn=2 map=4M spike=320 rtl=['320']
+OK  code kn=4 map=4K spike=640 rtl=['640']
+OK  code kn=4 map=4M spike=640 rtl=['640']
+OK  code kn=6 map=4K spike=960 rtl=['960']
+OK  code kn=6 map=4M spike=960 rtl=['960']
+OK  code kn=8 map=4K spike=c80 rtl=['c80']
+OK  code kn=8 map=4M spike=c80 rtl=['c80']
+ADJ data kn=12 map=4K spike=5b14fff8 rtl=['5b1518f8'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=12 map=4M spike=5b14fff8 rtl=['5b1518f8'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=16 map=4K spike=db3f9e84 rtl=['db3fb784'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=16 map=4M spike=5b151da8 rtl=['5b1536a8'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=2 map=4K spike=5b13d718 rtl=['5b13f018'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=2 map=4M spike=5b13d718 rtl=['5b13f018'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=4 map=4K spike=5b141278 rtl=['5b142b78'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=4 map=4M spike=5b141278 rtl=['5b142b78'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=6 map=4K spike=5b144dd8 rtl=['5b1466d8'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=6 map=4M spike=5b144dd8 rtl=['5b1466d8'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=8 map=4K spike=5b148938 rtl=['5b14a238'] (adjusted by 0x1900; first word 0x93)
+ADJ data kn=8 map=4M spike=5b148938 rtl=['5b14a238'] (adjusted by 0x1900; first word 0x93)
+OK  mixed kn=0 map=4K spike=70aaa558 rtl=['70aaa558']
+OK  mixed kn=0 map=4M spike=70aaa558 rtl=['70aaa558']
+24 kernels: 12 exact, 12 match only after the marker-word adjustment, 0 BAD -> CLEAN

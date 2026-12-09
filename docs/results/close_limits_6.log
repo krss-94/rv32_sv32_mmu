@@ -1,0 +1,6 @@
+marker=0x53: RTL=0x5b13f018  SPIKE=0x5b13d718
+marker=0x55: RTL=0x5b13f018  SPIKE=0x5b13d7e0
+marker=0x93: RTL=0x5b13f018  SPIKE=0x5b13f018
+marker 0x53->0x55 (expect 200 if the word is read once per rep): RTL moved 0  SPIKE moved 200
+marker 0x53->0x93 (expect 6400 if the word is read once per rep): RTL moved 0  SPIKE moved 6400
+RTL-SPIKE at marker 0x53: 0x1900

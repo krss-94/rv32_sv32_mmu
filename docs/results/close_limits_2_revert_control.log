@@ -1,0 +1,16 @@
+== REVERTED (expect FAIL FAIL) ==
+FAIL t_fused_mmu rtl-not-pass(x30=x30 0x0); final-state-differs; no-UART-PASS(got: );
+1c1
+< mem 8000d000 0x200058c7
+---
+> mem 8000d000 0x0
+FAIL t_fused_mmu2 rtl-not-pass(x30=x30 0x0); final-state-differs; no-UART-PASS(got: );
+1,4c1
+< mem 1000800c 0x1234
+< mem 10008010 0x10008008
+< mem 1001a000 0xabcd
+=== RTL-vs-SPIKE PASS=0 FAIL=2 ===
+== PATCHED (expect PASS PASS) ==
+PASS t_fused_mmu
+PASS t_fused_mmu2
+=== RTL-vs-SPIKE PASS=2 FAIL=0 ===
