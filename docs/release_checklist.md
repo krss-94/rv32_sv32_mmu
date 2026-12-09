@@ -10,9 +10,9 @@
 - [x] close_limits/3 closed (b13c_limits.md)
 
 ## Open
-- [ ] `rm LICENSE.NOTE` (still in the zip; the earlier rm never ran)
-- [ ] CI: ci.yml has never run on GitHub; push, get a run, replace the README badge
-- [ ] Fresh-clone `make all` (+ core rebuild from the patch chain); last full pass predates Finding 1 and BRAM
+- [x] LICENSE.NOTE removed
+- [x] CI green on GitHub (run 48247428375, docs/results/ci_run.txt), README badge is live
+- [x] Fresh checkout lint/pytest/sim/sva/formal/cov/mutants green in CI. Not covered by CI: core rebuild from the patch chain
 - [ ] SPDX headers: 0 of 405 source files have one. Not auto-added: tlb mutant analysis refers to sv32_tlb.sv by line/cell numbers, so adding a header line to rtl/mmu would invalidate it
 - [ ] Demo GIF/video (sw/mmu/demo, docs/demo_script.md)
 - [ ] Spike directed 50/50 and MPRV 2/2 on the BRAM core: terminal only, no log file

@@ -122,7 +122,7 @@ def rows(repo):
         ("Vivado, BRAM core fusion cfgs", "B/C/D/X close at 18 ns (WNS +0.166..+0.526)", "b13d_bram.md", "| X (1,1,1) | 18.0 | +0.166 |"),
         ("TLB sweep Vivado coverage", "2 of 12 design points (4x4, 8x8)", "b13b_results.md", "Missing: 10 of 12 points"),
         ("CoreMark/Dhrystone/Embench", "not measured (no sources in repo)", "b13c_limits.md", "CoreMark/Dhrystone/Embench: no sources in this repo"),
-        ("CI on GitHub", "not measured (ci.yml parses, never ran)", "verif_summary.md", "has not run on GitHub"),
+        ("CI on GitHub", "run 48247428375 passed: verify (lint pytest sim sva formal cov) + mutants", "ci_run.txt", "mutants in"),
     ]
     for label, val, f, n in N:
         st, why = needle(R(f), n)

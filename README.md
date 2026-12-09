@@ -2,8 +2,7 @@
 
 A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table walker, ASID, 4 MiB superpages, `sfence.vma`, Svade) retrofitted into a pipelined RV32IM core, checked in lockstep against Spike with paging on, formally proven in part, mutation-tested, and timed on Artix-7.
 
-![ci](https://img.shields.io/badge/ci-NOT%20RUN%20YET-lightgrey) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-<!-- CI badge is a placeholder: ci.yml has never run on GitHub (docs/results/verif_summary.md). Replace after the first green run. -->
+[![ci](https://github.com/krss-94/rv32_sv32_mmu/actions/workflows/ci.yml/badge.svg)](https://github.com/krss-94/rv32_sv32_mmu/actions/workflows/ci.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 ![architecture](docs/arch.svg)
 
@@ -71,7 +70,7 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 
 - **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. The BRAM-core fusion lockstep is 100 programs, not 5 x 1000. Baseline paging work ran with FUSION_EN=0 (D3).
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
-- SVA is simulation-only. `ci.yml` has never run on GitHub.
+- SVA is simulation-only. CI (GitHub Actions run 48247428375, 2026-12-09, docs/results/ci_run.txt): `verify` (lint, pytest, sim, sva, formal, cov) and `mutants` jobs passed on a fresh checkout.
 - Vivado: single seed, 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
 - 10 of 12 TLB design points have no area/Fmax data; I != D never run in Vivado.
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
