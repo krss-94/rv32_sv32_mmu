@@ -23,7 +23,7 @@ formal: flatten
 	cd formal && ./run_abc.sh tlb.sby g0_bmc 20 && ./run_abc.sh tlb.sby g1_bmc 20 && ./run_abc.sh tlb.sby inv_bmc 20
 	cd formal && ./run_abc.sh tlb_struct.sby n2 16 && ./run_abc.sh tlb_struct.sby n4 16
 	cd formal && ./run_int.sh tlb_struct.sby n2 60 && ./run_int.sh tlb.sby inv_bmc 150
-	bash -c 'cd formal; ./run_abc.sh mmu_top.sby dp 30 & p1=$$!; ./run_abc.sh mmu_top.sby rr 30 & p2=$$!; wait $$p1 && wait $$p2'
+	cd formal && ./run_abc.sh mmu_top.sby dp 30 && ./run_abc.sh mmu_top.sby rr 30
 props: flatten            # each top-level property alone (names the failing one); CONTRACT=0 drops the page-table-consistency assumption
 	cd formal && BMC_TIMEOUT=250 ./run_props.sh 20 dp
 mutants:
