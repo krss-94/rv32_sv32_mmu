@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 20
+[engines]
+abc bmc3
+[script]
+read_verilog -formal -sv sv32_tlb.sv
+read_verilog -formal -sv -DMODE_INV w.sv
+prep -top tlb_formal
+async2sync
+memory_map
+opt -fast
+[files]
+/home/parallels/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv
+w.sv

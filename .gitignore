@@ -1,0 +1,13 @@
+obj_dir*/
+sim_*/
+*.vcd
+*.fst
+*.o
+*.elf
+*.bak_*
+__pycache__/
+.venv/
+fpga/runs/*/
+!fpga/runs/.gitkeep
+*.jou
+*.log

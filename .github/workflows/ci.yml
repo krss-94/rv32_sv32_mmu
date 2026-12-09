@@ -1,0 +1,43 @@
+name: ci
+on: [push, pull_request]
+env:
+  SBY_COMMIT: b21f778   # pinned: Yosys 0.33's sby abc wrapper is bypassed by formal/run_abc.sh
+jobs:
+  verify:
+    runs-on: ubuntu-24.04   # ships Verilator 5.020, Yosys 0.33, z3 4.8.12
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys z3 build-essential git make python3-pip
+          git clone https://github.com/YosysHQ/sby.git /tmp/sby
+          git -C /tmp/sby checkout "$SBY_COMMIT"
+          sudo make -C /tmp/sby install
+          pip install --break-system-packages --ignore-installed PyJWT pyvsc pytest
+      - name: Versions
+        run: |
+          verilator --version; yosys -V; z3 --version; sby --help | head -1
+          python3 -c "import vsc; print('pyvsc ok')"
+      - run: make lint
+      - run: make pytest
+      - run: make sim
+      - run: make sva
+      - run: make formal
+      - run: make cov
+  mutants:            # ~1 min; kept as its own job so a mutant regression is visible separately
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys z3 build-essential git make
+          git clone https://github.com/YosysHQ/sby.git /tmp/sby
+          git -C /tmp/sby checkout "$SBY_COMMIT"
+          sudo make -C /tmp/sby install
+      - run: make flatten
+      - run: make mutants

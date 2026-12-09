@@ -1,0 +1,96 @@
+diff -ru core_b11c/rtl/core_top_pipelined.sv core_bram_patched/rtl/core_top_pipelined.sv
+--- core_b11c/rtl/core_top_pipelined.sv	2026-12-07 00:27:27.000000000 +0000
++++ core_bram_patched/rtl/core_top_pipelined.sv	2026-12-09 01:47:27.000000000 +0000
+@@ -137,22 +137,28 @@
+     wire  [31:0] imem_off_next = (i_pa + 32'd4) - MEM_BASE;   /* fusion lookahead: only valid inside a page -> FUSION_EN=0 with paging (D3) */
+     /* verilator lint_on UNUSEDSIGNAL */
+ 
+-    logic [31:0] pc_d, if_instr_r, if_instr_next_r;
++    logic [31:0] pc_d;
++    logic [31:0] imem_q, imem_next_q;    // BRAM read registers: plain synchronous read, enable only
++    logic        if_nop_q;               // 1 = fetch slot is a NOP (reset / flush / !if_ok)
++    wire  [31:0] if_instr_r      = if_nop_q ? 32'h00000013 : imem_q;
++    wire  [31:0] if_instr_next_r = if_nop_q ? 32'h00000013 : imem_next_q;
++    always_ff @(posedge clk) if (!stall_pc_ifid) begin
++        imem_q      <= imem[imem_off[16:2]];
++        imem_next_q <= imem[imem_off_next[16:2]];
++    end
+     logic        if_fault_r;
+     always_ff @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013; if_fault_r <= 1'b0;
++            pc_d <= MEM_BASE; if_nop_q <= 1'b1; if_fault_r <= 1'b0;
+         end else if (flush_id) begin
+-            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013; if_fault_r <= 1'b0;
++            pc_d <= MEM_BASE; if_nop_q <= 1'b1; if_fault_r <= 1'b0;
+         end else if (!stall_pc_ifid) begin
+             pc_d <= pc;
+             if (if_ok) begin
+-                if_instr_r      <= imem[imem_off[16:2]];
+-                if_instr_next_r <= imem[imem_off_next[16:2]];
++                if_nop_q <= 1'b0;
+                 if_fault_r      <= 1'b0;
+             end else begin
+-                if_instr_r      <= 32'h00000013;
+-                if_instr_next_r <= 32'h00000013;
++                if_nop_q <= 1'b1;
+                 if_fault_r      <= if_flt_new;
+             end
+         end
+@@ -681,12 +687,15 @@
+     /* verilator lint_on UNUSEDSIGNAL */
+     wire  is_uart_txdata = (mem_pa == UART_TXDATA_ADDR);
+     logic [1:0] dmem_byte_sel_d;
++    logic [31:0] dmem_q, dmem_hold;
++    logic        dmem_fresh;
++    always_ff @(posedge clk) dmem_q <= dmem[dmem_off[16:2]];      // port A read: BRAM, read-first, no enable
+     always_ff @(posedge clk) begin
+-        if (!stall_memwb) begin
+-            mem_rdata_raw_d <= dmem[dmem_off[16:2]];
+-            dmem_byte_sel_d <= dmem_off[1:0];
+-        end
++        dmem_fresh <= !stall_memwb;
++        dmem_hold  <= mem_rdata_raw_d;
++        if (!stall_memwb) dmem_byte_sel_d <= dmem_off[1:0];
+     end
++    assign mem_rdata_raw_d = dmem_fresh ? dmem_q : dmem_hold;
+     assign mem_rdata_raw = mem_rdata_raw_d >> (8*dmem_byte_sel_d);
+ 
+ 
+@@ -827,21 +836,28 @@
+      * into the word the walker sees, so the walker observes the memory state after that
+      * store (same write-enable condition as the dmem write above). */
+     wire  [31:0] w_off = mmu_mem_addr - MEM_BASE;
+-    logic [31:0] w_word;
++    logic [31:0] w_raw_q, w_wd_q;
++    logic [3:0]  w_be_q;
++    logic        w_hit_q;
++    always_ff @(posedge clk) w_raw_q <= dmem[w_off[16:2]];        // port B read: BRAM, read-first
++    always_ff @(posedge clk) begin                                // same-cycle store info, merged after the read
++        w_hit_q <= !stall_exmem && (dmem_off[16:2] == w_off[16:2]);
++        w_be_q  <= dmem_byte_we;
++        w_wd_q  <= dmem_wdata_shifted;
++    end
+     always_comb begin
+-        w_word = dmem[w_off[16:2]];
+-        if (!stall_exmem && (dmem_off[16:2] == w_off[16:2])) begin
+-            if (dmem_byte_we[0]) w_word[7:0]   = dmem_wdata_shifted[7:0];
+-            if (dmem_byte_we[1]) w_word[15:8]  = dmem_wdata_shifted[15:8];
+-            if (dmem_byte_we[2]) w_word[23:16] = dmem_wdata_shifted[23:16];
+-            if (dmem_byte_we[3]) w_word[31:24] = dmem_wdata_shifted[31:24];
++        mmu_mem_rdata = w_raw_q;
++        if (w_hit_q) begin
++            if (w_be_q[0]) mmu_mem_rdata[7:0]   = w_wd_q[7:0];
++            if (w_be_q[1]) mmu_mem_rdata[15:8]  = w_wd_q[15:8];
++            if (w_be_q[2]) mmu_mem_rdata[23:16] = w_wd_q[23:16];
++            if (w_be_q[3]) mmu_mem_rdata[31:24] = w_wd_q[31:24];
+         end
+     end
+     always_ff @(posedge clk or negedge rst_n) begin
+         if (!rst_n) mmu_mem_rvalid <= 1'b0;
+         else        mmu_mem_rvalid <= mmu_mem_rd;
+     end
+-    always_ff @(posedge clk) mmu_mem_rdata <= w_word;
+ 
+     /* debug counters */
+     logic if_wait_q, d_wait_q;

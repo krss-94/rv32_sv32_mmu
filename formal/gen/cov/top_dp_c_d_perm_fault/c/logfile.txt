@@ -1,0 +1,19 @@
+SBY 13:11:08 [c] Removing directory '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/sv32_perm.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/sv32_perm.sv'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/sv32_ptw.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/sv32_ptw.sv'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/sv32_tlb.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/sv32_tlb.sv'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/sv32_ptw_arb.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/sv32_ptw_arb.sv'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/sv32_mmu_top.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/sv32_mmu_top.sv'.
+SBY 13:11:08 [c] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/mmu_top_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/gen/cov/top_dp_c_d_perm_fault/c/src/mmu_top_formal.sv'.
+SBY 13:11:08 [c] engine_0: abc bmc3
+SBY 13:11:08 [c] base: starting process "cd c/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:11:08 [c] base: Warning: Replacing memory \e_flags with list of registers. See sv32_tlb.sv:111
+SBY 13:11:08 [c] base: Warning: Replacing memory \e_ppn with list of registers. See sv32_tlb.sv:111
+SBY 13:11:08 [c] base: Warning: Replacing memory \e_vpn with list of registers. See sv32_tlb.sv:111
+SBY 13:11:08 [c] base: Warning: Replacing memory \e_asid with list of registers. See sv32_tlb.sv:111
+SBY 13:11:08 [c] base: finished (returncode=0)
+SBY 13:11:08 [c] prep: starting process "cd c/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:11:09 [c] prep: finished (returncode=0)
+SBY 13:11:09 [c] aig: starting process "cd c/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:11:10 [c] aig: finished (returncode=0)
+SBY 13:11:10 [c] engine_0: starting process "cd c; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 22 -v; write_cex -a engine_0/trace.aiw'"

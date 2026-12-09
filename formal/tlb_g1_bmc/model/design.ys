@@ -1,0 +1,12 @@
+# running in tlb_g1_bmc/src/
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_tlb.sv
+read_verilog -formal -sv -DMODE_G1 tlb_formal.sv
+prep -top tlb_formal
+async2sync
+memory_map
+opt -fast
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

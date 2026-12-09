@@ -1,0 +1,19 @@
+SBY 13:12:36 [mmu_top_dp] Removing directory '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_perm.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/sv32_perm.sv'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_ptw.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/sv32_ptw.sv'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/sv32_tlb.sv'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/../rtl/mmu/sv32_ptw_arb.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/sv32_ptw_arb.sv'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_mmu_top.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/sv32_mmu_top.sv'.
+SBY 13:12:36 [mmu_top_dp] Copy '/home/parallels/rv32_sv32_mmu/formal/mmu_top_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/mmu_top_dp/src/mmu_top_formal.sv'.
+SBY 13:12:36 [mmu_top_dp] engine_0: abc bmc3
+SBY 13:12:36 [mmu_top_dp] base: starting process "cd mmu_top_dp/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:12:36 [mmu_top_dp] base: Warning: Replacing memory \e_flags with list of registers. See sv32_tlb.sv:111
+SBY 13:12:36 [mmu_top_dp] base: Warning: Replacing memory \e_ppn with list of registers. See sv32_tlb.sv:111
+SBY 13:12:36 [mmu_top_dp] base: Warning: Replacing memory \e_vpn with list of registers. See sv32_tlb.sv:111
+SBY 13:12:36 [mmu_top_dp] base: Warning: Replacing memory \e_asid with list of registers. See sv32_tlb.sv:111
+SBY 13:12:36 [mmu_top_dp] base: finished (returncode=0)
+SBY 13:12:36 [mmu_top_dp] prep: starting process "cd mmu_top_dp/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:12:36 [mmu_top_dp] prep: finished (returncode=0)
+SBY 13:12:36 [mmu_top_dp] aig: starting process "cd mmu_top_dp/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:12:37 [mmu_top_dp] aig: finished (returncode=0)
+SBY 13:12:37 [mmu_top_dp] engine_0: starting process "cd mmu_top_dp; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 40 -v; write_cex -a engine_0/trace.aiw'"

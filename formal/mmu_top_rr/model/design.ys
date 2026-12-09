@@ -1,0 +1,16 @@
+# running in mmu_top_rr/src/
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_perm.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_ptw.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_tlb.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_ptw_arb.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_mmu_top.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DARB_RR mmu_top_formal.sv
+prep -top mmu_top_formal
+async2sync
+memory_map
+opt -fast
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

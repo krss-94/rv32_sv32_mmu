@@ -1,0 +1,23 @@
+[options]
+mode bmc
+depth 22
+[engines]
+abc bmc3
+[script]
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_perm.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_ptw.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_tlb.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_ptw_arb.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT sv32_mmu_top.sv
+read_verilog -formal -sv -DSV32_FORMAL_PROPS -DSV32_FORMAL_NO_SAME_TAG -DSV32_FORMAL_A_INV -DSV32_FORMAL_TABLES_CONSISTENT mmu_top_formal.sv
+prep -top mmu_top_formal
+async2sync
+memory_map
+opt -fast
+[files]
+sv32_perm.sv
+sv32_ptw.sv
+sv32_tlb.sv
+sv32_ptw_arb.sv
+sv32_mmu_top.sv
+mmu_top_formal.sv

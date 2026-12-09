@@ -1,0 +1,49 @@
+T3 cyc=35977 mem_alu_result=0x80010030 dmem_off=0x00010030 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35983 mem_alu_result=0x80010030 dmem_off=0x00010030 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35984 mem_alu_result=0x80010034 dmem_off=0x00010034 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35990 mem_alu_result=0x80010034 dmem_off=0x00010034 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35991 mem_alu_result=0x80010038 dmem_off=0x00010038 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35997 mem_alu_result=0x80010038 dmem_off=0x00010038 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=35998 mem_alu_result=0x8001003c dmem_off=0x0001003c mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36004 mem_alu_result=0x8001003c dmem_off=0x0001003c mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36005 mem_alu_result=0x80010040 dmem_off=0x00010040 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36011 mem_alu_result=0x80010040 dmem_off=0x00010040 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36012 mem_alu_result=0x80010044 dmem_off=0x00010044 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36018 mem_alu_result=0x80010044 dmem_off=0x00010044 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36019 mem_alu_result=0x80010048 dmem_off=0x00010048 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36025 mem_alu_result=0x80010048 dmem_off=0x00010048 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36026 mem_alu_result=0x8001004c dmem_off=0x0001004c mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36032 mem_alu_result=0x8001004c dmem_off=0x0001004c mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36033 mem_alu_result=0x80010050 dmem_off=0x00010050 mem_we=0 byte_we=0 result_src=0 rdata_raw_d=0x00000000
+T3 cyc=36039 mem_alu_result=0x80010050 dmem_off=0x00010050 mem_we=1 byte_we=15 result_src=0 rdata_raw_d=0x00000000
+TRAP cyc=91302 mepc=0x80001280 mcause=0x00000000 mtval=0x00000000
+TRAP cyc=91476 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=91639 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=91707 mepc=0x80000bb0 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=91849 mepc=0x80000bb4 mcause=0x0000000d mtval=0x80017000
+TRAP cyc=92019 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92196 mepc=0x80000be4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92357 mepc=0x80000be4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92525 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92599 mepc=0x80000bb0 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92737 mepc=0x80000bb4 mcause=0x0000000d mtval=0x10005000
+TRAP cyc=92810 mepc=0x80000be0 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=92950 mepc=0x80000be4 mcause=0x0000000f mtval=0x10005000
+TRAP cyc=93018 mepc=0x80000bb0 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=93153 mepc=0x80000bb4 mcause=0x0000000d mtval=0x10000000
+TRAP cyc=93330 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=93398 mepc=0x80000bb0 mcause=0x00000002 mtval=0x30200073
+TRAP cyc=93535 mepc=0x80000bb4 mcause=0x0000000d mtval=0x10001000
+TRAP cyc=93700 mepc=0x80000bb4 mcause=0x00000002 mtval=0x30200073
+FINAL pc=0x8000078c mcause=0x00000002 mepc=0x80000bb4
+B9C_CNT stale_drop=0 stale_fill=0 itlb_miss=3 dtlb_miss=13 ptw_rd=32
+FUSION_ACTIVE_CNT=0
+PEND2_EPISODES=0
+PEND2_DUR_0=0
+PEND2_DUR_1=0
+PEND2_DUR_2=0
+PEND2_DUR_3=0
+PEND2_DUR_4=0
+PEND2_DUR_5=0
+PEND2_DUR_6=0
+PEND2_DUR_7=0

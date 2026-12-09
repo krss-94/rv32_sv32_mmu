@@ -1,0 +1,1 @@
+TLB_REPLAY entries=4 ops=12000 lookups=6463 hits=462 mismatches=0 PASS

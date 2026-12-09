@@ -1,0 +1,22 @@
+--- a/rtl/mmu/sv32_ptw.sv	2026-12-05 15:04:28.000000000 +0000
++++ b/rtl/mmu/sv32_ptw.sv	2026-12-06 00:01:38.857714672 +0000
+@@ -104,6 +104,8 @@
+             r_fault <= 1'b1; state <= S_RESP;
+           end else if (pte_leaf) begin
+             r_fault <= misal || !perm_okay; state <= S_RESP;
++          end else if (lvl1 && (pte_f[4] | pte_f[6] | pte_f[7])) begin
++            r_fault <= 1'b1; state <= S_RESP;             // pointer PTE with U/A/D set: reserved, page fault (Finding 1)
+           end else if (lvl1) begin
+             base_ppn <= pte_ppn; state <= S_RD0;          // pointer: go to level 0
+           end else begin
+--- a/model/sv32_model.py	2026-12-05 15:04:28.000000000 +0000
++++ b/model/sv32_model.py	2026-12-06 00:01:38.857871075 +0000
+@@ -94,6 +94,8 @@
+             else:
+                 pa = (ppn_full << 12) | (va & 0xFFF)
+             return Result(True, pa & ((1 << pa_w) - 1), level=level, reads=reads, pte=pte)
++        if pte & (PTE_U | PTE_A | PTE_D):                # pointer PTE with U/A/D set: reserved (Finding 1, matches Spike)
++            return Result(False, cause=cause, level=level, reads=reads, reason="nonleaf-uad")
+         if level == 0:                                   # pointer at level 0
+             return Result(False, cause=cause, level=0, reads=reads, reason="nonleaf-at-L0")
+         a = ((pte >> 10) & 0x3FFFFF) << PAGE

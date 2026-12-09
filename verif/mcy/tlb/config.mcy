@@ -1,0 +1,30 @@
+# MCY on tlb (UNMUTATED reference must pass its bench: run  make flatten  first; sources come from formal/gen = package-inlined copies)
+[options]
+size 250
+tags COVERED UNCOVERED ERROR
+
+[script]
+read_verilog -sv ../../../rtl/mmu/sv32_tlb.sv
+prep -top sv32_tlb
+
+[files]
+sv32_tlb.sv ../../../rtl/mmu/sv32_tlb.sv
+
+[logic]
+r = result("test_sim")
+if r == "PASS":
+    tag("UNCOVERED")      # mutant not detected by the bench
+elif r == "FAIL":
+    tag("COVERED")        # bench detected the mutant
+else:
+    tag("ERROR")          # build/run error: neither covered nor uncovered (e.g. mutant does not elaborate)
+
+[report]
+c, u, e = tags("COVERED"), tags("UNCOVERED"), tags("ERROR")
+print("covered %d uncovered %d error %d" % (c, u, e))
+if c + u:
+    print("Coverage: %.2f%% (covered / (covered + uncovered))" % (100.0 * c / (c + u)))
+
+[test test_sim]
+expect PASS FAIL
+run bash $PRJDIR/test_sim.sh

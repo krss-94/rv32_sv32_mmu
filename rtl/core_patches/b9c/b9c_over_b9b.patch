@@ -1,0 +1,57 @@
+diff -ruN a/rtl/core_top_pipelined.sv b/rtl/core_top_pipelined.sv
+--- a/rtl/core_top_pipelined.sv	2026-12-04 23:38:28.044728611 +0000
++++ b/rtl/core_top_pipelined.sv	2026-12-04 23:38:28.084654620 +0000
+@@ -45,7 +45,10 @@
+     output logic [31:0] dbg_ptw_rd_cnt,      /* walker memory reads */
+     /* B9b: DTLB debug counters (not architectural) */
+     output logic [31:0] dbg_dtlb_hit_cnt,    /* MEM ops that finished with a translation on their first MEM cycle */
+-    output logic [31:0] dbg_dtlb_miss_cnt    /* MEM ops that needed a walk (one per op) */
++    output logic [31:0] dbg_dtlb_miss_cnt,   /* MEM ops that needed a walk (one per op) */
++    /* B9c: stale-walk debug counters (not architectural) */
++    output logic [31:0] dbg_stale_drop_cnt,  /* walk results discarded (sfence / satp write during the walk) */
++    output logic [31:0] dbg_stale_fill_cnt   /* fills from a stale walk (generation check); must stay 0 */
+ );
+     localparam int MEM_WORDS = MEM_BYTES/4;
+     /* verilator lint_off UNDRIVEN */
+@@ -123,17 +126,11 @@
+         end
+     end
+ 
+-    /* satp ASID/PPN are frozen while a walk is outstanding (a satp write can commit in EX
+-     * behind it; the MMU fills with the live ASID and the walker latches PPN at grant). */
+-    logic        i_busy_q;
+-    logic [8:0]  asid_q;
+-    logic [21:0] ppn_q;
+-    wire  [8:0]  mmu_asid = i_busy_q ? asid_q : csr_satp[30:22];
+-    wire  [21:0] mmu_ppn  = i_busy_q ? ppn_q  : csr_satp[21:0];
+-    always_ff @(posedge clk or negedge rst_n) begin
+-        if (!rst_n) begin i_busy_q <= 1'b0; asid_q <= 9'b0; ppn_q <= 22'b0; end
+-        else begin i_busy_q <= i_busy_now; asid_q <= mmu_asid; ppn_q <= mmu_ppn; end
+-    end
++    /* B9c: satp ASID/PPN are live. A satp write kills every walk in flight (mmu walk_kill, below), so a walk
++     * can only fill if satp did not change since its grant; the B9a freeze (asid_q/ppn_q) is no longer needed and
++     * would make an orphaned request re-walk under the OLD root after the kill. */
++    wire  [8:0]  mmu_asid = csr_satp[30:22];
++    wire  [21:0] mmu_ppn  = csr_satp[21:0];
+ 
+     /* verilator lint_off UNUSEDSIGNAL */
+     wire  [31:0] imem_off      = i_pa - MEM_BASE;
+@@ -814,6 +811,7 @@
+         .d_req_valid(d_mem_op), .d_xlate_en(d_xl_en), .d_va(mem_alu_result), .d_store(mem_mem_write), .d_eff_s(d_eff_s_w),
+         .d_sum(csr_mstatus[18]), .d_mxr(csr_mstatus[19]),
+         .d_done(d_done), .d_pa(d_pa), .d_fault(d_fault), .d_cause(d_cause),
++        .walk_kill(ex_satp_wr), .dbg_stale_drop_cnt, .dbg_stale_fill_cnt,
+         .sf_v(mmu_sfence_valid), .sf_va_v(!mmu_sfence_rs1_x0), .sf_va(mmu_sfence_vaddr),
+         .sf_asid_v(!mmu_sfence_rs2_x0), .sf_asid(mmu_sfence_asid),
+         .mem_rd(mmu_mem_rd), .mem_addr(mmu_mem_addr), .mem_rvalid(mmu_mem_rvalid), .mem_rdata(mmu_mem_rdata)
+diff -ruN a/sim/tb_pipeline.cpp b/sim/tb_pipeline.cpp
+--- a/sim/tb_pipeline.cpp	2026-12-04 23:38:28.019414501 +0000
++++ b/sim/tb_pipeline.cpp	2026-12-04 23:38:28.089493278 +0000
+@@ -126,6 +126,7 @@
+     }
+ 
+     fprintf(stderr, "FINAL pc=0x%08x mcause=0x%08x mepc=0x%08x\n", top->dbg_wb_pc, top->dbg_mcause, top->dbg_mepc);
++    fprintf(stderr, "B9C_CNT stale_drop=%u stale_fill=%u itlb_miss=%u dtlb_miss=%u ptw_rd=%u\n", top->dbg_stale_drop_cnt, top->dbg_stale_fill_cnt, top->dbg_itlb_miss_cnt, top->dbg_dtlb_miss_cnt, top->dbg_ptw_rd_cnt);
+     fprintf(stderr, "FUSION_ACTIVE_CNT=%u\n", top->rootp->core_top_pipelined__DOT__u_csr_file__DOT__fusion_active_cnt);
+     fprintf(stderr, "PEND2_EPISODES=%ld\n", pend2_episodes);
+     for (int i = 0; i < 8; i++) fprintf(stderr, "PEND2_DUR_%d=%ld\n", i, pend2_hist[i]);

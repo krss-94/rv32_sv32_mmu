@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T13:11:11" hostname="ubuntu-linux-2404" package="perm" id="0" name="cover" tests="12" errors="0" failures="0" time="0" skipped="12">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="cover" name="build execution" time="0">
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:31.5-31.47" time="0" type="COVER" location="perm_formal.sv:31.5-31.47" id="c_adf_a">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:32.5-32.52" time="0" type="COVER" location="perm_formal.sv:32.5-32.52" id="c_adf_d">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:29.5-29.83" time="0" type="COVER" location="perm_formal.sv:29.5-29.83" id="c_deny_priv">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:30.5-30.67" time="0" type="COVER" location="perm_formal.sv:30.5-30.67" id="c_deny_rwx">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:34.5-34.58" time="0" type="COVER" location="perm_formal.sv:34.5-34.58" id="c_mxr_use">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:28.5-28.40" time="0" type="COVER" location="perm_formal.sv:28.5-28.40" id="c_ok_fetch">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:26.5-26.40" time="0" type="COVER" location="perm_formal.sv:26.5-26.40" id="c_ok_load">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:27.5-27.40" time="0" type="COVER" location="perm_formal.sv:27.5-27.40" id="c_ok_store">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property COVER in perm_formal at perm_formal.sv:33.5-33.61" time="0" type="COVER" location="perm_formal.sv:33.5-33.61" id="c_sum_use">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in perm_formal at perm_formal.sv:21.5-21.35" time="0" type="ASSERT" location="perm_formal.sv:21.5-21.35" id="a_adf">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in perm_formal at perm_formal.sv:22.5-22.39" time="0" type="ASSERT" location="perm_formal.sv:22.5-22.39" id="a_exclusive">
+<skipped />
+</testcase>
+<testcase classname="cover" name="Property ASSERT in perm_formal at perm_formal.sv:20.5-20.34" time="0" type="ASSERT" location="perm_formal.sv:20.5-20.34" id="a_ok">
+<skipped />
+</testcase>
+<system-out>SBY 13:11:11 [perm_cover] Removing directory '/home/parallels/rv32_sv32_mmu/formal/perm_cover'.
+SBY 13:11:11 [perm_cover] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_perm.sv' to '/home/parallels/rv32_sv32_mmu/formal/perm_cover/src/sv32_perm.sv'.
+SBY 13:11:11 [perm_cover] Copy '/home/parallels/rv32_sv32_mmu/formal/perm_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/perm_cover/src/perm_formal.sv'.
+SBY 13:11:11 [perm_cover] engine_0: smtbmc z3
+SBY 13:11:11 [perm_cover] base: starting process &quot;cd perm_cover/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 13:11:11 [perm_cover] base: finished (returncode=0)
+SBY 13:11:11 [perm_cover] prep: starting process &quot;cd perm_cover/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 13:11:11 [perm_cover] prep: finished (returncode=0)
+SBY 13:11:11 [perm_cover] smt2: starting process &quot;cd perm_cover/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 13:11:11 [perm_cover] smt2: finished (returncode=0)
+SBY 13:11:11 [perm_cover] engine_0: starting process &quot;cd perm_cover; yosys-smtbmc -s z3 --presat -c --noprogress -t 2  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Solver: z3
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_deny_rwx in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_sum_use in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_ok_load in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_mxr_use in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_deny_priv in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_ok_store in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_adf_a in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_adf_d in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Reached cover statement at c_ok_fetch in step 0.
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY 13:11:11 [perm_cover] engine_0: ##   0:00:00  Status: passed
+SBY 13:11:11 [perm_cover] engine_0: finished (returncode=0)
+SBY 13:11:11 [perm_cover] engine_0: Status returned by engine: pass
+SBY 13:11:11 [perm_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:11:11 [perm_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:11:11 [perm_cover] summary: engine_0 (smtbmc z3) returned pass
+SBY 13:11:11 [perm_cover] summary: trace: perm_cover/engine_0/trace0.vcd
+SBY 13:11:11 [perm_cover] summary: trace: perm_cover/engine_0/trace1.vcd
+SBY 13:11:11 [perm_cover] summary: trace: perm_cover/engine_0/trace2.vcd
+SBY 13:11:11 [perm_cover] summary: trace: perm_cover/engine_0/trace3.vcd
+SBY 13:11:11 [perm_cover] summary: trace: perm_cover/engine_0/trace4.vcd
+SBY 13:11:11 [perm_cover] summary: and 2 further traces
+SBY 13:11:11 [perm_cover] summary: see perm_cover/PASS for a complete summary
+SBY 13:11:11 [perm_cover] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

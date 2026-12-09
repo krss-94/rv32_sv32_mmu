@@ -1,0 +1,271 @@
+--- a/rtl/core_top_pipelined.sv	2026-12-04 12:07:03.296524395 +0000
++++ b/rtl/core_top_pipelined.sv	2026-12-04 12:07:03.297471548 +0000
+@@ -42,7 +42,10 @@
+     /* B9a: ITLB / walker debug counters (not architectural) */
+     output logic [31:0] dbg_itlb_hit_cnt,    /* fetch lookups that hit (paging on, IF advancing) */
+     output logic [31:0] dbg_itlb_miss_cnt,   /* fetch requests that needed a walk (one per request) */
+-    output logic [31:0] dbg_ptw_rd_cnt       /* walker memory reads */
++    output logic [31:0] dbg_ptw_rd_cnt,      /* walker memory reads */
++    /* B9b: DTLB debug counters (not architectural) */
++    output logic [31:0] dbg_dtlb_hit_cnt,    /* MEM ops that finished with a translation on their first MEM cycle */
++    output logic [31:0] dbg_dtlb_miss_cnt    /* MEM ops that needed a walk (one per op) */
+ );
+     localparam int MEM_WORDS = MEM_BYTES/4;
+     /* verilator lint_off UNDRIVEN */
+@@ -58,6 +61,9 @@
+ 
+     logic [31:0] pc, pc_next;
+     logic        pc_redirect;
++    /* B9b: d_wait = MEM op waiting for a walk (whole pipe frozen); mem_flt_now = MEM op takes a page fault now */
++    logic        d_wait, mem_flt_now;
++    logic [31:0] mem_alu_result, mem_pc_plus4;   /* declared early: used by the B9b MEM-fault trap mux */
+     logic [1:0]  csr_priv;
+     logic [31:0] csr_satp;
+     logic        flush_id;
+@@ -104,6 +110,11 @@
+             end else if (if_kill && i_busy_now) begin
+                 if_orphan <= 1'b1; if_orph_va <= pc;
+                 if_orph_xlate <= i_xlate_en; if_orph_eff_s <= i_eff_s;
++            end else if (if_kill && if_normal && i_done && i_fault && i_xlate_en) begin
++                /* B9b fix (D8): a fetch fault can be latched in the MMU while the pipe is stalled (the capture
++                 * below needs !stall_pc_ifid). A redirect then changes the VA without the request ever dropping,
++                 * and the stale fault latch would hit the NEW address. Drop the request one cycle. */
++                if_drop <= 1'b1;
+             end
+             /* after a captured fetch fault stop fetching until the trap/redirect arrives
+              * (also gives the MMU its required idle cycle after a fault-done) */
+@@ -319,9 +330,7 @@
+         else if (!stall_idex) ex_ifault <= id_ifault;
+     end
+ 
+-    /* verilator lint_off UNOPTPUBLIC */
+     wire fusion_active /*verilator public_flat_rw*/ = (fuse_idiom1 || fuse_idiom2 || fuse_idiom3 || fuse_idiom4 || fuse_idiom5) && !stall_idex && !flush_ex;
+-    /* verilator lint_on UNOPTPUBLIC */
+ 
+     logic        ex_pend2_valid, mem_pend2_valid, wb_pend2_valid;
+     logic [4:0]  ex_pend2_addr, mem_pend2_addr, wb_pend2_addr;
+@@ -434,7 +443,7 @@
+         .ex_rd_addr(ex_rd_addr), .ex_mem_read(ex_mem_read),
+         .mem_rd_addr_raw(mem_rd_addr), .mem_mem_read(mem_mem_read),
+         .pc_redirect(pc_redirect),
+-        .muldiv_busy(muldiv_active),
++        .muldiv_busy(muldiv_active || d_wait),
+         .pend2_stall(pend2_active),
+         .fwd_a_sel(fwd_a_sel), .fwd_b_sel(fwd_b_sel),
+         .stall_pc_ifid(stall_pc_ifid), .stall_idex(stall_idex),
+@@ -469,14 +478,12 @@
+     logic        wb_is_fisol_bound, wb_is_fisol_off;
+     /* verilator lint_on UNUSEDSIGNAL */
+ 
+-    assign muldiv_start = ex_is_muldiv && !muldiv_busy && !muldiv_done;
++    assign muldiv_start = ex_is_muldiv && !muldiv_busy && !muldiv_done && !d_wait && !mem_flt_now;
+ 
+     wire muldiv_op_en = muldiv_active;
+ 
+     wire br_cmp_op_en = BR_CMP_EN && ex_is_branch;
+-    /* verilator lint_off UNOPTPUBLIC */
+     wire isol_active /*verilator public_flat_rw*/ = ISOL_EN && !muldiv_op_en && !br_cmp_op_en;
+-    /* verilator lint_on UNOPTPUBLIC */
+ 
+     logic [31:0] muldiv_a_gated, muldiv_b_gated;
+     isol_gate u_isol_gate_a (.clk(clk), .en(!ISOL_EN || muldiv_op_en), .d(fwd_a_val), .q(muldiv_a_gated));
+@@ -526,20 +533,27 @@
+     );
+     /* synchronous exceptions always use the tvec base (vectored mode is interrupts only) */
+     wire [31:0] trap_target = (trap_to_s ? csr_stvec : mtvec) & ~32'h3;
++    /* B9b: a MEM-stage data page fault (cause 13/15) has priority over everything in EX */
++    logic [3:0]  d_cause;
++    wire         memf_to_s  = (csr_priv != 2'b11) && csr_medeleg[{1'b0, d_cause}];
++    wire [31:0]  memf_target = (memf_to_s ? csr_stvec : mtvec) & ~32'h3;
++    wire         ex_trap_go  = trap_taken && !stall_exmem && !mem_flt_now;
++
+ 
+     logic [31:0] csr_rdata_ex;
+     logic [31:0] csr_wdata_ex;
+     /* B8b (D6): software CSR writes commit at the end of EX. Trap entry and xRET
+      * also happen in EX, so every older CSR write is already architectural. */
+-    wire ex_csr_we = ex_is_csr && ex_csr_wr && !ex_csr_bad && !stall_exmem;
++    wire ex_csr_we = ex_is_csr && ex_csr_wr && !ex_csr_bad && !stall_exmem && !mem_flt_now;
+     csr_file u_csr_file (
+         .clk(clk), .rst_n(rst_n),
+         .csr_raddr(ex_csr_addr), .csr_rdata(csr_rdata_ex),
+         .csr_we(ex_csr_we), .csr_waddr(ex_csr_addr), .csr_wdata(csr_wdata_ex),
+         .csr_is_write(ex_csr_wr), .csr_illegal(csr_illegal),
+-        .trap_valid(trap_taken && !stall_exmem), .trap_to_s(trap_to_s), .trap_epc(ex_pc),
+-        .trap_cause(trap_cause), .trap_tval(trap_tval),
+-        .mret_valid(mret_ok && !stall_exmem), .sret_valid(sret_ok && !stall_exmem),
++        .trap_valid(mem_flt_now || ex_trap_go), .trap_to_s(mem_flt_now ? memf_to_s : trap_to_s),
++        .trap_epc(mem_flt_now ? (mem_pc_plus4 - 32'd4) : ex_pc),
++        .trap_cause(mem_flt_now ? {28'b0, d_cause} : trap_cause), .trap_tval(mem_flt_now ? mem_alu_result : trap_tval),
++        .mret_valid(mret_ok && !stall_exmem && !mem_flt_now), .sret_valid(sret_ok && !stall_exmem && !mem_flt_now),
+         .muldiv_active(muldiv_start), .isol_active(isol_active),
+         .fusion_active(fusion_active),
+         .priv(csr_priv), .mepc(mepc), .mcause(mcause), .mtval(mtval), .mtvec(mtvec),
+@@ -547,7 +561,7 @@
+         .sscratch(csr_sscratch), .sepc(csr_sepc), .scause(csr_scause), .stval(csr_stval), .satp(csr_satp)
+     );
+ 
+-    assign mmu_sfence_valid  = sfence_ok && !stall_exmem;
++    assign mmu_sfence_valid  = sfence_ok && !stall_exmem && !mem_flt_now;
+     assign mmu_sfence_rs1_x0 = (ex_rs1_addr == 5'd0);
+     assign mmu_sfence_rs2_x0 = (ex_rs2_addr == 5'd0);
+     assign mmu_sfence_vaddr  = fwd_a_val;
+@@ -574,9 +588,12 @@
+      * next instruction (D7). ex_csr_we / mmu_sfence_valid already exclude stalled cycles. */
+     wire ex_satp_wr    = ex_csr_we && (ex_csr_addr == 12'h180);
+     wire ex_flush_next = ex_satp_wr || mmu_sfence_valid;
+-    assign pc_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken || mret_ok || sret_ok || ex_flush_next;
++    wire ex_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken || mret_ok || sret_ok || ex_flush_next;
++    /* B9b: while MEM waits for a walk the EX instruction is held, so it must not redirect (or be flushed) yet */
++    assign pc_redirect = mem_flt_now || (ex_redirect && !d_wait);
+     always_comb begin
+-        if (trap_taken)          redirect_target = trap_target;
++        if (mem_flt_now)         redirect_target = memf_target;
++        else if (trap_taken)     redirect_target = trap_target;
+         else if (mret_ok)        redirect_target = mepc;
+         else if (sret_ok)        redirect_target = csr_sepc;
+         else if (ex_flush_next)  redirect_target = ex_pc + 32'd4;
+@@ -586,12 +603,12 @@
+     end
+     assign pc_next = pc_redirect ? redirect_target : ((stall_pc_ifid || if_bubble) ? pc : pc + 32'd4);
+ 
+-    assign dbg_trap_taken = trap_taken;
++    assign dbg_trap_taken = mem_flt_now || (trap_taken && !d_wait);
+     assign dbg_mepc   = mepc;
+     assign dbg_mcause = mcause;
+     assign dbg_mtval  = mtval;
+ 
+-    logic [31:0] mem_alu_result, mem_rs2_data, mem_pc_plus4, mem_imm_out, mem_instr;
++    logic [31:0] mem_rs2_data, mem_imm_out, mem_instr;
+     logic        mem_reg_write, mem_mem_write, mem_mem_unsigned, mem_is_muldiv;
+     logic [1:0]  mem_mem_width, mem_result_src;
+     logic        mem_is_fisol_bound, mem_is_fisol_off;
+@@ -605,10 +622,10 @@
+         .alu_result_in(ex_alu_result_final), .muldiv_result_in(ex_muldiv_result_final),
+         .rs2_data_in(fwd_b_val), .pc_plus4_in(ex_pc + 32'd4), .imm_in(ex_imm),
+         .rd_addr_in(ex_rd_addr), .instr_in(ex_instr),
+-        .reg_write_in(ex_reg_write && !trap_taken), .mem_read_in(ex_mem_read && !trap_taken), .mem_write_in(ex_mem_write && !trap_taken),
++        .reg_write_in(ex_reg_write && !trap_taken && !mem_flt_now), .mem_read_in(ex_mem_read && !trap_taken && !mem_flt_now), .mem_write_in(ex_mem_write && !trap_taken && !mem_flt_now),
+         .mem_width_in(ex_mem_width), .result_src_in(ex_result_src),
+         .mem_unsigned_in(ex_mem_unsigned), .is_muldiv_in(ex_is_muldiv),
+-        .is_csr_in(ex_is_csr && ex_csr_wr && !ex_csr_bad), .csr_addr_in(ex_csr_addr),
++        .is_csr_in(ex_is_csr && ex_csr_wr && !ex_csr_bad && !mem_flt_now), .csr_addr_in(ex_csr_addr),
+         .is_fisol_bound_in(ex_is_fisol_bound), .is_fisol_off_in(ex_is_fisol_off),
+         .pend2_valid_in(ex_pend2_valid), .pend2_addr_in(ex_pend2_addr), .pend2_data_in(ex_pend2_data),
+ 
+@@ -634,15 +651,33 @@
+         endcase
+     end
+ 
++    /* ================= B9b: data-side translation (D1: lookup in MEM from the registered address) =================
++     * hit   -> d_pa is used this cycle, no stall
++     * miss  -> d_wait: the WHOLE pipe freezes (same path as muldiv_busy) until the walker answers; the EX
++     *          instruction is held (no redirect/CSR/sfence/muldiv-start while d_wait)
++     * fault -> mem_flt_now: cause 13/15, tval = VA, epc = the MEM instruction; no store, no load writeback;
++     *          every EX action is suppressed that cycle and the redirect goes to the trap vector.
++     * The pipe is frozen while a walk is outstanding, so the MEM request is stable (B7 contract) without
++     * an orphan state. satp/priv/mstatus cannot change under a walk: CSR writes commit in EX and EX is held. */
++    wire        d_mem_op   = mem_mem_read || mem_mem_write;
++    wire [1:0]  d_eff_priv = csr_mstatus[17] ? csr_mstatus[12:11] : csr_priv;   /* MPRV ? MPP : priv */
++    wire        d_xl_en    = csr_satp[31] && (d_eff_priv != 2'b11);
++    wire        d_eff_s_w  = (d_eff_priv == 2'b01);
++    logic        d_done, d_fault;
++    logic [31:0] d_pa;
++    assign d_wait       = d_mem_op && d_xl_en && !d_done;
++    assign mem_flt_now  = d_mem_op && d_xl_en && d_done && d_fault && !muldiv_busy;
++    wire  [31:0] mem_pa = d_xl_en ? d_pa : mem_alu_result;
++
+     /* verilator lint_off UNUSEDSIGNAL */
+     logic [31:0] mem_rdata_raw;
+     /* verilator lint_on UNUSEDSIGNAL */
+     logic [31:0] mem_rdata_raw_d;
+     localparam logic [31:0] UART_TXDATA_ADDR = 32'h8000_0000;
+     /* verilator lint_off UNUSEDSIGNAL */
+-    wire  [31:0] dmem_off = mem_alu_result - MEM_BASE;
++    wire  [31:0] dmem_off = mem_pa - MEM_BASE;
+     /* verilator lint_on UNUSEDSIGNAL */
+-    wire  is_uart_txdata = (mem_alu_result == UART_TXDATA_ADDR);
++    wire  is_uart_txdata = (mem_pa == UART_TXDATA_ADDR);
+     logic [1:0] dmem_byte_sel_d;
+     always_ff @(posedge clk) begin
+         if (!stall_memwb) begin
+@@ -667,7 +702,7 @@
+     always_comb begin
+         dmem_byte_we = 4'b0000;
+         dmem_wdata_shifted = 32'b0;
+-        if (mem_mem_write && !is_uart_txdata) begin
++        if (mem_mem_write && !is_uart_txdata && !mem_flt_now) begin
+             unique case (mem_mem_width)
+                 2'b00: begin
+                     dmem_byte_we = 4'b0001 << dmem_off[1:0];
+@@ -695,7 +730,7 @@
+ 
+     assign dbg_mem_pc     = mem_pc_plus4 - 32'd4;
+     assign dbg_mem_instr  = mem_instr;
+-    assign dbg_mem_we     = mem_mem_write && !stall_exmem;
++    assign dbg_mem_we     = mem_mem_write && !stall_exmem && !mem_flt_now;
+     assign dbg_mem_addr   = mem_alu_result;
+     assign dbg_mem_wdata  = mem_wdata_trunc;
+     assign dbg_mem_width  = mem_mem_width;
+@@ -713,7 +748,7 @@
+         .clk(clk), .rst_n(rst_n), .stall(stall_memwb), .clear(1'b0),
+         .alu_result_in(mem_alu_result), .muldiv_result_in(mem_muldiv_result),
+         .pc_plus4_in(mem_pc_plus4), .imm_in(mem_imm_out), .rd_addr_in(mem_rd_addr), .instr_in(mem_instr),
+-        .reg_write_in(mem_reg_write), .result_src_in(mem_result_src), .is_muldiv_in(mem_is_muldiv),
++        .reg_write_in(mem_reg_write && !mem_flt_now), .result_src_in(mem_result_src), .is_muldiv_in(mem_is_muldiv),
+         .is_csr_in(mem_is_csr_out), .csr_addr_in(mem_csr_addr_out),
+         .is_fisol_bound_in(mem_is_fisol_bound), .is_fisol_off_in(mem_is_fisol_off),
+         .mem_width_in(mem_mem_width), .mem_unsigned_in(mem_mem_unsigned),
+@@ -768,9 +803,6 @@
+     logic        mmu_mem_rd, mmu_mem_rvalid;
+     logic [31:0] mmu_mem_addr, mmu_mem_rdata;
+     /* verilator lint_off UNUSEDSIGNAL */
+-    logic [31:0] d_pa_unused;
+-    logic        d_done_unused, d_fault_unused;
+-    logic [3:0]  d_cause_unused;
+     /* verilator lint_on UNUSEDSIGNAL */
+ 
+     sv32_mmu_top #(.I_ENTRIES(4), .D_ENTRIES(4), .ARB_MODE(0)) u_mmu (
+@@ -778,10 +810,10 @@
+         .satp_ppn(mmu_ppn), .satp_asid(mmu_asid),
+         .i_req_valid(i_req_valid), .i_xlate_en(i_xlate_en), .i_va(i_va), .i_eff_s(i_eff_s),
+         .i_done(i_done), .i_pa(i_pa), .i_fault(i_fault), .i_cause(i_cause),
+-        /* data side stays untranslated in B9a (B9b) */
+-        .d_req_valid(1'b0), .d_xlate_en(1'b0), .d_va(32'b0), .d_store(1'b0), .d_eff_s(1'b0),
+-        .d_sum(1'b0), .d_mxr(1'b0),
+-        .d_done(d_done_unused), .d_pa(d_pa_unused), .d_fault(d_fault_unused), .d_cause(d_cause_unused),
++        /* B9b: data side, MEM stage */
++        .d_req_valid(d_mem_op), .d_xlate_en(d_xl_en), .d_va(mem_alu_result), .d_store(mem_mem_write), .d_eff_s(d_eff_s_w),
++        .d_sum(csr_mstatus[18]), .d_mxr(csr_mstatus[19]),
++        .d_done(d_done), .d_pa(d_pa), .d_fault(d_fault), .d_cause(d_cause),
+         .sf_v(mmu_sfence_valid), .sf_va_v(!mmu_sfence_rs1_x0), .sf_va(mmu_sfence_vaddr),
+         .sf_asid_v(!mmu_sfence_rs2_x0), .sf_asid(mmu_sfence_asid),
+         .mem_rd(mmu_mem_rd), .mem_addr(mmu_mem_addr), .mem_rvalid(mmu_mem_rvalid), .mem_rdata(mmu_mem_rdata)
+@@ -811,12 +843,16 @@
+     always_ff @(posedge clk) mmu_mem_rdata <= w_word;
+ 
+     /* debug counters */
+-    logic if_wait_q;
++    logic if_wait_q, d_wait_q;
+     always_ff @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+             dbg_itlb_hit_cnt <= 32'b0; dbg_itlb_miss_cnt <= 32'b0; dbg_ptw_rd_cnt <= 32'b0; if_wait_q <= 1'b0;
++            dbg_dtlb_hit_cnt <= 32'b0; dbg_dtlb_miss_cnt <= 32'b0; d_wait_q <= 1'b0;
+         end else begin
+             if_wait_q <= if_wait;
++            d_wait_q  <= d_wait;
++            if (d_mem_op && d_xl_en && d_done && !d_fault && !d_wait_q && !stall_exmem) dbg_dtlb_hit_cnt <= dbg_dtlb_hit_cnt + 32'd1;
++            if (d_wait && !d_wait_q)                    dbg_dtlb_miss_cnt <= dbg_dtlb_miss_cnt + 32'd1;
+             if (if_ok && fetch_xlate && !stall_pc_ifid) dbg_itlb_hit_cnt  <= dbg_itlb_hit_cnt  + 32'd1;
+             if (if_wait && !if_wait_q)                  dbg_itlb_miss_cnt <= dbg_itlb_miss_cnt + 32'd1;
+             if (mmu_mem_rd)                             dbg_ptw_rd_cnt    <= dbg_ptw_rd_cnt    + 32'd1;
+@@ -837,6 +873,9 @@
+         if (tap_cyc >= tap_lo && tap_cyc < tap_hi)
+             $fwrite(32'h80000002, "TAP cyc=%0d pc=%08x va=%08x xl=%b done=%b flt=%b wait=%b orph=%b drop=%b fhold=%b rd=%b stall=%b kill=%b\n",
+                     tap_cyc, pc, i_va, i_xlate_en, i_done, i_fault, if_wait, if_orphan, if_drop, if_fhold, mmu_mem_rd, stall_pc_ifid, if_kill);
++        if (tap_cyc >= tap_lo && tap_cyc < tap_hi)
++            $fwrite(32'h80000002, "DTAP cyc=%0d mpc=%08x va=%08x xl=%b op=%b done=%b flt=%b wait=%b fltnow=%b rd=%b stall_exmem=%b redir=%b\n",
++                    tap_cyc, mem_pc_plus4 - 32'd4, mem_alu_result, d_xl_en, d_mem_op, d_done, d_fault, d_wait, mem_flt_now, mmu_mem_rd, stall_exmem, pc_redirect);
+     end
+ `endif
+ endmodule

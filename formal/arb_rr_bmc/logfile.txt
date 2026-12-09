@@ -1,0 +1,11 @@
+SBY 13:11:11 [arb_rr_bmc] Removing directory '/home/parallels/rv32_sv32_mmu/formal/arb_rr_bmc'.
+SBY 13:11:11 [arb_rr_bmc] Copy '/home/parallels/rv32_sv32_mmu/formal/../rtl/mmu/sv32_ptw_arb.sv' to '/home/parallels/rv32_sv32_mmu/formal/arb_rr_bmc/src/sv32_ptw_arb.sv'.
+SBY 13:11:11 [arb_rr_bmc] Copy '/home/parallels/rv32_sv32_mmu/formal/arb_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/arb_rr_bmc/src/arb_formal.sv'.
+SBY 13:11:11 [arb_rr_bmc] engine_0: abc bmc3
+SBY 13:11:11 [arb_rr_bmc] base: starting process "cd arb_rr_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:11:11 [arb_rr_bmc] base: finished (returncode=0)
+SBY 13:11:11 [arb_rr_bmc] prep: starting process "cd arb_rr_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:11:11 [arb_rr_bmc] prep: finished (returncode=0)
+SBY 13:11:11 [arb_rr_bmc] aig: starting process "cd arb_rr_bmc/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:11:11 [arb_rr_bmc] aig: finished (returncode=0)
+SBY 13:11:11 [arb_rr_bmc] engine_0: starting process "cd arb_rr_bmc; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 12 -v; write_cex -a engine_0/trace.aiw'"

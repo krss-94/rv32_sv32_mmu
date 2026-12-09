@@ -1,0 +1,20 @@
+PASS t_ad_d4_inv_drop
+PASS t_ad_d4_recovery
+PASS t_ad_fault_fetch
+PASS t_ad_fault_load
+PASS t_ad_fault_store
+PASS t_ad_super
+PASS t_asid_isolation
+PASS t_back_to_back_faults
+PASS t_dfault_after_muldiv
+PASS t_ecall_paging
+PASS t_fault_in_branch_shadow
+PASS t_fault_no_side_effects
+PASS t_fused_mmu
+PASS t_fused_mmu2
+PASS t_global_pages_r2
+PASS t_ifetch_fault_recovery
+PASS t_invalid_l0
+PASS t_invalid_l1
+PASS t_mxr_on_off
+=== RTL-vs-SPIKE PASS=19 FAIL=0 ===

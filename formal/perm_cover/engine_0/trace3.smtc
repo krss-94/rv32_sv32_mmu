@@ -1,0 +1,8 @@
+initial
+
+state 0
+assume (= [acc] #b01)
+assume (= [eff_s] true)
+assume (= [f] #xc6)
+assume (= [mxr] true)
+assume (= [sum] false)

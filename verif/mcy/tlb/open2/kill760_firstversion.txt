@@ -1,0 +1,16 @@
+2 -mode const0 -cell $procmux$760 -port Y -portbit 0  => PASS
+3 -mode const1 -cell $procmux$760 -port Y -portbit 0  => FAIL
+7 -mode const0 -cell $procmux$760 -port Y -portbit 1  => FAIL
+8 -mode const1 -cell $procmux$760 -port Y -portbit 1  => PASS
+12 -mode const0 -cell $procmux$760 -port Y -portbit 2  => FAIL
+13 -mode const1 -cell $procmux$760 -port Y -portbit 2  => PASS
+17 -mode const0 -cell $procmux$760 -port Y -portbit 3  => PASS
+18 -mode const1 -cell $procmux$760 -port Y -portbit 3  => FAIL
+22 -mode const0 -cell $procmux$760 -port Y -portbit 4  => PASS
+23 -mode const1 -cell $procmux$760 -port Y -portbit 4  => FAIL
+27 -mode const0 -cell $procmux$760 -port Y -portbit 5  => PASS
+28 -mode const1 -cell $procmux$760 -port Y -portbit 5  => FAIL
+32 -mode const0 -cell $procmux$760 -port Y -portbit 6  => FAIL
+33 -mode const1 -cell $procmux$760 -port Y -portbit 6  => PASS
+37 -mode const0 -cell $procmux$760 -port Y -portbit 7  => FAIL
+38 -mode const1 -cell $procmux$760 -port Y -portbit 7  => PASS

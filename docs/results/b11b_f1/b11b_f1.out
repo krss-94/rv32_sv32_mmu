@@ -1,0 +1,17 @@
+nohup: ignoring input
+=== B11b FULL SUMMARY ===
+/tmp/b11b_f1/seed_101.log:seed 101: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10266s)
+/tmp/b11b_f1/seed_101.log:programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=68521338
+/tmp/b11b_f1/seed_101.log:exit=0
+/tmp/b11b_f1/seed_102.log:seed 102: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10275s)
+/tmp/b11b_f1/seed_102.log:programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=68634757
+/tmp/b11b_f1/seed_102.log:exit=0
+/tmp/b11b_f1/seed_103.log:seed 103: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10276s)
+/tmp/b11b_f1/seed_103.log:programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=69063592
+/tmp/b11b_f1/seed_103.log:exit=0
+/tmp/b11b_f1/seed_104.log:seed 104: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10270s)
+/tmp/b11b_f1/seed_104.log:programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=68483059
+/tmp/b11b_f1/seed_104.log:exit=0
+/tmp/b11b_f1/seed_105.log:seed 105: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10267s)
+/tmp/b11b_f1/seed_105.log:programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=68503952
+/tmp/b11b_f1/seed_105.log:exit=0

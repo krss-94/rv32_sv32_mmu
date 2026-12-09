@@ -1,0 +1,50 @@
+--- a/rtl/core_top_pipelined.sv	2026-12-06 07:03:31.294877787 +0000
++++ b/rtl/core_top_pipelined.sv	2026-12-06 07:03:31.296187729 +0000
+@@ -344,6 +344,8 @@
+ 
+     logic        pend2_fire_valid;
+     logic        stall_memwb;
++    logic [4:0]  wb_rd_addr;
++    logic        wb_reg_write;
+ 
+     logic        pend2_active;
+     always_ff @(posedge clk or negedge rst_n) begin
+@@ -358,7 +360,10 @@
+         if (!rst_n) pend2_fire_valid <= 1'b0;
+         else if (!stall_memwb) begin
+             pend2_fire_valid <= wb_pend2_valid;
+-            pend2_fire_addr  <= wb_pend2_addr;
++            // B11c fix: the pend2 write lands AFTER the primary write. When both target the same register AND the primary write really
++            // reaches WB, the pend2 value is the dead one (AUIPC base when JALR rd == AUIPC rd; ADD result when LW rd == ADD rd): send it
++            // to x0. When the primary write was suppressed (LW page fault in MEM) the pend2 write is the only write and must land.
++            pend2_fire_addr  <= (wb_pend2_valid && wb_reg_write && (wb_pend2_addr == wb_rd_addr)) ? 5'd0 : wb_pend2_addr;
+             pend2_fire_data  <= wb_pend2_data;
+         end
+     end
+@@ -390,7 +395,7 @@
+ 
+     id_ex_reg u_id_ex (
+         .clk(clk), .rst_n(rst_n), .stall(stall_idex), .clear(flush_ex),
+-        .pc_in(fuse_idiom3 ? (id_pc + 32'd4) : id_pc),
++        .pc_in((fuse_idiom3 || fuse_idiom5) ? (id_pc + 32'd4) : id_pc),   // B11c fix: idiom 5 faults (LW in MEM) must report the LW pc, as idiom 3 already reports the JALR pc
+         .rs1_data_in(fuse_idiom3 ? fused_jalr_base : id_rs1_data),
+         .rs2_data_in(id_rs2_data),
+         .imm_in(fuse_idiom3 ? fusion_imm12 : id_imm_final),
+@@ -734,8 +739,6 @@
+ 
+     logic [31:0] wb_mem_rdata;
+     logic [31:0] wb_alu_result, wb_pc_plus4, wb_imm_out, wb_instr;
+-    logic [4:0]  wb_rd_addr;
+-    logic        wb_reg_write;
+     logic [1:0]  wb_result_src;
+     logic        wb_is_muldiv;
+ 
+@@ -792,7 +795,7 @@
+     assign dbg_wb_reg_addr  = wb_rd_addr;
+     assign dbg_wb_reg_wdata = wb_rd_data;
+ 
+-    assign dbg_pend2_fire = pend2_fire_valid;
++    assign dbg_pend2_fire = pend2_fire_valid && (pend2_fire_addr != 5'd0);   // B11c: dead pend2 writes are redirected to x0; not a commit
+     assign dbg_pend2_addr = pend2_fire_addr;
+     assign dbg_pend2_data = pend2_fire_data;
+ 

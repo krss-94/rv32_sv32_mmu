@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="monospace" font-size="13">
+<rect width="900" height="400" fill="#0d1117"/>
+<g fill="#161b22" stroke="#30363d" stroke-width="1.5">
+<rect x="20" y="60" width="90" height="60" rx="6"/><rect x="130" y="60" width="90" height="60" rx="6"/>
+<rect x="240" y="60" width="90" height="60" rx="6"/><rect x="350" y="60" width="90" height="60" rx="6"/>
+<rect x="460" y="60" width="90" height="60" rx="6"/>
+<rect x="130" y="200" width="150" height="70" rx="6" stroke="#58a6ff"/><rect x="560" y="200" width="150" height="70" rx="6" stroke="#58a6ff"/>
+<rect x="350" y="260" width="150" height="70" rx="6" stroke="#3fb950"/><rect x="350" y="160" width="150" height="50" rx="6" stroke="#d29922"/>
+<rect x="730" y="60" width="150" height="70" rx="6"/>
+</g>
+<g fill="#c9d1d9" text-anchor="middle">
+<text x="450" y="30" font-size="16" fill="#58a6ff">rv32_sv32_mmu : MMU in the RV32IM pipeline</text>
+<text x="65" y="95">IF</text><text x="175" y="95">ID</text><text x="285" y="95">EX</text><text x="395" y="95">MEM</text><text x="505" y="95">WB</text>
+<text x="205" y="230">ITLB (D2)</text><text x="205" y="250" fill="#8b949e">lookup in IF</text>
+<text x="635" y="230">DTLB (D1)</text><text x="635" y="250" fill="#8b949e">lookup in MEM</text>
+<text x="425" y="290">sv32_ptw_arb</text><text x="425" y="310" fill="#8b949e">+ 2-level PTW</text>
+<text x="425" y="183">sv32_perm (Svade, D4)</text>
+<text x="805" y="90">CSR file</text><text x="805" y="110" fill="#8b949e">satp, sstatus, S-trap</text>
+</g>
+<g stroke="#58a6ff" stroke-width="1.5" fill="none">
+<path d="M65 120 L65 160 L205 160 L205 200"/><path d="M395 120 L395 150 L635 150 L635 200"/>
+<path d="M280 235 L350 295"/><path d="M560 235 L500 295"/><path d="M425 260 L425 210"/>
+<path d="M805 60 L805 45 L285 45 L285 60"/>
+</g>
+<text x="20" y="380" fill="#8b949e">satp write kills in-flight walks, fills are generation-checked (D9). Traps do not kill walks. Fusion: B/D/X/Y verified, A/C not covered.</text>
+</svg>

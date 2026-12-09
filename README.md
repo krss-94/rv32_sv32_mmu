@@ -1,0 +1,81 @@
+# rv32_sv32_mmu
+
+A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table walker, ASID, 4 MiB superpages, `sfence.vma`, Svade) retrofitted into a pipelined RV32IM core, checked in lockstep against Spike with paging on, formally proven in part, mutation-tested, and timed on Artix-7.
+
+![ci](https://img.shields.io/badge/ci-NOT%20RUN%20YET-lightgrey) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+<!-- CI badge is a placeholder: ci.yml has never run on GitHub (docs/results/verif_summary.md). Replace after the first green run. -->
+
+![architecture](docs/arch.svg)
+
+## Scorecard
+
+Regenerate and check every row against the files: `python3 scripts/print_scorecard.py` (19/19 rows OK when this README was written).
+
+| What | Result | Source |
+|---|---|---|
+| Random lockstep vs Spike, fusion configs B/D/X/Y, after the Finding 1 fix | seeds 101-105 x 1000 programs (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/b11c_wrapup.md, b11b_f1/ |
+| Random lockstep vs Spike, BRAM core, configs A/C/ablation | seeds 101-105 x 1000, PASS=1000 DIV=0 GENFAIL=0 per seed | docs/results/b13d_bram.md, bram/seed_10*.log |
+| Lockstep, BRAM core, fusion configs B/D/X/Y | 100 programs, PASS=100, DIV=0, 6,856,728 Spike-side events (smaller than the 5 x 1000 runs) | docs/results/bram/lockstep_fusion/rand_fus/rand_summary.json |
+| Directed suite vs Spike (patched core) | 50/50 PASS (+ MPRV 2/2 on BRAM core, session log only) | b11c_wrapup.md, b13d_bram.md |
+| Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
+| Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
+| TLB yosys mutations | 135/142 killed; the 7 survivors proven equivalent by 1-step induction | tlb_mutants_all142.csv, b13c_limits.md |
+| Formal | perm unbounded; arb/PTW BMC+PDR; `mmu_top` BMC depth 30 (**bounded only**); `make formal` exit 0 after Finding 1 | verif_summary.md, b11c_wrapup.md |
+| Coverage | 124/132 functional bins; the 8 unhit are `same_tag` fills that need page tables changed without sfence (reachable in RTL, TB never does it), line 97.5 / branch 97.6 / toggle 96.6 | verif_summary.md, b6_coverage.md |
+| TLB-size sweep (simulation) | 288 unique runs, 0 failed; 12 kernels x 2 mappings x 12 (I,D) points | docs/results/sweep/, b13b_results.md |
+| Timing, core with BRAM, config A | closes at 14 ns, WNS +0.168 ns; 64 RAMB36 (47.4%); 3372 Slice LUTs | b13d_bram.md |
+| Timing, fusion configs B/C/D/X | close at 18 ns, WNS +0.166 to +0.526 ns | b13d_bram.md |
+| BRAM core equals original core | 288/288 sweep rows identical | docs/results/bram/sw_base.csv, sw_bram.csv |
+
+Everything above is **single-seed Vivado** and Verilator/Spike simulation. Nothing is claimed for CoreMark/Dhrystone/Embench (not run).
+
+## Mutation matrix (planted, system level)
+
+| Layer | Mutants | Killed by first |
+|---|---|---|
+| F (formal) | pm01-05, pm07, pm09-11 | perm_bmc, ptw_bmc24, mmu_top_dp30 |
+| S (sim bench) | pm06, pm08 | tlb_directed |
+| C (core) | pm12 (MPRV ignored for loads) | core:t_mprv_loadstore |
+
+12/12 killed, control pm00 survives (file: docs/results/mutation_report.md). Three mutants (pm07, pm09, pm11) are caught only by the 60-120 s mmu_top BMC.
+
+## TLB sweep
+
+![sweep](docs/results/tlb_sweep.png)
+
+- Miss cost is exactly **6 cycles and 2 PTW reads** (4 KiB page), 1 read for a 4 MiB page (b13b_results.md).
+- The TLB shows a cliff: ~25-30% miss rate while the working set exceeds D, ~0.3% once it fits. 4 MiB superpages remove the dependence on TLB size.
+- Kernels are synthetic. Area/Fmax Vivado points exist for **2 of 12** (4x4, 8x8) design points, so no area/Fmax trade-off curve is claimed.
+
+## Three bugs, root-caused
+
+1. **Stale walk fills the ITLB under the old root (B9c, D9).** `csrw satp` (same ASID, new root) as the last instruction of a code page, with the walk for the next page in flight. The walk finished under the frozen old root/ASID, filled the ITLB, the refetch hit it, and the OLD page ran (x10=1, Spike: 2). Found by `t_sf_satp_kill`. Fix: `walk_kill` on `sv32_mmu_top`, a generation counter checked at every fill, no satp freeze. Negative control fails exactly that test. (docs/decisions/D9.md, results/b9c_results.md)
+2. **Stale fetch-fault latch (latent B9a bug, found by B9b's `t_dt_hammer2`, D8).** A fetch fault could be latched in the MMU while `stall_pc_ifid` was high (data-walk freeze, load-use or muldiv stall). The capture required `!stall_pc_ifid`, so the I request never dropped; a later redirect changed the VA and the stale latch faulted the NEW address (spurious cause 12 on a mapped page). Fix: if a redirect arrives while IF is presenting a fault, drop the request for one cycle (`if_drop`), costing one cycle on that rare path. (docs/decisions/D8.md, results/b9b_results.md)
+3. **Fusion fix lost an ADD result (B11c).** The first fix for pend2 overwrite (clear when rd equal, done at ID) dropped the ADD result when the fused LW faulted. Found while re-running the suite on the corrected core; now done at WB capture only if the primary write reaches WB. New test `t_fused_mmu2` fails the old fix. (results/b11c_progress3.md)
+
+Also: Finding 1 (a pointer PTE with U/A/D set must fault, as Spike does) was found by the directed suite and adopted in B11c (rtl/core_patches/b11b/finding1_ptw_nonleaf_uad.patch).
+
+## Reproduce
+
+```
+make all          # lint, pytest, sim, sva, formal   (formal alone ~201 s)
+make cov          # coverage
+make mutants      # planted TLB/PTW/top mutants
+make lockstep     # B11a vs Spike    (needs the patched core, Spike, riscv gcc)
+make randlock     # B11b random lockstep (hours; see scripts/run_b11b_full.sh)
+python3 scripts/print_scorecard.py
+```
+Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` then the b11b Finding 1 patch (recipe in HANDOFF.md). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
+
+## Honest limitations
+
+- **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. The BRAM-core fusion lockstep is 100 programs, not 5 x 1000. Baseline paging work ran with FUSION_EN=0 (D3).
+- Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
+- SVA is simulation-only. `ci.yml` has never run on GitHub.
+- Vivado: single seed, 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
+- 10 of 12 TLB design points have no area/Fmax data; I != D never run in Vivado.
+- Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
+- Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
+- Sweep checksums are compared RTL-vs-RTL only. close_limits/6_marker_probe.py documents 12 data-kernel rows where RTL differs from Spike by exactly 0x1900; no probe result is recorded, cause unresolved. Still not run: close_limits/2, /5, /6 (docs/results/b13c_limits.md, status update at the end).
+- No demo GIF yet. Source: `sw/mmu/demo`, `docs/demo_script.md`.
+- License: this repo's code is Apache-2.0 (LICENSE); the base core in `core_b11c/` keeps its own MIT license file.

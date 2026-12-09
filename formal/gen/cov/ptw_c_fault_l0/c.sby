@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 24
+[engines]
+abc bmc3
+[script]
+read_verilog -formal -sv sv32_perm.sv
+read_verilog -formal -sv sv32_ptw.sv
+read_verilog -formal -sv  w.sv
+prep -top ptw_formal
+async2sync
+memory_map
+opt -fast
+[files]
+/home/parallels/rv32_sv32_mmu/formal/gen/sv32_perm.sv
+/home/parallels/rv32_sv32_mmu/formal/gen/sv32_ptw.sv
+w.sv

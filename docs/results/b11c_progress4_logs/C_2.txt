@@ -1,0 +1,21 @@
+PASS t_page_boundary_ifetch
+PASS t_perm_r_s
+PASS t_perm_r_u
+PASS t_perm_w_s
+PASS t_perm_w_u
+PASS t_perm_x_s
+PASS t_perm_x_u
+PASS t_ptw_during_muldiv_stall
+PASS t_reserved_wnr
+PASS t_satp_bare_off
+PASS t_satp_write_then_fetch
+PASS t_sfence_all
+PASS t_sfence_asid
+PASS t_sfence_va
+PASS t_sfence_va_asid_r2
+PASS t_smoke_boot
+PASS t_smoke_demand
+PASS t_smoke_paging
+PASS t_stale_tlb_without_sfence
+PASS t_store_fault_recovery
+=== RTL-vs-SPIKE PASS=20 FAIL=0 ===

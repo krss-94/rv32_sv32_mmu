@@ -1,0 +1,14 @@
+name,result,killed_by,layer,seconds,checks_run,why,detail
+pm00_control_identity,SURVIVED,,,79.7,15,"CONTROL: identical text, must SURVIVE every layer (proves the checks themselves pass)",passed every enabled layer
+pm01_skip_a_on_fetch,KILLED,perm_bmc,F,0.1,1,instruction fetch no longer faults on A=0 (Svade),SBY  6:07:25 The following tasks failed: ['bmc']
+pm02_skip_d_on_store,KILLED,perm_bmc,F,0.1,1,store no longer faults on D=0 (Svade),SBY  6:07:25 The following tasks failed: ['bmc']
+pm03_ignore_sum,KILLED,perm_bmc,F,0.1,1,S-mode load/store to a U page ignores sstatus.SUM,SBY  6:07:25 The following tasks failed: ['bmc']
+pm04_ignore_mxr,KILLED,perm_bmc,F,0.1,1,sstatus.MXR ignored (X-only page not readable),SBY  6:07:25 The following tasks failed: ['bmc']
+pm05_no_superpage_align_check,KILLED,ptw_bmc24,F,0.8,3,misaligned 4 MiB superpage leaf accepted,"ptw_bmc: BMC(depth 24): Output 7 of miter ""model/design_aiger"" was asserted in frame 4. Time =     0"
+pm06_sfence_ignores_asid,KILLED,tlb_directed,S,6.2,5,ASID-qualified sfence ignores its rs2 ASID and always uses ASID 0 (under-flush; the over-flush variant is architecturally invisible = equivalent),TLB_DIRECTED checks=25 errors=2 FAIL
+pm07_asid_top_bit_dropped,KILLED,mmu_top_dp30,F,69.9,15,TLB lookup compares only ASID[7:0],"mmu_top_dp: BMC(depth 30): Output 16 of miter ""model/design_aiger"" was asserted in frame 16. Time = "
+pm08_global_bit_ignored,KILLED,tlb_directed,S,6.4,5,global entries no longer match across ASIDs,TLB_DIRECTED checks=25 errors=5 FAIL
+pm09_ptw_fills_on_fault,KILLED,mmu_top_dp30,F,58.4,15,D-side walk that faulted still fills the TLB,"mmu_top_dp: BMC(depth 30): Output 1 of miter ""model/design_aiger"" was asserted in frame 4. Time =   "
+pm10_store_fault_cause,KILLED,ptw_bmc24,F,0.8,3,store page fault reports cause 13 instead of 15,"ptw_bmc: BMC(depth 24): Output 2 of miter ""model/design_aiger"" was asserted in frame 4. Time =     0"
+pm11_stale_satp_walk_not_killed,KILLED,mmu_top_dp30,F,59.0,15,a satp write does not invalidate an in-flight walk (the B9c bug),"mmu_top_dp: BMC(depth 30): Output 2 of miter ""model/design_aiger"" was asserted in frame 8. Time =   "
+pm12_mprv_ignored_for_loads,KILLED,core:t_mprv_loadstore,C,13.1,1,MPRV only applies to stores,

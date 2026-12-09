@@ -1,0 +1,3 @@
+name,result,killed_by,layer,seconds,checks_run,why,detail
+pm07_asid_top_bit_dropped,SURVIVED,,,95.2,59,TLB lookup compares only ASID[7:0],passed every enabled layer
+pm11_stale_satp_walk_not_killed,SURVIVED,,,93.9,59,a satp write does not invalidate an in-flight walk (the B9c bug),passed every enabled layer

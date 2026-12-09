@@ -1,0 +1,804 @@
+diff -ruN pa/rtl/core_top_pipelined.sv pb/rtl/core_top_pipelined.sv
+--- pa/rtl/core_top_pipelined.sv	2026-12-04 05:54:05.411714804 +0000
++++ pb/rtl/core_top_pipelined.sv	2026-12-04 05:54:05.413435100 +0000
+@@ -32,13 +32,17 @@
+     output logic [31:0] dbg_mcause,
+     output logic [31:0] dbg_mtval,
+ 
+-    /* B8b: sfence.vma request from the instruction in EX (1-cycle pulse).
+-     * Reserved for the MMU (B9); nothing consumes it yet. */
++    /* B8b: sfence.vma request from the instruction in EX (1-cycle pulse); B9a feeds it to the MMU. */
+     output logic        mmu_sfence_valid,
+     output logic        mmu_sfence_rs1_x0,
+     output logic        mmu_sfence_rs2_x0,
+     output logic [31:0] mmu_sfence_vaddr,
+-    output logic [8:0]  mmu_sfence_asid
++    output logic [8:0]  mmu_sfence_asid,
++
++    /* B9a: ITLB / walker debug counters (not architectural) */
++    output logic [31:0] dbg_itlb_hit_cnt,    /* fetch lookups that hit (paging on, IF advancing) */
++    output logic [31:0] dbg_itlb_miss_cnt,   /* fetch requests that needed a walk (one per request) */
++    output logic [31:0] dbg_ptw_rd_cnt       /* walker memory reads */
+ );
+     localparam int MEM_WORDS = MEM_BYTES/4;
+     /* verilator lint_off UNDRIVEN */
+@@ -53,23 +57,96 @@
+ `endif
+ 
+     logic [31:0] pc, pc_next;
++    logic        pc_redirect;
++    logic [1:0]  csr_priv;
++    logic [31:0] csr_satp;
++    logic        flush_id;
++    logic        stall_pc_ifid;
++
++    /* ================= B9a: instruction-fetch translation (D2) =================
++     * The ITLB lookup for the fetch address `pc` is combinational inside sv32_mmu_top.
++     *   hit  -> i_done, PA used this cycle (same timing as the old untranslated fetch)
++     *   miss -> IF waits: pc holds, bubbles enter IF/ID, the walker runs
++     *   fault-> a NOP tagged "fetch fault" enters the pipe; the trap is taken in EX (D7)
++     * Walker contracts (HANDOFF B7): hold the request stable until done, no kill port,
++     * drop the request >=1 cycle after a fault. A redirect while a request is outstanding
++     * therefore ORPHANS it: the old request (va/xlate/eff_s) is held until the MMU says
++     * done, its result is thrown away, then one idle cycle, then fetch resumes. */
++    logic        i_done, i_fault;
++    logic [31:0] i_pa;
++    logic [3:0]  i_cause;
++    logic        if_orphan, if_drop, if_fhold;
++    logic [31:0] if_orph_va;
++    logic        if_orph_xlate, if_orph_eff_s;
++
++    wire         fetch_xlate = csr_satp[31] && (csr_priv != 2'b11);   /* MPRV never applies to fetch */
++    wire         fetch_eff_s = (csr_priv == 2'b01);
++    wire         i_req_valid = !(if_drop || if_fhold);
++    wire  [31:0] i_va        = if_orphan ? if_orph_va    : pc;
++    wire         i_xlate_en  = if_orphan ? if_orph_xlate : fetch_xlate;
++    wire         i_eff_s     = if_orphan ? if_orph_eff_s : fetch_eff_s;
++    wire         if_normal   = !if_orphan && !if_drop && !if_fhold;
++    wire         if_ok       = if_normal && i_done && !i_fault;       /* a PA is available for pc */
++    wire         if_flt_new  = if_normal && i_done &&  i_fault;       /* fetch page fault for pc  */
++    wire         if_wait     = if_normal && !i_done;                  /* ITLB miss, walk running  */
++    wire         if_bubble   = !if_ok && !if_flt_new;                 /* pc holds, NOP enters     */
++    wire         if_kill     = pc_redirect || flush_id;
++    wire         i_busy_now  = i_req_valid && i_xlate_en && !i_done;  /* walk outstanding         */
++
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n) begin
++            if_orphan <= 1'b0; if_drop <= 1'b0; if_fhold <= 1'b0;
++            if_orph_va <= 32'b0; if_orph_xlate <= 1'b0; if_orph_eff_s <= 1'b0;
++        end else begin
++            if_drop <= 1'b0;
++            if (if_orphan) begin
++                if (i_done) begin if_orphan <= 1'b0; if_drop <= 1'b1; end
++            end else if (if_kill && i_busy_now) begin
++                if_orphan <= 1'b1; if_orph_va <= pc;
++                if_orph_xlate <= i_xlate_en; if_orph_eff_s <= i_eff_s;
++            end
++            /* after a captured fetch fault stop fetching until the trap/redirect arrives
++             * (also gives the MMU its required idle cycle after a fault-done) */
++            if (if_kill)                             if_fhold <= 1'b0;
++            else if (if_flt_new && !stall_pc_ifid)   if_fhold <= 1'b1;
++        end
++    end
++
++    /* satp ASID/PPN are frozen while a walk is outstanding (a satp write can commit in EX
++     * behind it; the MMU fills with the live ASID and the walker latches PPN at grant). */
++    logic        i_busy_q;
++    logic [8:0]  asid_q;
++    logic [21:0] ppn_q;
++    wire  [8:0]  mmu_asid = i_busy_q ? asid_q : csr_satp[30:22];
++    wire  [21:0] mmu_ppn  = i_busy_q ? ppn_q  : csr_satp[21:0];
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n) begin i_busy_q <= 1'b0; asid_q <= 9'b0; ppn_q <= 22'b0; end
++        else begin i_busy_q <= i_busy_now; asid_q <= mmu_asid; ppn_q <= mmu_ppn; end
++    end
++
+     /* verilator lint_off UNUSEDSIGNAL */
+-    wire  [31:0] imem_off      = pc - MEM_BASE;
+-    wire  [31:0] imem_off_next = (pc + 32'd4) - MEM_BASE;
++    wire  [31:0] imem_off      = i_pa - MEM_BASE;
++    wire  [31:0] imem_off_next = (i_pa + 32'd4) - MEM_BASE;   /* fusion lookahead: only valid inside a page -> FUSION_EN=0 with paging (D3) */
+     /* verilator lint_on UNUSEDSIGNAL */
+ 
+     logic [31:0] pc_d, if_instr_r, if_instr_next_r;
+-    logic        flush_id;
+-    logic        stall_pc_ifid;
++    logic        if_fault_r;
+     always_ff @(posedge clk or negedge rst_n) begin
+         if (!rst_n) begin
+-            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013;
++            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013; if_fault_r <= 1'b0;
+         end else if (flush_id) begin
+-            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013;
++            pc_d <= MEM_BASE; if_instr_r <= 32'h00000013; if_instr_next_r <= 32'h00000013; if_fault_r <= 1'b0;
+         end else if (!stall_pc_ifid) begin
+             pc_d <= pc;
+-            if_instr_r      <= imem[imem_off[16:2]];
+-            if_instr_next_r <= imem[imem_off_next[16:2]];
++            if (if_ok) begin
++                if_instr_r      <= imem[imem_off[16:2]];
++                if_instr_next_r <= imem[imem_off_next[16:2]];
++                if_fault_r      <= 1'b0;
++            end else begin
++                if_instr_r      <= 32'h00000013;
++                if_instr_next_r <= 32'h00000013;
++                if_fault_r      <= if_flt_new;
++            end
+         end
+     end
+ 
+@@ -80,16 +157,22 @@
+     logic [4:0]  mem_rd_addr;
+     logic        mem_mem_read;
+ 
++    wire ifid_clear = flush_id || ((fuse_idiom1 || fuse_idiom2 || fuse_idiom3 || fuse_idiom4 || fuse_idiom5) && !stall_pc_ifid);
++    logic id_ifault, ex_ifault;   /* B9a: fetch-fault tag follows the bubble IF/ID -> ID/EX */
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n)              id_ifault <= 1'b0;
++        else if (ifid_clear)     id_ifault <= 1'b0;
++        else if (!stall_pc_ifid) id_ifault <= if_fault_r;
++    end
+     if_id_reg u_if_id (
+         .clk(clk), .rst_n(rst_n), .stall(stall_pc_ifid),
+-        .clear(flush_id || ((fuse_idiom1 || fuse_idiom2 || fuse_idiom3 || fuse_idiom4 || fuse_idiom5) && !stall_pc_ifid)),
++        .clear(ifid_clear),
+         .pc_in(pc_d), .instr_in(if_instr_r), .instr_next_in(if_instr_next_r),
+         .lookahead_valid_in(!flush_id),
+         .pc_out(id_pc), .instr_out(id_instr), .instr_next_out(id_instr_next),
+         .lookahead_valid_out(id_lookahead_valid)
+     );
+ 
+-    logic        pc_redirect;
+     always_ff @(posedge clk or negedge rst_n) begin
+         if (!rst_n) pc <= MEM_BASE;
+         else if (pc_redirect || !stall_pc_ifid) pc <= pc_next;
+@@ -230,6 +313,11 @@
+     wire [31:0] id_imm_final = any_fuse_imm ? fusion_result_imm : id_imm;
+ 
+     logic        stall_idex, flush_ex;
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n)           ex_ifault <= 1'b0;
++        else if (flush_ex)    ex_ifault <= 1'b0;
++        else if (!stall_idex) ex_ifault <= id_ifault;
++    end
+ 
+     /* verilator lint_off UNOPTPUBLIC */
+     wire fusion_active /*verilator public_flat_rw*/ = (fuse_idiom1 || fuse_idiom2 || fuse_idiom3 || fuse_idiom4 || fuse_idiom5) && !stall_idex && !flush_ex;
+@@ -418,9 +506,8 @@
+     logic        trap_taken;
+     /* B8a: CSR access check (priv/read-only) and 'does this CSR op write' (csrrs/csrrc rs1=x0 does not) */
+     logic        csr_illegal, ex_csr_wr, ex_csr_bad;
+-    logic [1:0]  csr_priv;
+     /* verilator lint_off UNUSEDSIGNAL */
+-    logic [31:0] csr_mstatus, csr_sscratch, csr_scause, csr_stval, csr_satp;
++    logic [31:0] csr_mstatus, csr_sscratch, csr_scause, csr_stval;
+     /* verilator lint_on UNUSEDSIGNAL */
+     logic [31:0] csr_medeleg, csr_stvec, csr_sepc;
+     assign ex_csr_wr  = (ex_csr_op == 2'b01) || (ex_rs1_addr != 5'd0);
+@@ -433,6 +520,7 @@
+     trap_unit u_trap (
+         .illegal_instr(ex_illegal_instr | ex_csr_bad), .sys_op(ex_sys_op), .priv(csr_priv),
+         .medeleg(csr_medeleg), .faulting_instr(ex_instr),
++        .ifault(ex_ifault), .ifault_va(ex_pc),
+         .trap_taken(trap_taken), .trap_to_s(trap_to_s), .trap_cause(trap_cause), .trap_tval(trap_tval),
+         .mret_ok(mret_ok), .sret_ok(sret_ok), .sfence_ok(sfence_ok)
+     );
+@@ -482,16 +570,21 @@
+     end
+ 
+     logic [31:0] redirect_target;
+-    assign pc_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken || mret_ok || sret_ok;
++    /* B9a: a satp write or sfence.vma changes how younger fetches translate -> refetch the
++     * next instruction (D7). ex_csr_we / mmu_sfence_valid already exclude stalled cycles. */
++    wire ex_satp_wr    = ex_csr_we && (ex_csr_addr == 12'h180);
++    wire ex_flush_next = ex_satp_wr || mmu_sfence_valid;
++    assign pc_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken || mret_ok || sret_ok || ex_flush_next;
+     always_comb begin
+         if (trap_taken)          redirect_target = trap_target;
+         else if (mret_ok)        redirect_target = mepc;
+         else if (sret_ok)        redirect_target = csr_sepc;
++        else if (ex_flush_next)  redirect_target = ex_pc + 32'd4;
+         else if (ex_is_jalr)     redirect_target = (fwd_a_val + ex_imm) & ~32'd1;
+         else if (ex_fuse4_valid) redirect_target = ex_fuse4_target;
+         else                     redirect_target = ex_pc + ex_imm;
+     end
+-    assign pc_next = pc_redirect ? redirect_target : (stall_pc_ifid ? pc : pc + 32'd4);
++    assign pc_next = pc_redirect ? redirect_target : ((stall_pc_ifid || if_bubble) ? pc : pc + 32'd4);
+ 
+     assign dbg_trap_taken = trap_taken;
+     assign dbg_mepc   = mepc;
+@@ -670,4 +763,80 @@
+     assign dbg_pend2_fire = pend2_fire_valid;
+     assign dbg_pend2_addr = pend2_fire_addr;
+     assign dbg_pend2_data = pend2_fire_data;
++
++    /* ================= B9a: MMU instance, walker memory port, counters ================= */
++    logic        mmu_mem_rd, mmu_mem_rvalid;
++    logic [31:0] mmu_mem_addr, mmu_mem_rdata;
++    /* verilator lint_off UNUSEDSIGNAL */
++    logic [31:0] d_pa_unused;
++    logic        d_done_unused, d_fault_unused;
++    logic [3:0]  d_cause_unused;
++    /* verilator lint_on UNUSEDSIGNAL */
++
++    sv32_mmu_top #(.I_ENTRIES(4), .D_ENTRIES(4), .ARB_MODE(0)) u_mmu (
++        .clk(clk), .rst_n(rst_n),
++        .satp_ppn(mmu_ppn), .satp_asid(mmu_asid),
++        .i_req_valid(i_req_valid), .i_xlate_en(i_xlate_en), .i_va(i_va), .i_eff_s(i_eff_s),
++        .i_done(i_done), .i_pa(i_pa), .i_fault(i_fault), .i_cause(i_cause),
++        /* data side stays untranslated in B9a (B9b) */
++        .d_req_valid(1'b0), .d_xlate_en(1'b0), .d_va(32'b0), .d_store(1'b0), .d_eff_s(1'b0),
++        .d_sum(1'b0), .d_mxr(1'b0),
++        .d_done(d_done_unused), .d_pa(d_pa_unused), .d_fault(d_fault_unused), .d_cause(d_cause_unused),
++        .sf_v(mmu_sfence_valid), .sf_va_v(!mmu_sfence_rs1_x0), .sf_va(mmu_sfence_vaddr),
++        .sf_asid_v(!mmu_sfence_rs2_x0), .sf_asid(mmu_sfence_asid),
++        .mem_rd(mmu_mem_rd), .mem_addr(mmu_mem_addr), .mem_rvalid(mmu_mem_rvalid), .mem_rdata(mmu_mem_rdata)
++    );
++
++    /* Walker memory port: a third read port on dmem (page tables live in dmem, like data).
++     * Response: rvalid one cycle after mem_rd (PTW needs >= 1). Arbitration against MEM:
++     * the walker never stalls MEM and MEM never stalls the walker; instead, if MEM commits a
++     * store to the SAME word in the cycle of the walker read, the stored bytes are merged
++     * into the word the walker sees, so the walker observes the memory state after that
++     * store (same write-enable condition as the dmem write above). */
++    wire  [31:0] w_off = mmu_mem_addr - MEM_BASE;
++    logic [31:0] w_word;
++    always_comb begin
++        w_word = dmem[w_off[16:2]];
++        if (!stall_exmem && (dmem_off[16:2] == w_off[16:2])) begin
++            if (dmem_byte_we[0]) w_word[7:0]   = dmem_wdata_shifted[7:0];
++            if (dmem_byte_we[1]) w_word[15:8]  = dmem_wdata_shifted[15:8];
++            if (dmem_byte_we[2]) w_word[23:16] = dmem_wdata_shifted[23:16];
++            if (dmem_byte_we[3]) w_word[31:24] = dmem_wdata_shifted[31:24];
++        end
++    end
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n) mmu_mem_rvalid <= 1'b0;
++        else        mmu_mem_rvalid <= mmu_mem_rd;
++    end
++    always_ff @(posedge clk) mmu_mem_rdata <= w_word;
++
++    /* debug counters */
++    logic if_wait_q;
++    always_ff @(posedge clk or negedge rst_n) begin
++        if (!rst_n) begin
++            dbg_itlb_hit_cnt <= 32'b0; dbg_itlb_miss_cnt <= 32'b0; dbg_ptw_rd_cnt <= 32'b0; if_wait_q <= 1'b0;
++        end else begin
++            if_wait_q <= if_wait;
++            if (if_ok && fetch_xlate && !stall_pc_ifid) dbg_itlb_hit_cnt  <= dbg_itlb_hit_cnt  + 32'd1;
++            if (if_wait && !if_wait_q)                  dbg_itlb_miss_cnt <= dbg_itlb_miss_cnt + 32'd1;
++            if (mmu_mem_rd)                             dbg_ptw_rd_cnt    <= dbg_ptw_rd_cnt    + 32'd1;
++        end
++    end
++
++`ifdef B9A_TAP
++    /* windowed per-cycle tap, default OFF. Build with -DB9A_TAP; run with +tap_lo=<cycle> +tap_hi=<cycle>.
++     * Output goes to stderr (redirect to /dev/null unless debugging). */
++    integer tap_cyc, tap_lo, tap_hi;
++    initial begin
++        tap_cyc = 0; tap_lo = 0; tap_hi = 0;
++        if (!$value$plusargs("tap_lo=%d", tap_lo)) tap_lo = 0;
++        if (!$value$plusargs("tap_hi=%d", tap_hi)) tap_hi = 0;
++    end
++    always @(posedge clk) begin
++        tap_cyc <= tap_cyc + 1;
++        if (tap_cyc >= tap_lo && tap_cyc < tap_hi)
++            $fwrite(32'h80000002, "TAP cyc=%0d pc=%08x va=%08x xl=%b done=%b flt=%b wait=%b orph=%b drop=%b fhold=%b rd=%b stall=%b kill=%b\n",
++                    tap_cyc, pc, i_va, i_xlate_en, i_done, i_fault, if_wait, if_orphan, if_drop, if_fhold, mmu_mem_rd, stall_pc_ifid, if_kill);
++    end
++`endif
+ endmodule
+diff -ruN pa/rtl/trap_unit.sv pb/rtl/trap_unit.sv
+--- pa/rtl/trap_unit.sv	2026-12-04 05:54:05.411762865 +0000
++++ pb/rtl/trap_unit.sv	2026-12-04 05:54:05.413477336 +0000
+@@ -8,7 +8,7 @@
+  *                   [0]=ecall [1]=mret [2]=sret [3]=sfence.vma
+  *   Privilege misuse (mret below M, sret/sfence.vma in U) is added to illegal here.
+  *   Delegation: to S iff priv != M and medeleg[cause] (priv spec 3.1.8).
+- *   Causes: illegal=2, ecall from U/S/M = 8/9/11 (= 8 + priv).
++ *   Causes: illegal=2, ecall from U/S/M = 8/9/11 (= 8 + priv), B9a: fetch page fault=12 (tval = fetch VA).
+  *   tval: faulting instruction bits for illegal, 0 for ecall (matches Spike).
+  */
+ module trap_unit (
+@@ -17,6 +17,8 @@
+     input  logic [1:0]  priv,
+     input  logic [31:0] medeleg,
+     input  logic [31:0] faulting_instr,
++    input  logic        ifault,       /* B9a: instruction in EX is a fetch-fault bubble */
++    input  logic [31:0] ifault_va,    /* its fetch VA (= ex_pc) */
+ 
+     output logic        trap_taken,
+     output logic        trap_to_s,
+@@ -33,11 +35,12 @@
+     wire sret_bad   = sys_op[2] && is_u;
+     wire sfence_bad = sys_op[3] && is_u;
+     wire illegal_any = illegal_instr || mret_bad || sret_bad || sfence_bad;
+-    wire ecall       = sys_op[0] && !illegal_any;
++    wire ecall       = sys_op[0] && !illegal_any && !ifault;
+ 
+-    assign trap_taken = illegal_any || ecall;
+-    assign trap_cause = illegal_any ? 32'd2 : (32'd8 + {30'b0, priv});
+-    assign trap_tval  = illegal_any ? faulting_instr : 32'b0;
++    /* fetch page fault (cause 12) has the highest priority: the instruction was never fetched */
++    assign trap_taken = ifault || illegal_any || ecall;
++    assign trap_cause = ifault ? 32'd12 : illegal_any ? 32'd2 : (32'd8 + {30'b0, priv});
++    assign trap_tval  = ifault ? ifault_va : illegal_any ? faulting_instr : 32'b0;
+     assign trap_to_s  = !is_m && medeleg[trap_cause[4:0]];
+ 
+     assign mret_ok   = sys_op[1] && is_m;
+diff -ruN pa/sw/test/stage_ifetch/t_if_demand_map.s pb/sw/test/stage_ifetch/t_if_demand_map.s
+--- pa/sw/test/stage_ifetch/t_if_demand_map.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_demand_map.s	2026-12-04 05:54:05.415057692 +0000
+@@ -0,0 +1,54 @@
++# B9a lockstep test (fetch-side paging): unmapped fetch faults, handler maps the page + sfence.vma, mret retries
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x2000
++spay:                           # runs at VA 0x00400000 once mapped
++    li    x10, 0x77
++    addi  x10, x10, 1
++    ecall
++    li    x7, 0xBAD
++.org 0x2400
++.align 2
++mh:
++    csrr  x20, mcause
++    li    t0, 12
++    bne   x20, t0, other
++    li    t0, 0x20004801        # map: L1[1] -> L0
++    sw    t0, 4(s0)
++    li    t0, 0x200008CF        # L0[0] -> PA 0x80002000, V R W X A D
++    sw    t0, 0(s1)
++    csrr  x21, mepc
++    csrr  x22, mtval
++    sfence.vma
++    mret                        # retry the faulting fetch
++other:
++    csrr  x25, mcause
++    csrr  x26, mepc
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_identity.s pb/sw/test/stage_ifetch/t_if_identity.s
+--- pa/sw/test/stage_ifetch/t_if_identity.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_identity.s	2026-12-04 05:54:05.415093785 +0000
+@@ -0,0 +1,44 @@
++# B9a lockstep test (fetch-side paging): identity superpage, S-mode fetch with paging on
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0
++    la    t0, spay
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD
++spay:
++    li    x10, 0x1234
++    addi  x10, x10, 1
++    li    x11, 7
++    add   x12, x10, x11
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_nox.s pb/sw/test/stage_ifetch/t_if_nox.s
+--- pa/sw/test/stage_ifetch/t_if_nox.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_nox.s	2026-12-04 05:54:05.415110647 +0000
+@@ -0,0 +1,46 @@
++# B9a lockstep test (fetch-side paging): fetch of an X=0 page -> instruction page fault (mcause 12, mtval = VA)
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x20004801        # L1[1] -> L0 table @0x80012000
++    sw    t0, 4(s0)
++    li    t0, 0x200008C3        # L0[0] -> PA 0x80002000, V R A D (no X)
++    sw    t0, 0(s1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x2000
++    li    x7, 0xBAD             # must never execute
++    ecall
++.org 0x2400
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_remap4k.s pb/sw/test/stage_ifetch/t_if_remap4k.s
+--- pa/sw/test/stage_ifetch/t_if_remap4k.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_remap4k.s	2026-12-04 05:54:05.415137910 +0000
+@@ -0,0 +1,50 @@
++# B9a lockstep test (fetch-side paging): 4 KiB remapped code page (VA 0x00400000 -> PA 0x80002000)
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x20004801        # L1[1] -> L0 table @0x80012000
++    sw    t0, 4(s0)
++    li    t0, 0x200008CF        # L0[0] -> PA 0x80002000, V R W X A D
++    sw    t0, 0(s1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x2000
++spay:                           # runs at VA 0x00400000
++    li    x10, 0x1234
++    addi  x10, x10, 1
++    li    x11, 0x77
++    ecall
++    li    x7, 0xBAD
++.org 0x2400
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_satp_write.s pb/sw/test/stage_ifetch/t_if_satp_write.s
+--- pa/sw/test/stage_ifetch/t_if_satp_write.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_satp_write.s	2026-12-04 05:54:05.415154919 +0000
+@@ -0,0 +1,46 @@
++# B9a lockstep test (fetch-side paging): satp written from S-mode: refetch after the write, on and off
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0
++    la    t0, spay
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD
++spay:
++    li    x10, 1
++    li    t0, 0x80080011
++    csrw  satp, t0              # paging on (identity): next fetch is translated
++    li    x11, 2
++    addi  x11, x11, 3
++    sfence.vma
++    li    x12, 4
++    csrw  satp, x0              # back to bare
++    li    x13, 5
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_shadow_fall.s pb/sw/test/stage_ifetch/t_if_shadow_fall.s
+--- pa/sw/test/stage_ifetch/t_if_shadow_fall.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_shadow_fall.s	2026-12-04 05:54:05.415215133 +0000
+@@ -0,0 +1,55 @@
++# B9a lockstep test (fetch-side paging): not-taken branch: the fetch of the unmapped next page is real -> cause 12, mepc=mtval=0x00401000
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x20004801        # L1[1] -> L0 table @0x80012000
++    sw    t0, 4(s0)
++    li    t0, 0x20000CCF       # L0[0] -> PA 0x80003000, V R W X A D ; L0[1] stays invalid
++    sw    t0, 0(s1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x3000
++spay:                           # VA 0x00400000
++    li    x10, 0x11
++    j     lastbr
++.org 0x3100
++back:
++    li    x11, 0x22
++    ecall
++    li    x7, 0xBAD
++.org 0x3FFC
++lastbr:
++    bne  x0, x0, back           # last word of the page; the sequential fetch (VA 0x00401000) is unmapped
++.org 0x4400
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_shadow_taken.s pb/sw/test/stage_ifetch/t_if_shadow_taken.s
+--- pa/sw/test/stage_ifetch/t_if_shadow_taken.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_shadow_taken.s	2026-12-04 05:54:05.415227526 +0000
+@@ -0,0 +1,55 @@
++# B9a lockstep test (fetch-side paging): taken branch in the shadow of an unmapped next-page fetch: the fetch fault must NOT trap
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x20004801        # L1[1] -> L0 table @0x80012000
++    sw    t0, 4(s0)
++    li    t0, 0x20000CCF       # L0[0] -> PA 0x80003000, V R W X A D ; L0[1] stays invalid
++    sw    t0, 0(s1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x3000
++spay:                           # VA 0x00400000
++    li    x10, 0x11
++    j     lastbr
++.org 0x3100
++back:
++    li    x11, 0x22
++    ecall
++    li    x7, 0xBAD
++.org 0x3FFC
++lastbr:
++    beq  x0, x0, back           # last word of the page; the sequential fetch (VA 0x00401000) is unmapped
++.org 0x4400
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_super.s pb/sw/test/stage_ifetch/t_if_super.s
+--- pa/sw/test/stage_ifetch/t_if_super.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_super.s	2026-12-04 05:54:05.415240260 +0000
+@@ -0,0 +1,44 @@
++# B9a lockstep test (fetch-side paging): 4 MiB superpage code (VA 0x00800400 -> PA 0x80000400)
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[2] -> 4 MiB superpage PA 0x80000000 (VA 0x00800000)
++    sw    t0, 8(s0)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00800400
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x400
++spay:                           # runs at VA 0x00800400
++    li    x10, 0x5A5A
++    li    x11, 3
++    sll   x12, x10, x11
++    ecall
++    li    x7, 0xBAD
++.org 0x800
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pa/sw/test/stage_ifetch/t_if_upage.s pb/sw/test/stage_ifetch/t_if_upage.s
+--- pa/sw/test/stage_ifetch/t_if_upage.s	1970-01-01 00:00:00.000000000 +0000
++++ pb/sw/test/stage_ifetch/t_if_upage.s	2026-12-04 05:54:05.415251348 +0000
+@@ -0,0 +1,46 @@
++# B9a lockstep test (fetch-side paging): S-mode fetch from a U=1 page -> instruction page fault
++# Page tables live in dmem (walker reads dmem). Final state compared with Spike; x31=0x600D marks the end.
++.section .text
++.globl _start
++_start:
++    la    t0, mh
++    csrw  mtvec, t0
++    li    s0, 0x80011000        # L1 table
++    li    s1, 0x80012000        # L0 table
++    li    t0, 0x200000CF        # L1[0x200]: 4 MiB identity superpage 0x80000000, V R W X A D
++    li    t1, 0x800
++    add   t1, s0, t1
++    sw    t0, 0(t1)
++    li    t0, 0x20004801        # L1[1] -> L0 table @0x80012000
++    sw    t0, 4(s0)
++    li    t0, 0x200008DB        # L0[0] -> PA 0x80002000, V R X U A D
++    sw    t0, 0(s1)
++    li    t0, 0x80080011        # satp: MODE=1 ASID=0 PPN=0x80011
++    csrw  satp, t0
++    sfence.vma
++    li    t0, 0x1000
++    csrc  mstatus, t0
++    li    t0, 0x800
++    csrs  mstatus, t0           # MPP = S
++    li    t0, 0x00400000
++    csrw  mepc, t0
++    mret
++    li    x7, 0xBAD             # wrong path after mret
++    li    x7, 0xBAD
++.org 0x2000
++    li    x7, 0xBAD             # must never execute (S-mode never fetches from a U page)
++    ecall
++.org 0x2400
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done

@@ -1,0 +1,867 @@
+{
+ "sims": {
+  "Y_fusion_br": {
+   "path": "/home/claude/ls_w/core_Y_fusion_br/ls_Y_fusion_br",
+   "md5": "139cada945870891b26126a30804d4df"
+  }
+ },
+ "results": [
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_d4_inv_drop",
+   "build": "build",
+   "counts": {
+    "reg": 12545,
+    "store": 12318,
+    "csr": 9,
+    "trap": 0
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_d4_recovery",
+   "build": "build",
+   "counts": {
+    "reg": 13893,
+    "store": 12679,
+    "csr": 37,
+    "trap": 7
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_fault_fetch",
+   "build": "build",
+   "counts": {
+    "reg": 14248,
+    "store": 13532,
+    "csr": 37,
+    "trap": 5
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_fault_load",
+   "build": "build",
+   "counts": {
+    "reg": 14312,
+    "store": 13547,
+    "csr": 33,
+    "trap": 5
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_fault_store",
+   "build": "build",
+   "counts": {
+    "reg": 14331,
+    "store": 13557,
+    "csr": 37,
+    "trap": 5
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ad_super",
+   "build": "build",
+   "counts": {
+    "reg": 12139,
+    "store": 11504,
+    "csr": 29,
+    "trap": 5
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_asid_isolation",
+   "build": "build",
+   "counts": {
+    "reg": 18015,
+    "store": 16010,
+    "csr": 104,
+    "trap": 18
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_back_to_back_faults",
+   "build": "build",
+   "counts": {
+    "reg": 16620,
+    "store": 13652,
+    "csr": 149,
+    "trap": 35
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_dfault_after_muldiv",
+   "build": "build",
+   "counts": {
+    "reg": 14815,
+    "store": 13020,
+    "csr": 89,
+    "trap": 20
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ecall_paging",
+   "build": "build",
+   "counts": {
+    "reg": 16164,
+    "store": 14868,
+    "csr": 89,
+    "trap": 13
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_fault_in_branch_shadow",
+   "build": "build",
+   "counts": {
+    "reg": 15067,
+    "store": 13850,
+    "csr": 57,
+    "trap": 12
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_fault_no_side_effects",
+   "build": "build",
+   "counts": {
+    "reg": 15114,
+    "store": 12921,
+    "csr": 49,
+    "trap": 10
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_fused_mmu",
+   "build": "build",
+   "counts": {
+    "reg": 15741,
+    "store": 13770,
+    "csr": 48,
+    "trap": 9
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_fused_mmu2",
+   "build": "build",
+   "counts": {
+    "reg": 18685,
+    "store": 14724,
+    "csr": 170,
+    "trap": 30
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_global_pages_r2",
+   "build": "build",
+   "counts": {
+    "reg": 16155,
+    "store": 15472,
+    "csr": 20,
+    "trap": 2
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ifetch_fault_recovery",
+   "build": "build",
+   "counts": {
+    "reg": 14511,
+    "store": 12916,
+    "csr": 79,
+    "trap": 17
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_invalid_l0",
+   "build": "build",
+   "counts": {
+    "reg": 16300,
+    "store": 14910,
+    "csr": 73,
+    "trap": 13
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_invalid_l1",
+   "build": "build",
+   "counts": {
+    "reg": 15946,
+    "store": 14784,
+    "csr": 57,
+    "trap": 10
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_mprv_loadstore",
+   "build": "build_ss",
+   "counts": {
+    "reg": 15695,
+    "store": 13781,
+    "csr": 200,
+    "trap": 19
+   },
+   "waived_csr": {
+    "784": 20
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_mprv_perms",
+   "build": "build_ss",
+   "counts": {
+    "reg": 31659,
+    "store": 18350,
+    "csr": 3118,
+    "trap": 329
+   },
+   "waived_csr": {
+    "784": 330
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_mxr_on_off",
+   "build": "build",
+   "counts": {
+    "reg": 37217,
+    "store": 19250,
+    "csr": 767,
+    "trap": 117
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_nested_fault_in_handler",
+   "build": "build",
+   "counts": {
+    "reg": 15508,
+    "store": 13927,
+    "csr": 81,
+    "trap": 17
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_nonleaf_adu_bits",
+   "build": "build",
+   "counts": {
+    "reg": 13561,
+    "store": 12661,
+    "csr": 41,
+    "trap": 8
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "XFAIL",
+   "xfail_reason": "Finding 1: pointer PTE with U/A/D set is translated (sv32_ptw.sv:107)",
+   "why": [
+    "divergence"
+   ],
+   "divergence": {
+    "stream": "reg",
+    "index": 0,
+    "pc": "0x00000000",
+    "asm": "? (not in .dis: executed through a remapped virtual address)",
+    "spike": "pc=00000000 instr=00000000 x1=00000000",
+    "rtl": "pc=00000000 instr=00000000 x1=00000000",
+    "last_commits": [],
+    "diverging_streams": [
+     "csr",
+     "reg",
+     "store",
+     "trap"
+    ]
+   }
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_nonleaf_l0",
+   "build": "build",
+   "counts": {
+    "reg": 14908,
+    "store": 13761,
+    "csr": 49,
+    "trap": 10
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_page_boundary_ifetch",
+   "build": "build",
+   "counts": {
+    "reg": 15736,
+    "store": 13364,
+    "csr": 117,
+    "trap": 27
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_r_s",
+   "build": "build",
+   "counts": {
+    "reg": 15923,
+    "store": 13813,
+    "csr": 59,
+    "trap": 12
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_r_u",
+   "build": "build",
+   "counts": {
+    "reg": 16548,
+    "store": 14017,
+    "csr": 139,
+    "trap": 16
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_w_s",
+   "build": "build",
+   "counts": {
+    "reg": 16218,
+    "store": 13879,
+    "csr": 67,
+    "trap": 14
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_w_u",
+   "build": "build",
+   "counts": {
+    "reg": 16697,
+    "store": 14021,
+    "csr": 139,
+    "trap": 16
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_x_s",
+   "build": "build",
+   "counts": {
+    "reg": 16381,
+    "store": 13938,
+    "csr": 75,
+    "trap": 16
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_perm_x_u",
+   "build": "build",
+   "counts": {
+    "reg": 16550,
+    "store": 14018,
+    "csr": 139,
+    "trap": 16
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_ptw_during_muldiv_stall",
+   "build": "build",
+   "counts": {
+    "reg": 14495,
+    "store": 13508,
+    "csr": 17,
+    "trap": 2
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_reserved_wnr",
+   "build": "build",
+   "counts": {
+    "reg": 18201,
+    "store": 14805,
+    "csr": 161,
+    "trap": 36
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_satp_bare_off",
+   "build": "build",
+   "counts": {
+    "reg": 14186,
+    "store": 13497,
+    "csr": 33,
+    "trap": 4
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_satp_write_then_fetch",
+   "build": "build",
+   "counts": {
+    "reg": 16335,
+    "store": 15526,
+    "csr": 28,
+    "trap": 1
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sfence_all",
+   "build": "build",
+   "counts": {
+    "reg": 13856,
+    "store": 13408,
+    "csr": 17,
+    "trap": 2
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sfence_asid",
+   "build": "build",
+   "counts": {
+    "reg": 13730,
+    "store": 13351,
+    "csr": 12,
+    "trap": 0
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sfence_va",
+   "build": "build",
+   "counts": {
+    "reg": 14095,
+    "store": 13476,
+    "csr": 25,
+    "trap": 4
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sfence_va_asid_r2",
+   "build": "build",
+   "counts": {
+    "reg": 13880,
+    "store": 13362,
+    "csr": 14,
+    "trap": 0
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_smoke_boot",
+   "build": "build",
+   "counts": {
+    "reg": 9386,
+    "store": 9244,
+    "csr": 12,
+    "trap": 1
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_smoke_demand",
+   "build": "build",
+   "counts": {
+    "reg": 12665,
+    "store": 12350,
+    "csr": 17,
+    "trap": 2
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_smoke_paging",
+   "build": "build",
+   "counts": {
+    "reg": 12523,
+    "store": 12302,
+    "csr": 9,
+    "trap": 0
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_stale_tlb_without_sfence",
+   "build": "build",
+   "counts": {
+    "reg": 14187,
+    "store": 13500,
+    "csr": 25,
+    "trap": 4
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_store_fault_recovery",
+   "build": "build",
+   "counts": {
+    "reg": 14030,
+    "store": 12693,
+    "csr": 45,
+    "trap": 9
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_stval_offsets",
+   "build": "build",
+   "counts": {
+    "reg": 27549,
+    "store": 17549,
+    "csr": 597,
+    "trap": 147
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sum_on_off",
+   "build": "build",
+   "counts": {
+    "reg": 31203,
+    "store": 17883,
+    "csr": 511,
+    "trap": 85
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sv32_identity",
+   "build": "build",
+   "counts": {
+    "reg": 11945,
+    "store": 11351,
+    "csr": 13,
+    "trap": 1
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sv32_remap_4k",
+   "build": "build",
+   "counts": {
+    "reg": 12663,
+    "store": 12325,
+    "csr": 9,
+    "trap": 0
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sv32_super_misaligned_fault",
+   "build": "build",
+   "counts": {
+    "reg": 12454,
+    "store": 11600,
+    "csr": 45,
+    "trap": 9
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_sv32_superpage_4m",
+   "build": "build",
+   "counts": {
+    "reg": 11711,
+    "store": 11326,
+    "csr": 13,
+    "trap": 1
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_tlb_capacity",
+   "build": "build",
+   "counts": {
+    "reg": 18474,
+    "store": 14807,
+    "csr": 201,
+    "trap": 48
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  },
+  {
+   "config": "Y_fusion_br",
+   "test": "t_u_mode_basic",
+   "build": "build",
+   "counts": {
+    "reg": 17325,
+    "store": 15279,
+    "csr": 201,
+    "trap": 24
+   },
+   "waived_csr": {
+    "832": 1,
+    "784": 1
+   },
+   "status": "PASS"
+  }
+ ],
+ "summary": {
+  "Y_fusion_br": {
+   "PASS": 51,
+   "FAIL": 0,
+   "XFAIL": 1,
+   "XPASS": 0
+  }
+ }
+}

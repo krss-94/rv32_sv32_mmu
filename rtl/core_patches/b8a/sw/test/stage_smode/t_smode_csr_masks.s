@@ -1,0 +1,76 @@
+# B8a directed test: mstatus/sstatus/S-CSR/medeleg/satp read-write masks (M-mode, paging off).
+# Expected values are derived from the privileged spec + project decisions (see docs), NOT from
+# Spike: Spike's medeleg/sepc masks differ. Standalone-checked via harness b8a_checks.sh.
+.section .text
+.globl _start
+_start:
+    li    x1, -1
+    csrrw x0, mstatus, x1
+    nop
+    nop
+    csrrs x2, mstatus, x0        # x2 = mstatus after all-ones write
+    li    x3, 0x00021888         # MIE|MPIE|MPP=11|MPRV
+    csrrw x0, mstatus, x0
+    nop
+    nop
+    csrrw x0, mstatus, x3
+    nop
+    nop
+    csrrs x4, sstatus, x0        # M-only bits invisible in sstatus -> 0
+    csrrw x0, sstatus, x1        # all-ones through the S view
+    nop
+    nop
+    csrrs x5, mstatus, x0        # M bits preserved + S bits set
+    csrrs x6, sstatus, x0        # S view
+    csrrc x0, sstatus, x1        # clear all S bits through the view
+    nop
+    nop
+    csrrs x7, mstatus, x0        # M bits must remain
+    li    x8, 0x00001000         # MPP=2 (reserved)
+    csrrw x0, mstatus, x0
+    nop
+    nop
+    csrrw x0, mstatus, x8
+    nop
+    nop
+    csrrs x9, mstatus, x0        # legalised to 0
+    csrrw x0, stvec, x1
+    nop
+    nop
+    csrrs x10, stvec, x0         # bit1 cleared
+    csrrw x0, sepc, x1
+    nop
+    nop
+    csrrs x11, sepc, x0          # bit0 cleared
+    li    x12, 0xA5A55A5A
+    csrrw x0, sscratch, x12
+    nop
+    nop
+    csrrs x13, sscratch, x0
+    li    x14, 0x8000000D
+    csrrw x0, scause, x14
+    nop
+    nop
+    csrrs x15, scause, x0
+    li    x16, 0xDEADBEEF
+    csrrw x0, stval, x16
+    nop
+    nop
+    csrrs x17, stval, x0
+    li    x18, 0x80012345
+    csrrw x0, satp, x18
+    nop
+    nop
+    csrrs x19, satp, x0
+    csrrw x0, medeleg, x1
+    nop
+    nop
+    csrrs x20, medeleg, x0       # 0xB304: causes 2,8,9,12,13,15; bit 11 = 0
+    csrrw x0, mideleg, x1
+    nop
+    nop
+    csrrs x21, mideleg, x0       # read-only 0
+    csrrw x22, sscratch, x0      # back-to-back write then read (forwarding path)
+    csrrs x23, sscratch, x0
+loop:
+    j loop

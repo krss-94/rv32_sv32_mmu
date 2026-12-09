@@ -1,0 +1,67 @@
+{
+ "sims": {
+  "B_fusion_only": {
+   "path": "/tmp/lockstep_mmu/core_B_fusion_only/ls_B_fusion_only",
+   "md5": "6ed613d1ac12af8a8ae5fee78c12b115"
+  },
+  "D_proposed": {
+   "path": "/tmp/lockstep_mmu/core_D_proposed/ls_D_proposed",
+   "md5": "aaa02ea6f175398c5ec50dc9c1fa874c"
+  },
+  "X_fusion_isol_br": {
+   "path": "/tmp/lockstep_mmu/core_X_fusion_isol_br/ls_X_fusion_isol_br",
+   "md5": "cfa757c5018776ae98db3dd131499bfc"
+  },
+  "Y_fusion_br": {
+   "path": "/tmp/lockstep_mmu/core_Y_fusion_br/ls_Y_fusion_br",
+   "md5": "139cada945870891b26126a30804d4df"
+  }
+ },
+ "seeds": {
+  "104": {
+   "PASS": 21,
+   "GENFAIL": 1
+  }
+ },
+ "failures": [
+  {
+   "seed": 104,
+   "idx": 13,
+   "configs": {},
+   "bytes": 4764,
+   "causes": {
+    "13": 1,
+    "12": 3,
+    "15": 1,
+    "2": 1,
+    "5": 1
+   },
+   "status": "GENFAIL",
+   "why": "spike ended with x31=BAD0 (unexpected trap)",
+   "last_trap": [
+    [
+     2147484012,
+     5,
+     536891384
+    ]
+   ],
+   "repro": "python3 tb/lockstep/rand_prog.py repro --seed 104 --idx 13  --spike /home/claude/spike_src/build/spike --sim B_fusion_only=/tmp/lockstep_mmu/core_B_fusion_only/ls_B_fusion_only --sim D_proposed=/tmp/lockstep_mmu/core_D_proposed/ls_D_proposed --sim X_fusion_isol_br=/tmp/lockstep_mmu/core_X_fusion_isol_br/ls_X_fusion_isol_br --sim Y_fusion_br=/tmp/lockstep_mmu/core_Y_fusion_br/ls_Y_fusion_br"
+  }
+ ],
+ "opts": {},
+ "summary": {
+  "programs": 22,
+  "PASS": 21,
+  "GENFAIL": 1,
+  "events": 1515711,
+  "causes": {
+   "12": 135,
+   "9": 100,
+   "13": 648,
+   "8": 8,
+   "15": 521,
+   "2": 61,
+   "5": 1
+  }
+ }
+}

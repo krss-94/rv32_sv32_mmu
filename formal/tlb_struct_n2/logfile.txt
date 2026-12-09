@@ -1,0 +1,15 @@
+SBY 13:12:10 [tlb_struct_n2] Removing directory '/home/parallels/rv32_sv32_mmu/formal/tlb_struct_n2'.
+SBY 13:12:10 [tlb_struct_n2] Copy '/home/parallels/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv' to '/home/parallels/rv32_sv32_mmu/formal/tlb_struct_n2/src/sv32_tlb.sv'.
+SBY 13:12:10 [tlb_struct_n2] Copy '/home/parallels/rv32_sv32_mmu/formal/tlb_struct_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/tlb_struct_n2/src/tlb_struct_formal.sv'.
+SBY 13:12:10 [tlb_struct_n2] engine_0: abc bmc3
+SBY 13:12:10 [tlb_struct_n2] base: starting process "cd tlb_struct_n2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:12:10 [tlb_struct_n2] base: Warning: Replacing memory \e_flags with list of registers. See sv32_tlb.sv:111
+SBY 13:12:10 [tlb_struct_n2] base: Warning: Replacing memory \e_ppn with list of registers. See sv32_tlb.sv:111
+SBY 13:12:10 [tlb_struct_n2] base: Warning: Replacing memory \e_vpn with list of registers. See sv32_tlb.sv:111
+SBY 13:12:10 [tlb_struct_n2] base: Warning: Replacing memory \e_asid with list of registers. See sv32_tlb.sv:111
+SBY 13:12:10 [tlb_struct_n2] base: finished (returncode=0)
+SBY 13:12:10 [tlb_struct_n2] prep: starting process "cd tlb_struct_n2/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:12:10 [tlb_struct_n2] prep: finished (returncode=0)
+SBY 13:12:10 [tlb_struct_n2] aig: starting process "cd tlb_struct_n2/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:12:10 [tlb_struct_n2] aig: finished (returncode=0)
+SBY 13:12:10 [tlb_struct_n2] engine_0: starting process "cd tlb_struct_n2; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 16 -v; write_cex -a engine_0/trace.aiw'"

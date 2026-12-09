@@ -1,0 +1,11 @@
+# running in c/src/
+read_verilog -formal -sv sv32_tlb.sv
+read_verilog -formal -sv -DMODE_G1 w.sv
+prep -top tlb_formal
+async2sync
+memory_map
+opt -fast
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

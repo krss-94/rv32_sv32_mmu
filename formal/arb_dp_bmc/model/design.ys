@@ -1,0 +1,10 @@
+# running in arb_dp_bmc/src/
+read_verilog -formal -sv sv32_ptw_arb.sv
+read_verilog -formal -sv arb_formal.sv
+prep -top arb_formal
+async2sync
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

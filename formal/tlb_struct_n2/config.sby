@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 16
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_tlb.sv
+read_verilog -formal -sv -DN2 tlb_struct_formal.sv
+prep -top tlb_struct_formal
+async2sync
+memory_map
+opt -fast
+
+[files]
+../rtl/mmu/sv32_tlb.sv
+tlb_struct_formal.sv

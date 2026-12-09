@@ -1,0 +1,21 @@
+PASS t_reserved_wnr
+PASS t_satp_bare_off
+PASS t_satp_write_then_fetch
+PASS t_sfence_all
+PASS t_sfence_asid
+PASS t_sfence_va
+PASS t_sfence_va_asid_r2
+PASS t_smoke_boot
+PASS t_smoke_demand
+PASS t_smoke_paging
+PASS t_stale_tlb_without_sfence
+PASS t_store_fault_recovery
+PASS t_stval_offsets
+PASS t_sum_on_off
+PASS t_sv32_identity
+PASS t_sv32_remap_4k
+PASS t_sv32_super_misaligned_fault
+PASS t_sv32_superpage_4m
+PASS t_tlb_capacity
+PASS t_u_mode_basic
+=== RTL-vs-SPIKE PASS=20 FAIL=0 ===

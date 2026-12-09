@@ -1,0 +1,6 @@
+name,result,killed_by,layer,seconds,checks_run,why,detail
+pm00_control_identity,SURVIVED,,,42.7,20,"CONTROL: identical text, must SURVIVE every layer (proves the checks themselves pass)",passed every enabled layer
+pm07_asid_top_bit_dropped,SURVIVED,,,44.8,20,TLB lookup compares only ASID[7:0],passed every enabled layer
+pm09_ptw_fills_on_fault,KILLED,core:t_mprv_perms,C,30.9,10,D-side walk that faulted still fills the TLB,
+pm11_stale_satp_walk_not_killed,SURVIVED,,,43.5,20,a satp write does not invalidate an in-flight walk (the B9c bug),passed every enabled layer
+pm12_mprv_ignored_for_loads,KILLED,core:t_mprv_loadstore,C,6.9,1,MPRV only applies to stores,

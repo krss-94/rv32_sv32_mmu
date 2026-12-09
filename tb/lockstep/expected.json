@@ -1,0 +1,5 @@
+{
+ "xfail": {"t_nonleaf_adu_bits": "Finding 1: pointer PTE with U/A/D set is translated (sv32_ptw.sv:107)"},
+ "use_build_ss": ["t_mprv_loadstore", "t_mprv_perms"],
+ "excluded": ["t_global_pages", "t_sfence_va_asid"]
+}

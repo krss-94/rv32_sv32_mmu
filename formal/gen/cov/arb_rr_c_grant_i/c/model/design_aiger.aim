@@ -1,0 +1,12 @@
+input 0 0 clk
+input 1 0 ptw_ready
+input 2 0 ptw_resp_valid
+input 3 0 req_d
+input 4 0 req_i
+input 5 0 rst_n
+init 13 0 dut._witness_.anyinit_procdff_184
+init 14 0 dut._witness_.anyinit_procdff_183
+invlatch 0 0 init
+latch 1 0 dut._witness_.anyinit_procdff_184
+latch 2 0 dut._witness_.anyinit_procdff_183
+ninitff 3

@@ -1,0 +1,37 @@
+[tasks]
+g0_bmc bmc g0
+g1_bmc bmc g1
+inv_bmc bmc inv
+g0_prove prove g0
+g1_prove prove g1
+inv_prove prove inv
+g0_cover cover g0
+g1_cover cover g1
+inv_cover cover inv
+
+[options]
+bmc: mode bmc
+prove: mode prove
+cover: mode cover
+bmc: depth 16
+prove: depth 8
+cover: depth 16
+
+[engines]
+bmc: abc bmc3
+prove: abc pdr
+cover: smtbmc z3
+
+[script]
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_tlb.sv
+g0: read_verilog -formal -sv tlb_formal.sv
+g1: read_verilog -formal -sv -DMODE_G1 tlb_formal.sv
+inv: read_verilog -formal -sv -DMODE_INV tlb_formal.sv
+prep -top tlb_formal
+async2sync
+memory_map
+opt -fast
+
+[files]
+../rtl/mmu/sv32_tlb.sv
+tlb_formal.sv

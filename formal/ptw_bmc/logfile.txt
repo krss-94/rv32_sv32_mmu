@@ -1,0 +1,12 @@
+SBY 13:11:11 [ptw_bmc] Removing directory '/home/parallels/rv32_sv32_mmu/formal/ptw_bmc'.
+SBY 13:11:11 [ptw_bmc] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_perm.sv' to '/home/parallels/rv32_sv32_mmu/formal/ptw_bmc/src/sv32_perm.sv'.
+SBY 13:11:11 [ptw_bmc] Copy '/home/parallels/rv32_sv32_mmu/formal/gen/sv32_ptw.sv' to '/home/parallels/rv32_sv32_mmu/formal/ptw_bmc/src/sv32_ptw.sv'.
+SBY 13:11:11 [ptw_bmc] Copy '/home/parallels/rv32_sv32_mmu/formal/ptw_formal.sv' to '/home/parallels/rv32_sv32_mmu/formal/ptw_bmc/src/ptw_formal.sv'.
+SBY 13:11:11 [ptw_bmc] engine_0: abc bmc3
+SBY 13:11:11 [ptw_bmc] base: starting process "cd ptw_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:11:11 [ptw_bmc] base: finished (returncode=0)
+SBY 13:11:11 [ptw_bmc] prep: starting process "cd ptw_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:11:11 [ptw_bmc] prep: finished (returncode=0)
+SBY 13:11:11 [ptw_bmc] aig: starting process "cd ptw_bmc/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:11:12 [ptw_bmc] aig: finished (returncode=0)
+SBY 13:11:12 [ptw_bmc] engine_0: starting process "cd ptw_bmc; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 24 -v; write_cex -a engine_0/trace.aiw'"

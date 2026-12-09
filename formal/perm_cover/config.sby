@@ -1,0 +1,16 @@
+[options]
+mode cover
+depth 2
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -formal -sv sv32_perm.sv
+read_verilog -formal -sv perm_formal.sv
+prep -top perm_formal
+
+[files]
+
+gen/sv32_perm.sv
+perm_formal.sv

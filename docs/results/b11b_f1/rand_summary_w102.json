@@ -1,0 +1,42 @@
+{
+ "sims": {
+  "B_fusion_only": {
+   "path": "/tmp/lockstep_f1/core_B_fusion_only/ls_B_fusion_only",
+   "md5": "7e76ce93d9ffdac7de99f29ac70464fd"
+  },
+  "D_proposed": {
+   "path": "/tmp/lockstep_f1/core_D_proposed/ls_D_proposed",
+   "md5": "3d4ff6f5699e51092db5ab7a87ebdde9"
+  },
+  "X_fusion_isol_br": {
+   "path": "/tmp/lockstep_f1/core_X_fusion_isol_br/ls_X_fusion_isol_br",
+   "md5": "d6fd25120067d23b60b73973d778eafd"
+  },
+  "Y_fusion_br": {
+   "path": "/tmp/lockstep_f1/core_Y_fusion_br/ls_Y_fusion_br",
+   "md5": "bcc6b76f29e5ec9e8c6880d672dd09f0"
+  }
+ },
+ "seeds": {
+  "102": {
+   "PASS": 1000
+  }
+ },
+ "failures": [],
+ "opts": {
+  "finding1": true
+ },
+ "summary": {
+  "programs": 1000,
+  "PASS": 1000,
+  "events": 68634757,
+  "causes": {
+   "15": 20759,
+   "13": 30435,
+   "2": 2915,
+   "12": 6312,
+   "9": 4769,
+   "8": 420
+  }
+ }
+}

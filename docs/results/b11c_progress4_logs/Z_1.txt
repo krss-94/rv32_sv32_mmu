@@ -1,0 +1,27 @@
+PASS t_ad_d4_inv_drop
+PASS t_ad_d4_recovery
+PASS t_ad_fault_fetch
+PASS t_ad_fault_load
+PASS t_ad_fault_store
+PASS t_ad_super
+PASS t_asid_isolation
+PASS t_back_to_back_faults
+PASS t_dfault_after_muldiv
+PASS t_ecall_paging
+PASS t_fault_in_branch_shadow
+PASS t_fault_no_side_effects
+PASS t_fused_mmu
+PASS t_fused_mmu2
+PASS t_global_pages_r2
+PASS t_ifetch_fault_recovery
+PASS t_invalid_l0
+PASS t_invalid_l1
+PASS t_mxr_on_off
+PASS t_nested_fault_in_handler
+FAIL t_nonleaf_adu_bits rtl-not-pass(x30=x30 0xd); final-state-differs; no-UART-PASS(got: FAIL t_nonleaf_adu_bits);
+0a1
+> mem 10000000 0x4a5a0000
+8193,8196c8194,8197
+< mem 80013000 0xf
+PASS t_nonleaf_l0
+=== RTL-vs-SPIKE PASS=21 FAIL=1 ===

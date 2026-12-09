@@ -1,0 +1,16 @@
+[options]
+mode bmc
+depth 12
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -formal -sv sv32_ptw_arb.sv
+read_verilog -formal -sv arb_formal.sv
+prep -top arb_formal
+async2sync
+
+[files]
+../rtl/mmu/sv32_ptw_arb.sv
+arb_formal.sv

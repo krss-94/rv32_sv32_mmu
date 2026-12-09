@@ -1,0 +1,1 @@
+MMU_TOP arb=1 latmax=3 I ops=565 fault=522 bad=0 | D ops=2435 fault=919 bad=0 | sfences=0 kills=0 walks=4320 stale_drop=0 stale_fill=0 PASS

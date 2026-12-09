@@ -1,0 +1,1225 @@
+diff -ruN pc/rtl/core_top_pipelined.sv pb/rtl/core_top_pipelined.sv
+--- pc/rtl/core_top_pipelined.sv	2026-12-04 08:47:10.537492315 +0530
++++ pb/rtl/core_top_pipelined.sv	2026-12-04 08:47:10.524871151 +0530
+@@ -30,7 +30,15 @@
+     output logic        dbg_trap_taken,
+     output logic [31:0] dbg_mepc,
+     output logic [31:0] dbg_mcause,
+-    output logic [31:0] dbg_mtval
++    output logic [31:0] dbg_mtval,
++
++    /* B8b: sfence.vma request from the instruction in EX (1-cycle pulse).
++     * Reserved for the MMU (B9); nothing consumes it yet. */
++    output logic        mmu_sfence_valid,
++    output logic        mmu_sfence_rs1_x0,
++    output logic        mmu_sfence_rs2_x0,
++    output logic [31:0] mmu_sfence_vaddr,
++    output logic [8:0]  mmu_sfence_asid
+ );
+     localparam int MEM_WORDS = MEM_BYTES/4;
+     /* verilator lint_off UNDRIVEN */
+@@ -99,6 +107,7 @@
+     logic        id_is_csr;
+     logic [1:0]  id_csr_op;
+     logic [11:0] id_csr_addr;
++    logic [3:0]  id_sys_op;
+ 
+     assign id_rs1_addr = id_instr[19:15];
+     assign id_rs2_addr = id_instr[24:20];
+@@ -111,7 +120,7 @@
+         .is_muldiv(id_is_muldiv), .muldiv_op(id_muldiv_op),
+         .is_branch(id_is_branch), .is_jal(id_is_jal), .is_jalr(id_is_jalr),
+         .is_fisol_bound(id_is_fisol_bound), .is_fisol_off(id_is_fisol_off), .illegal_instr(id_illegal_instr),
+-        .is_csr(id_is_csr), .csr_op(id_csr_op), .csr_addr(id_csr_addr)
++        .is_csr(id_is_csr), .csr_op(id_csr_op), .csr_addr(id_csr_addr), .sys_op(id_sys_op)
+     );
+     imm_gen u_imm_gen (.instr(id_instr), .imm(id_imm));
+ 
+@@ -280,6 +289,7 @@
+     logic [2:0]  ex_muldiv_op;
+     logic        ex_illegal_instr;
+     logic        ex_is_csr;
++    logic [3:0]  ex_sys_op;
+     logic [1:0]  ex_csr_op;
+     logic [11:0] ex_csr_addr;
+     logic        ex_is_fisol_bound, ex_is_fisol_off;
+@@ -300,7 +310,7 @@
+         .alu_op_in(id_alu_op), .alu_src_a_pc_in(id_alu_src_a_pc), .alu_src_b_imm_in(id_alu_src_b_imm),
+         .is_muldiv_in(id_is_muldiv), .is_branch_in(id_is_branch), .is_jal_in(id_is_jal),
+         .is_jalr_in(fuse_idiom3 ? 1'b1 : id_is_jalr),
+-        .muldiv_op_in(id_muldiv_op), .illegal_instr_in(id_illegal_instr), .is_csr_in(id_is_csr),
++        .muldiv_op_in(id_muldiv_op), .illegal_instr_in(id_illegal_instr), .sys_op_in(id_sys_op), .is_csr_in(id_is_csr),
+         .csr_op_in(id_csr_op), .csr_addr_in(id_csr_addr),
+         .is_fisol_bound_in(id_is_fisol_bound), .is_fisol_off_in(id_is_fisol_off),
+         .pend2_valid_in(fuse_idiom3 || fuse_idiom5),
+@@ -315,7 +325,7 @@
+         .mem_width_out(ex_mem_width), .result_src_out(ex_result_src), .mem_unsigned_out(ex_mem_unsigned),
+         .alu_op_out(ex_alu_op), .alu_src_a_pc_out(ex_alu_src_a_pc), .alu_src_b_imm_out(ex_alu_src_b_imm),
+         .is_muldiv_out(ex_is_muldiv), .is_branch_out(ex_is_branch), .is_jal_out(ex_is_jal), .is_jalr_out(ex_is_jalr),
+-        .muldiv_op_out(ex_muldiv_op), .illegal_instr_out(ex_illegal_instr), .is_csr_out(ex_is_csr),
++        .muldiv_op_out(ex_muldiv_op), .illegal_instr_out(ex_illegal_instr), .sys_op_out(ex_sys_op), .is_csr_out(ex_is_csr),
+         .csr_op_out(ex_csr_op), .csr_addr_out(ex_csr_addr),
+         .is_fisol_bound_out(ex_is_fisol_bound), .is_fisol_off_out(ex_is_fisol_off),
+         .pend2_valid_out(ex_pend2_valid), .pend2_addr_out(ex_pend2_addr), .pend2_data_out(ex_pend2_data),
+@@ -405,42 +415,56 @@
+         endcase
+     end
+ 
+-    logic        trap_taken, trap_we;
++    logic        trap_taken;
+     /* B8a: CSR access check (priv/read-only) and 'does this CSR op write' (csrrs/csrrc rs1=x0 does not) */
+     logic        csr_illegal, ex_csr_wr, ex_csr_bad;
+     logic [1:0]  csr_priv;
+-    logic [31:0] csr_mstatus, csr_medeleg, csr_stvec, csr_sscratch, csr_sepc, csr_scause, csr_stval, csr_satp;
++    /* verilator lint_off UNUSEDSIGNAL */
++    logic [31:0] csr_mstatus, csr_sscratch, csr_scause, csr_stval, csr_satp;
++    /* verilator lint_on UNUSEDSIGNAL */
++    logic [31:0] csr_medeleg, csr_stvec, csr_sepc;
+     assign ex_csr_wr  = (ex_csr_op == 2'b01) || (ex_rs1_addr != 5'd0);
+     assign ex_csr_bad = ex_is_csr && csr_illegal;
+-    logic [31:0] trap_mepc_wdata, trap_mcause_wdata, trap_mtval_wdata;
+-    logic [31:0] mepc, mcause, mtval, mtvec, trap_target;
++
++    /* B8b: exceptions and xRET are decided for the instruction in EX. */
++    logic        trap_to_s, mret_ok, sret_ok, sfence_ok;
++    logic [31:0] trap_cause, trap_tval;
++    logic [31:0] mepc, mcause, mtval, mtvec;
+     trap_unit u_trap (
+-        .illegal_instr(ex_illegal_instr | ex_csr_bad), .faulting_pc(ex_pc), .faulting_instr(ex_instr),
+-        .trap_taken(trap_taken), .trap_we(trap_we),
+-        .trap_mepc_wdata(trap_mepc_wdata), .trap_mcause_wdata(trap_mcause_wdata),
+-        .trap_mtval_wdata(trap_mtval_wdata)
++        .illegal_instr(ex_illegal_instr | ex_csr_bad), .sys_op(ex_sys_op), .priv(csr_priv),
++        .medeleg(csr_medeleg), .faulting_instr(ex_instr),
++        .trap_taken(trap_taken), .trap_to_s(trap_to_s), .trap_cause(trap_cause), .trap_tval(trap_tval),
++        .mret_ok(mret_ok), .sret_ok(sret_ok), .sfence_ok(sfence_ok)
+     );
+-    assign trap_target = mtvec;
++    /* synchronous exceptions always use the tvec base (vectored mode is interrupts only) */
++    wire [31:0] trap_target = (trap_to_s ? csr_stvec : mtvec) & ~32'h3;
+ 
+-    logic [31:0] csr_rdata_raw, csr_rdata_ex;
+-    logic        wb_csr_we;
+-    logic [11:0] wb_csr_addr;
+-    logic [31:0] wb_csr_wdata;
++    logic [31:0] csr_rdata_ex;
++    logic [31:0] csr_wdata_ex;
++    /* B8b (D6): software CSR writes commit at the end of EX. Trap entry and xRET
++     * also happen in EX, so every older CSR write is already architectural. */
++    wire ex_csr_we = ex_is_csr && ex_csr_wr && !ex_csr_bad && !stall_exmem;
+     csr_file u_csr_file (
+         .clk(clk), .rst_n(rst_n),
+-        .csr_raddr(ex_csr_addr), .csr_rdata(csr_rdata_raw),
+-        .csr_we(wb_csr_we), .csr_waddr(wb_csr_addr), .csr_wdata(wb_csr_wdata),
++        .csr_raddr(ex_csr_addr), .csr_rdata(csr_rdata_ex),
++        .csr_we(ex_csr_we), .csr_waddr(ex_csr_addr), .csr_wdata(csr_wdata_ex),
+         .csr_is_write(ex_csr_wr), .csr_illegal(csr_illegal),
+-        .priv_we(1'b0), .priv_wdata(2'b11), /* B8b drives these */
+-        .priv(csr_priv), .mstatus(csr_mstatus), .medeleg(csr_medeleg), .stvec(csr_stvec),
+-        .sscratch(csr_sscratch), .sepc(csr_sepc), .scause(csr_scause), .stval(csr_stval), .satp(csr_satp),
+-        .trap_we(trap_we), .trap_mepc_wdata(trap_mepc_wdata),
+-        .trap_mcause_wdata(trap_mcause_wdata), .trap_mtval_wdata(trap_mtval_wdata),
+-        .mepc(mepc), .mcause(mcause), .mtval(mtval), .mtvec(mtvec),
++        .trap_valid(trap_taken && !stall_exmem), .trap_to_s(trap_to_s), .trap_epc(ex_pc),
++        .trap_cause(trap_cause), .trap_tval(trap_tval),
++        .mret_valid(mret_ok && !stall_exmem), .sret_valid(sret_ok && !stall_exmem),
+         .muldiv_active(muldiv_start), .isol_active(isol_active),
+-        .fusion_active(fusion_active)
++        .fusion_active(fusion_active),
++        .priv(csr_priv), .mepc(mepc), .mcause(mcause), .mtval(mtval), .mtvec(mtvec),
++        .mstatus(csr_mstatus), .medeleg(csr_medeleg), .stvec(csr_stvec),
++        .sscratch(csr_sscratch), .sepc(csr_sepc), .scause(csr_scause), .stval(csr_stval), .satp(csr_satp)
+     );
+ 
++    assign mmu_sfence_valid  = sfence_ok && !stall_exmem;
++    assign mmu_sfence_rs1_x0 = (ex_rs1_addr == 5'd0);
++    assign mmu_sfence_rs2_x0 = (ex_rs2_addr == 5'd0);
++    assign mmu_sfence_vaddr  = fwd_a_val;
++    assign mmu_sfence_asid   = fwd_b_val[8:0];
++
+     logic        mem_is_csr_out;
+     logic [11:0] mem_csr_addr_out;
+     logic [31:0] mem_muldiv_result;
+@@ -449,16 +473,6 @@
+     logic [31:0] wb_muldiv_result;
+ 
+     always_comb begin
+-        if (mem_is_csr_out && mem_csr_addr_out == ex_csr_addr)
+-            csr_rdata_ex = mem_muldiv_result;
+-        else if (wb_is_csr && wb_csr_addr_out == ex_csr_addr)
+-            csr_rdata_ex = wb_muldiv_result;
+-        else
+-            csr_rdata_ex = csr_rdata_raw;
+-    end
+-
+-    logic [31:0] csr_wdata_ex;
+-    always_comb begin
+         unique case (ex_csr_op)
+             2'b01:   csr_wdata_ex = fwd_a_val;
+             2'b10:   csr_wdata_ex = csr_rdata_ex | fwd_a_val;
+@@ -468,9 +482,11 @@
+     end
+ 
+     logic [31:0] redirect_target;
+-    assign pc_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken;
++    assign pc_redirect = (ex_is_branch && branch_taken) || (ex_fuse4_valid && fuse4_branch_taken) || ex_is_jal || ex_is_jalr || trap_taken || mret_ok || sret_ok;
+     always_comb begin
+         if (trap_taken)          redirect_target = trap_target;
++        else if (mret_ok)        redirect_target = mepc;
++        else if (sret_ok)        redirect_target = csr_sepc;
+         else if (ex_is_jalr)     redirect_target = (fwd_a_val + ex_imm) & ~32'd1;
+         else if (ex_fuse4_valid) redirect_target = ex_fuse4_target;
+         else                     redirect_target = ex_pc + ex_imm;
+@@ -496,7 +512,7 @@
+         .alu_result_in(ex_alu_result_final), .muldiv_result_in(ex_muldiv_result_final),
+         .rs2_data_in(fwd_b_val), .pc_plus4_in(ex_pc + 32'd4), .imm_in(ex_imm),
+         .rd_addr_in(ex_rd_addr), .instr_in(ex_instr),
+-        .reg_write_in(ex_reg_write && !ex_csr_bad), .mem_read_in(ex_mem_read), .mem_write_in(ex_mem_write),
++        .reg_write_in(ex_reg_write && !trap_taken), .mem_read_in(ex_mem_read && !trap_taken), .mem_write_in(ex_mem_write && !trap_taken),
+         .mem_width_in(ex_mem_width), .result_src_in(ex_result_src),
+         .mem_unsigned_in(ex_mem_unsigned), .is_muldiv_in(ex_is_muldiv),
+         .is_csr_in(ex_is_csr && ex_csr_wr && !ex_csr_bad), .csr_addr_in(ex_csr_addr),
+@@ -645,10 +661,6 @@
+     assign wb_reg_write_for_rf = pend2_fire_valid ? 1'b1 : (wb_reg_write && !stall_memwb);
+     assign wb_rd_data_for_rf   = pend2_fire_valid ? pend2_fire_data : wb_rd_data;
+ 
+-    assign wb_csr_we    = wb_is_csr && !stall_memwb;
+-    assign wb_csr_addr  = wb_csr_addr_out;
+-    assign wb_csr_wdata = wb_muldiv_result;
+-
+     assign dbg_wb_pc        = wb_pc_plus4 - 32'd4;
+     assign dbg_wb_instr     = wb_instr;
+     assign dbg_wb_reg_we    = wb_reg_write && (wb_rd_addr != 5'd0) && !stall_memwb;
+diff -ruN pc/rtl/csr_file.sv pb/rtl/csr_file.sv
+--- pc/rtl/csr_file.sv	2026-12-04 08:47:10.537904674 +0530
++++ pb/rtl/csr_file.sv	2026-12-04 08:47:10.525196177 +0530
+@@ -1,15 +1,17 @@
+-/* CSR register file (B8a: S/U privilege state + S-mode CSRs, paging still OFF).
+- * Sole owner and sole writer of the M/S CSRs. Two write requesters feed the
+- * single write port: the hardware trap path (trap_we/trap_*_wdata, M-mode
+- * only until B8b) and the software CSRRW/CSRRS/CSRRC path (csr_we/csr_waddr/
+- * csr_wdata, driven from WB). Trap wins on a same-cycle collision. Read port
+- * is combinational, address-only.
++/* CSR register file (B8a state + B8b hardware trap/xRET update).
++ * Sole owner and sole writer of the M/S CSRs and of `priv`. Writers, in
++ * priority order: exception entry (trap_valid), mret, sret, software
++ * CSRRW/CSRRS/CSRRC (csr_we). All are driven from the instruction in EX
++ * (B8b moved the software CSR commit from WB to EX so that trap entry and
++ * xRET always see every older CSR write; see docs/decisions/D6.md).
++ * Read port is combinational, address-only.
+  *
+- * B8a additions: priv register (reset M), mstatus fields SIE/MIE/SPIE/MPIE/
+- * SPP/MPP/MPRV/SUM/MXR, sstatus masked view, stvec/sscratch/sepc/scause/
+- * stval/satp (storage only), medeleg (causes 2,8,9,12,13,15; bit 11 = 0),
+- * mideleg read-only 0. Access check: csr_illegal. Trap/return behaviour is
+- * NOT changed here; priv_we/priv_wdata are the hook B8b will drive.
++ * B8a: priv register (reset M), mstatus fields SIE/MIE/SPIE/MPIE/SPP/MPP/
++ * MPRV/SUM/MXR, sstatus masked view, stvec/sscratch/sepc/scause/stval/satp
++ * (satp storage only), medeleg (causes 2,8,9,12,13,15; bit 11 = 0), mideleg
++ * read-only 0. Access check: csr_illegal.
++ * B8b: trap entry to M or (delegated) S, mret, sret state updates; xepc
++ * bits [1:0] read 0 (IALIGN=32).
+  */
+ module csr_file (
+     input  logic        clk, rst_n,
+@@ -26,14 +28,16 @@
+     input  logic        csr_is_write,
+     output logic        csr_illegal,
+ 
+-    input  logic        trap_we,
+-    input  logic [31:0] trap_mepc_wdata,
+-    input  logic [31:0] trap_mcause_wdata,
+-    input  logic [31:0] trap_mtval_wdata,
+-
+-    /* B8b hook: privilege update. Tied 0 in B8a (priv stays M). */
+-    input  logic        priv_we,
+-    input  logic [1:0]  priv_wdata,
++    /* B8b: hardware exception entry and xRET, all from the instruction in EX.
++     * Priority: trap > mret > sret > software CSR write (they are mutually
++     * exclusive for one instruction; the priority is only a safety net). */
++    input  logic        trap_valid,
++    input  logic        trap_to_s,        /* delegated: write S-level state */
++    input  logic [31:0] trap_epc,
++    input  logic [31:0] trap_cause,
++    input  logic [31:0] trap_tval,
++    input  logic        mret_valid,
++    input  logic        sret_valid,
+ 
+     input  logic        muldiv_active,
+     input  logic        isol_active,
+@@ -98,6 +102,35 @@
+     /* mstatus write value: masked; MPP=2'b10 is reserved -> legalised to U. */
+     logic [31:0] mstatus_next_m, mstatus_next_s;
+     logic [31:0] w_m;
++    /* hardware mstatus updates (B8b) */
++    logic [31:0] ms_trap_m, ms_trap_s, ms_mret, ms_sret;
++    logic [1:0]  mret_priv, sret_priv;
++    always_comb begin
++        /* trap to M: MPIE<=MIE, MIE<=0, MPP<=priv */
++        ms_trap_m = mstatus;
++        ms_trap_m[B_MPIE] = mstatus[B_MIE];
++        ms_trap_m[B_MIE]  = 1'b0;
++        ms_trap_m[B_MPP +: 2] = priv;
++        /* trap to S: SPIE<=SIE, SIE<=0, SPP<=(priv==S) */
++        ms_trap_s = mstatus;
++        ms_trap_s[B_SPIE] = mstatus[B_SIE];
++        ms_trap_s[B_SIE]  = 1'b0;
++        ms_trap_s[B_SPP]  = (priv == PRIV_S);
++        /* mret: priv<=MPP, MIE<=MPIE, MPIE<=1, MPP<=U, MPRV<=0 if new priv != M */
++        mret_priv = mstatus[B_MPP +: 2];
++        ms_mret = mstatus;
++        ms_mret[B_MIE]  = mstatus[B_MPIE];
++        ms_mret[B_MPIE] = 1'b1;
++        ms_mret[B_MPP +: 2] = PRIV_U;
++        if (mret_priv != PRIV_M) ms_mret[B_MPRV] = 1'b0;
++        /* sret: priv<=SPP?S:U, SIE<=SPIE, SPIE<=1, SPP<=U, MPRV<=0 (new priv is never M) */
++        sret_priv = mstatus[B_SPP] ? PRIV_S : PRIV_U;
++        ms_sret = mstatus;
++        ms_sret[B_SIE]  = mstatus[B_SPIE];
++        ms_sret[B_SPIE] = 1'b1;
++        ms_sret[B_SPP]  = 1'b0;
++        ms_sret[B_MPRV] = 1'b0;
++    end
+     always_comb begin
+         w_m = csr_wdata & MSTATUS_MASK;
+         if (w_m[B_MPP +: 2] == 2'b10) w_m[B_MPP +: 2] = PRIV_U;
+@@ -120,23 +153,38 @@
+             fusion_active_cnt <= 32'b0;
+             mcycle_cnt <= 32'b0;
+         end else begin
+-            if (priv_we) priv <= priv_wdata;
+-            if (trap_we) begin
+-                mepc   <= trap_mepc_wdata;
+-                mcause <= trap_mcause_wdata;
+-                mtval  <= trap_mtval_wdata;
++            if (trap_valid) begin
++                if (trap_to_s) begin
++                    sepc    <= trap_epc & ~32'h3;
++                    scause  <= trap_cause;
++                    stval   <= trap_tval;
++                    mstatus <= ms_trap_s;
++                    priv    <= PRIV_S;
++                end else begin
++                    mepc    <= trap_epc & ~32'h3;
++                    mcause  <= trap_cause;
++                    mtval   <= trap_tval;
++                    mstatus <= ms_trap_m;
++                    priv    <= PRIV_M;
++                end
++            end else if (mret_valid) begin
++                mstatus <= ms_mret;
++                priv    <= mret_priv;
++            end else if (sret_valid) begin
++                mstatus <= ms_sret;
++                priv    <= sret_priv;
+             end else if (csr_we) begin
+                 unique case (csr_waddr)
+-                    CSR_MEPC:   mepc   <= csr_wdata;
++                    CSR_MEPC:   mepc   <= csr_wdata & ~32'h3; /* IALIGN=32: no C extension */
+                     CSR_MCAUSE: mcause <= csr_wdata;
+                     CSR_MTVAL:  mtval  <= csr_wdata;
+-                    CSR_MTVEC:  mtvec  <= csr_wdata;
++                    CSR_MTVEC:  mtvec  <= csr_wdata & ~32'h2; /* MODE in {0,1}, as Spike tvec */
+                     CSR_MSTATUS:  mstatus  <= mstatus_next_m;
+                     CSR_SSTATUS:  mstatus  <= mstatus_next_s;
+                     CSR_MEDELEG:  medeleg  <= csr_wdata & MEDELEG_MASK;
+                     CSR_STVEC:    stvec    <= csr_wdata & ~32'h2; /* MODE in {0,1} */
+                     CSR_SSCRATCH: sscratch <= csr_wdata;
+-                    CSR_SEPC:     sepc     <= csr_wdata & ~32'h1;
++                    CSR_SEPC:     sepc     <= csr_wdata & ~32'h3; /* IALIGN=32 (Spike-verified in B8b) */
+                     CSR_SCAUSE:   scause   <= csr_wdata;
+                     CSR_STVAL:    stval    <= csr_wdata;
+                     CSR_SATP:     satp     <= csr_wdata; /* storage only until B9 */
+diff -ruN pc/rtl/decoder.sv pb/rtl/decoder.sv
+--- pc/rtl/decoder.sv	2026-12-04 08:47:10.537533414 +0530
++++ pb/rtl/decoder.sv	2026-12-04 08:47:10.524899899 +0530
+@@ -26,7 +26,10 @@
+     output logic        illegal_instr,
+     output logic        is_csr,
+     output logic [1:0]  csr_op,       /* funct3[1:0]: 01=CSRRW 10=CSRRS 11=CSRRC */
+-    output logic [11:0] csr_addr      /* instr[31:20], valid whenever is_csr */
++    output logic [11:0] csr_addr,     /* instr[31:20], valid whenever is_csr */
++    /* B8b: SYSTEM funct3=000 ops, exact-match decoded. [0]=ecall [1]=mret [2]=sret [3]=sfence.vma.
++     * ebreak/wfi/anything else with funct3=000 stays illegal (documented limitation). */
++    output logic [3:0]  sys_op
+ );
+     wire [6:0] opcode = instr[6:0];
+     wire [2:0] funct3 = instr[14:12];
+@@ -46,7 +49,7 @@
+         result_src = 2'b00; is_muldiv = 1'b0; muldiv_op = funct3;
+         is_branch = 1'b0; is_jal = 1'b0; is_jalr = 1'b0;
+         is_fisol_bound = 1'b0; is_fisol_off = 1'b0; illegal_instr = 1'b0;
+-        is_csr = 1'b0; csr_op = funct3[1:0];
++        is_csr = 1'b0; csr_op = funct3[1:0]; sys_op = 4'b0000;
+ 
+         unique case (opcode)
+             OP_OP: begin
+@@ -118,7 +121,14 @@
+                     3'b001:  begin reg_write = 1'b1; is_csr = 1'b1; end /* CSRRW */
+                     3'b010:  begin reg_write = 1'b1; is_csr = 1'b1; end /* CSRRS */
+                     3'b011:  begin reg_write = 1'b1; is_csr = 1'b1; end /* CSRRC */
+-                    default: illegal_instr = 1'b1; /* 000: ECALL/EBREAK/MRET/priv (not implemented); 100: reserved; 101-111: CSRRWI/CSRRSI/CSRRCI (deferred) */
++                    3'b000: begin
++                        if      (instr == 32'h0000_0073) sys_op[0] = 1'b1;                 /* ECALL */
++                        else if (instr == 32'h3020_0073) sys_op[1] = 1'b1;                 /* MRET */
++                        else if (instr == 32'h1020_0073) sys_op[2] = 1'b1;                 /* SRET */
++                        else if (funct7 == 7'b0001001 && instr[14:7] == 8'b0) sys_op[3] = 1'b1; /* SFENCE.VMA (rd=0) */
++                        else illegal_instr = 1'b1;                                         /* EBREAK, WFI, malformed */
++                    end
++                    default: illegal_instr = 1'b1; /* 100: reserved; 101-111: CSRRWI/CSRRSI/CSRRCI (deferred) */
+                 endcase
+             end
+             default: ; /* FENCE, anything else: no-op */
+diff -ruN pc/rtl/pipeline_regs.sv pb/rtl/pipeline_regs.sv
+--- pc/rtl/pipeline_regs.sv	2026-12-04 08:47:10.537798256 +0530
++++ pb/rtl/pipeline_regs.sv	2026-12-04 08:47:10.525118601 +0530
+@@ -48,6 +48,7 @@
+     input  logic        is_muldiv_in, is_branch_in, is_jal_in, is_jalr_in,
+     input  logic [2:0]  muldiv_op_in,
+     input  logic        illegal_instr_in,
++    input  logic [3:0]  sys_op_in,
+     input  logic        is_csr_in,
+     input  logic [1:0]  csr_op_in,
+     input  logic [11:0] csr_addr_in,
+@@ -70,6 +71,7 @@
+     output logic        is_muldiv_out, is_branch_out, is_jal_out, is_jalr_out,
+     output logic [2:0]  muldiv_op_out,
+     output logic        illegal_instr_out,
++    output logic [3:0]  sys_op_out,
+     output logic        is_csr_out,
+     output logic [1:0]  csr_op_out,
+     output logic [11:0] csr_addr_out,
+@@ -90,7 +92,7 @@
+             mem_width_out <= 2'b10; result_src_out <= 2'b00; mem_unsigned_out <= 1'b0;
+             alu_op_out <= 4'b0; alu_src_a_pc_out <= 1'b0; alu_src_b_imm_out <= 1'b0;
+             is_muldiv_out <= 1'b0; is_branch_out <= 1'b0; is_jal_out <= 1'b0; is_jalr_out <= 1'b0;
+-            muldiv_op_out <= 3'b0; illegal_instr_out <= 1'b0; is_csr_out <= 1'b0;
++            muldiv_op_out <= 3'b0; illegal_instr_out <= 1'b0; sys_op_out <= 4'b0; is_csr_out <= 1'b0;
+             csr_op_out <= 2'b0; csr_addr_out <= 12'b0;
+             is_fisol_bound_out <= 1'b0; is_fisol_off_out <= 1'b0;
+             pend2_valid_out <= 1'b0; pend2_addr_out <= 5'b0; pend2_data_out <= 32'b0;
+@@ -103,7 +105,7 @@
+             mem_width_out <= 2'b10; result_src_out <= 2'b00; mem_unsigned_out <= 1'b0;
+             alu_op_out <= 4'b0; alu_src_a_pc_out <= 1'b0; alu_src_b_imm_out <= 1'b0;
+             is_muldiv_out <= 1'b0; is_branch_out <= 1'b0; is_jal_out <= 1'b0; is_jalr_out <= 1'b0;
+-            muldiv_op_out <= 3'b0; illegal_instr_out <= 1'b0; is_csr_out <= 1'b0;
++            muldiv_op_out <= 3'b0; illegal_instr_out <= 1'b0; sys_op_out <= 4'b0; is_csr_out <= 1'b0;
+             csr_op_out <= 2'b0; csr_addr_out <= 12'b0;
+             is_fisol_bound_out <= 1'b0; is_fisol_off_out <= 1'b0;
+             pend2_valid_out <= 1'b0; pend2_addr_out <= 5'b0; pend2_data_out <= 32'b0;
+@@ -116,7 +118,7 @@
+             mem_width_out <= mem_width_in; result_src_out <= result_src_in; mem_unsigned_out <= mem_unsigned_in;
+             alu_op_out <= alu_op_in; alu_src_a_pc_out <= alu_src_a_pc_in; alu_src_b_imm_out <= alu_src_b_imm_in;
+             is_muldiv_out <= is_muldiv_in; is_branch_out <= is_branch_in; is_jal_out <= is_jal_in; is_jalr_out <= is_jalr_in;
+-            muldiv_op_out <= muldiv_op_in; illegal_instr_out <= illegal_instr_in;
++            muldiv_op_out <= muldiv_op_in; illegal_instr_out <= illegal_instr_in; sys_op_out <= sys_op_in;
+             is_csr_out <= is_csr_in;
+             csr_op_out <= csr_op_in; csr_addr_out <= csr_addr_in;
+             is_fisol_bound_out <= is_fisol_bound_in; is_fisol_off_out <= is_fisol_off_in;
+diff -ruN pc/rtl/trap_unit.sv pb/rtl/trap_unit.sv
+--- pc/rtl/trap_unit.sv	2026-12-04 08:47:10.537878219 +0530
++++ pb/rtl/trap_unit.sv	2026-12-04 08:47:10.525178034 +0530
+@@ -1,24 +1,46 @@
+-/* Illegal-instruction trap request generator. Purely combinational --
+- * mepc/mcause/mtval/mtvec storage moved into csr_file.sv (single writer,
+- * closes the double-writer race flagged in STAGE5_SESSION_HANDOFF_3.md
+- * Part 5). This module only computes trap_taken and the write request
+- * that csr_file's write port consumes; csr_file's internal priority mux
+- * (trap wins over a same-cycle software CSR write) does the actual
+- * register update.
++/* Exception classifier and delegation decision (B8b). Purely combinational,
++ * evaluated in EX for the instruction currently there. It decides WHETHER a
++ * synchronous exception or an xRET happens and WHERE it goes; csr_file.sv
++ * (sole writer of mstatus/priv/xepc/xcause/xtval) does the state update.
++ *
++ *   illegal_instr : decode-illegal OR CSR access check failed (computed by core)
++ *   sys_op        : decoder's exact-match SYSTEM funct3=000 ops
++ *                   [0]=ecall [1]=mret [2]=sret [3]=sfence.vma
++ *   Privilege misuse (mret below M, sret/sfence.vma in U) is added to illegal here.
++ *   Delegation: to S iff priv != M and medeleg[cause] (priv spec 3.1.8).
++ *   Causes: illegal=2, ecall from U/S/M = 8/9/11 (= 8 + priv).
++ *   tval: faulting instruction bits for illegal, 0 for ecall (matches Spike).
+  */
+ module trap_unit (
+     input  logic        illegal_instr,
+-    input  logic [31:0] faulting_pc,
++    input  logic [3:0]  sys_op,
++    input  logic [1:0]  priv,
++    input  logic [31:0] medeleg,
+     input  logic [31:0] faulting_instr,
++
+     output logic        trap_taken,
+-    output logic        trap_we,
+-    output logic [31:0] trap_mepc_wdata,
+-    output logic [31:0] trap_mcause_wdata,
+-    output logic [31:0] trap_mtval_wdata
++    output logic        trap_to_s,
++    output logic [31:0] trap_cause,
++    output logic [31:0] trap_tval,
++    output logic        mret_ok,
++    output logic        sret_ok,
++    output logic        sfence_ok
+ );
+-    assign trap_taken        = illegal_instr;
+-    assign trap_we           = illegal_instr;
+-    assign trap_mepc_wdata   = faulting_pc;
+-    assign trap_mcause_wdata = 32'd2;   /* 2 = illegal instruction, priv spec */
+-    assign trap_mtval_wdata  = faulting_instr;
++    wire is_m = (priv == 2'b11);
++    wire is_u = (priv == 2'b00);
++
++    wire mret_bad   = sys_op[1] && !is_m;
++    wire sret_bad   = sys_op[2] && is_u;
++    wire sfence_bad = sys_op[3] && is_u;
++    wire illegal_any = illegal_instr || mret_bad || sret_bad || sfence_bad;
++    wire ecall       = sys_op[0] && !illegal_any;
++
++    assign trap_taken = illegal_any || ecall;
++    assign trap_cause = illegal_any ? 32'd2 : (32'd8 + {30'b0, priv});
++    assign trap_tval  = illegal_any ? faulting_instr : 32'b0;
++    assign trap_to_s  = !is_m && medeleg[trap_cause[4:0]];
++
++    assign mret_ok   = sys_op[1] && is_m;
++    assign sret_ok   = sys_op[2] && !is_u;
++    assign sfence_ok = sys_op[3] && !is_u;
+ endmodule
+diff -ruN pc/sw/test/stage_smode/t_smode_csr_access.s pb/sw/test/stage_smode/t_smode_csr_access.s
+--- pc/sw/test/stage_smode/t_smode_csr_access.s	2026-12-04 08:47:10.539639892 +0530
++++ pb/sw/test/stage_smode/t_smode_csr_access.s	2026-12-04 08:47:10.529383170 +0530
+@@ -1,6 +1,5 @@
+-# B8a directed test: csrrs/csrrc with rs1=x0 neither write nor trap on a read-only CSR;
+-# a real write to a read-only CSR traps as illegal instruction (mcause 2) with no rd write-back;
+-# live read of a free-running counter is not replaced by a stale forwarded value.
++# B8a access test, lockstep version (B8b): uses mhartid (0xF14) as the read-only CSR;
++# the HPM-counter checks are RTL-only and stay in the original standalone test.
+ .section .text
+ .globl _start
+ _start:
+@@ -8,14 +7,14 @@
+     csrrw x0, mtvec, x1
+     nop
+     nop
+-    csrrs x5, 0xC00, x0          # read-only CSR, rs1=x0: legal, no trap (unimplemented -> 0)
++    csrrs x5, 0xF14, x0          # read-only CSR, rs1=x0: legal, no trap (unimplemented -> 0)
+     li    x6, 0x11               # sentinel: must execute
+-    csrrs x10, 0xB04, x0         # live counter read twice back-to-back
+-    csrrs x11, 0xB04, x0
++    csrrs x10, 0xF14, x0         # read-only CSR read twice back-to-back
++    csrrs x11, 0xF14, x0
+     li    x9, 0x55
+     li    x2, 1
+ trapper:
+-    csrrw x9, 0xC00, x2          # write to read-only CSR: illegal, rd (x9) must stay 0x55
++    csrrw x9, 0xF14, x2          # write to read-only CSR: illegal, rd (x9) must stay 0x55
+     li    x8, 0x22               # younger: must NOT execute
+     li    x8, 0x23
+     nop
+@@ -25,5 +24,6 @@
+     csrrs x21, mepc, x0
+     la    x24, trapper
+     li    x22, 0x33
++    li    x31, 0x600D
+ loop:
+     j loop
+diff -ruN pc/sw/test/stage_smode/t_smode_csr_masks.s pb/sw/test/stage_smode/t_smode_csr_masks.s
+--- pc/sw/test/stage_smode/t_smode_csr_masks.s	2026-12-04 08:47:10.539674338 +0530
++++ pb/sw/test/stage_smode/t_smode_csr_masks.s	2026-12-04 08:47:10.529364691 +0530
+@@ -1,6 +1,5 @@
+-# B8a directed test: mstatus/sstatus/S-CSR/medeleg/satp read-write masks (M-mode, paging off).
+-# Expected values are derived from the privileged spec + project decisions (see docs), NOT from
+-# Spike: Spike's medeleg/sepc masks differ. Standalone-checked via harness b8a_checks.sh.
++# B8a mask test, lockstep version (B8b): fields Spike implements beyond our scope
++# (extra mstatus bits, wider medeleg, mideleg) are masked off before comparison.
+ .section .text
+ .globl _start
+ _start:
+@@ -9,6 +8,8 @@
+     nop
+     nop
+     csrrs x2, mstatus, x0        # x2 = mstatus after all-ones write
++    li    x31, 0x000e19aa
++    and   x2, x2, x31
+     li    x3, 0x00021888         # MIE|MPIE|MPP=11|MPRV
+     csrrw x0, mstatus, x0
+     nop
+@@ -17,15 +18,23 @@
+     nop
+     nop
+     csrrs x4, sstatus, x0        # M-only bits invisible in sstatus -> 0
++    li    x31, 0x000e19aa
++    and   x4, x4, x31
+     csrrw x0, sstatus, x1        # all-ones through the S view
+     nop
+     nop
+     csrrs x5, mstatus, x0        # M bits preserved + S bits set
++    li    x31, 0x000e19aa
++    and   x5, x5, x31
+     csrrs x6, sstatus, x0        # S view
++    li    x31, 0x000c0122
++    and   x6, x6, x31
+     csrrc x0, sstatus, x1        # clear all S bits through the view
+     nop
+     nop
+     csrrs x7, mstatus, x0        # M bits must remain
++    li    x31, 0x000e19aa
++    and   x7, x7, x31
+     li    x8, 0x00001000         # MPP=2 (reserved)
+     csrrw x0, mstatus, x0
+     nop
+@@ -34,6 +43,8 @@
+     nop
+     nop
+     csrrs x9, mstatus, x0        # legalised to 0
++    li    x31, 0x000e19aa
++    and   x9, x9, x31
+     csrrw x0, stvec, x1
+     nop
+     nop
+@@ -66,11 +77,16 @@
+     nop
+     nop
+     csrrs x20, medeleg, x0       # 0xB304: causes 2,8,9,12,13,15; bit 11 = 0
++    li    x31, 0x0000b304
++    and   x20, x20, x31
+     csrrw x0, mideleg, x1
+     nop
+     nop
+     csrrs x21, mideleg, x0       # read-only 0
++    li    x31, 0x00000000
++    and   x21, x21, x31
+     csrrw x22, sscratch, x0      # back-to-back write then read (forwarding path)
+     csrrs x23, sscratch, x0
++    li    x31, 0x600D
+ loop:
+     j loop
+diff -ruN pc/sw/test/stage_smode/t_smode_csr_then_trap.s pb/sw/test/stage_smode/t_smode_csr_then_trap.s
+--- pc/sw/test/stage_smode/t_smode_csr_then_trap.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_csr_then_trap.s	2026-12-04 08:47:10.529329177 +0530
+@@ -0,0 +1,51 @@
++# B8b lockstep test: CSR writes immediately followed by trap / xRET, no nops (D6)
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    la    x2, sh
++    li    x3, 0x100
++    li    x4, 0x1800
++    la    x5, low
++    csrw  stvec, x2
++    csrw  medeleg, x3
++    csrc  mstatus, x4
++    csrw  mtvec, x1
++    csrw  mepc, x5
++    mret
++low:
++    ecall                      # delegated -> sh
++    li    x7, 0xBAD
++after:
++    li    x6, 0x66
++    ecall                      # delegated -> sh second time
++    li    x7, 0xBAD
++.align 2
++sh:
++    addi  x9, x9, 1
++    li    x10, 2
++    beq   x9, x10, last
++    la    x11, after
++    csrw  sepc, x11
++    sret
++last:
++    la    x12, in_m_ill
++    csrw  sepc, x12
++    csrw  sscratch, x12
++    csrr  x13, sscratch
++    .word 0x0000200B           # not delegated -> M
++in_m_ill:
++    li    x7, 0xBAD
++.align 2
++mh:
++    li    x14, 0x1234
++    csrw  mepc, x14
++    csrr  x15, mepc            # reads the new value
++    csrr  x20, mcause
++    csrr  x22, mtval
++    csrr  x25, sepc
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_ecall_m.s pb/sw/test/stage_smode/t_smode_ecall_m.s
+--- pc/sw/test/stage_smode/t_smode_ecall_m.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_ecall_m.s	2026-12-04 08:47:10.529163821 +0530
+@@ -0,0 +1,23 @@
++# B8b lockstep test: ecall from M-mode
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x5, 0x8
++    csrs  mstatus, x5
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_ecall_s.s pb/sw/test/stage_smode/t_smode_ecall_s.s
+--- pc/sw/test/stage_smode/t_smode_ecall_s.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_ecall_s.s	2026-12-04 08:47:10.529126094 +0530
+@@ -0,0 +1,33 @@
++# B8b lockstep test: ecall from S-mode, not delegated
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x5, 0x88
++    csrs  mstatus, x5
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x800
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    li    x6, 1
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_ecall_u.s pb/sw/test/stage_smode/t_smode_ecall_u.s
+--- pc/sw/test/stage_smode/t_smode_ecall_u.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_ecall_u.s	2026-12-04 08:47:10.529094741 +0530
+@@ -0,0 +1,33 @@
++# B8b lockstep test: ecall from U-mode, not delegated
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x5, 0x88
++    csrs  mstatus, x5
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x0
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    li    x6, 1
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_medeleg_ecall.s pb/sw/test/stage_smode/t_smode_medeleg_ecall.s
+--- pc/sw/test/stage_smode/t_smode_medeleg_ecall.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_medeleg_ecall.s	2026-12-04 08:47:10.529195669 +0530
+@@ -0,0 +1,46 @@
++# B8b lockstep test: delegated ecall U->S, then undelegated ecall S->M
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    la    x1, sh
++    csrw  stvec, x1
++    li    x5, 0x100
++    csrw  medeleg, x5
++    li    x5, 0x2
++    csrs  mstatus, x5
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x0
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    ecall
++    li    x7, 0xBAD
++.align 2
++sh:
++    csrr  x10, scause
++    csrr  x11, sepc
++    csrr  x12, stval
++    csrr  x13, sstatus
++    li    x14, 0x000C0122
++    and   x13, x13, x14
++    ecall                      # from S, cause 9 not delegated
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_mret_mpp.s pb/sw/test/stage_smode/t_smode_mret_mpp.s
+--- pc/sw/test/stage_smode/t_smode_mret_mpp.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_mret_mpp.s	2026-12-04 08:47:10.529248037 +0530
+@@ -0,0 +1,41 @@
++# B8b lockstep test: mret restores priv from MPP; MPIE/MPP/MPRV rules
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x2, 0x21800          # MPRV, MPP=M
++    csrw  mstatus, x2
++    la    x3, in_m
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD
++in_m:
++    csrr  x10, mstatus         # still M: MPRV kept, MPP=U, MPIE=1
++    li    x24, 0x000E19AA
++    and   x10, x10, x24
++    li    x2, 0x20880          # MPRV, MPP=S, MPIE
++    csrw  mstatus, x2
++    la    x3, in_s
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD
++in_s:
++    csrr  x11, sstatus
++    li    x12, 0x000C0122
++    and   x11, x11, x12
++    ecall
++    li    x4, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_nested_s.s pb/sw/test/stage_smode/t_smode_nested_s.s
+--- pc/sw/test/stage_smode/t_smode_nested_s.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_nested_s.s	2026-12-04 08:47:10.529267205 +0530
+@@ -0,0 +1,65 @@
++# B8b lockstep test: trap taken from inside the S handler (SPP=1), both returns
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    la    x1, sh
++    csrw  stvec, x1
++    li    x5, 0x104
++    csrw  medeleg, x5
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x0
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    ecall                      # U -> S
++    li    x6, 0x66             # reached after outer sret
++    .word 0x10200073           # sret in U: illegal (delegated)
++    li    x7, 0xBAD
++.align 2
++sh:
++    addi  x9, x9, 1
++    csrr  x10, scause
++    csrr  x12, sstatus
++    li    x14, 0x000C0122
++    and   x12, x12, x14
++    li    x15, 1
++    beq   x9, x15, outer
++    li    x15, 2
++    beq   x9, x15, inner
++    csrr  x25, stval           # third entry: the sret in U
++    li    x5, 0
++    ecall                      # S -> M
++outer:
++    csrr  x16, sepc
++    addi  x16, x16, 4
++    .word 0x0000200B           # illegal inside S handler
++    csrr  x17, sstatus         # after inner sret: SPP must be 0 now
++    and   x17, x17, x14
++    csrw  sepc, x16
++    sret
++inner:
++    add   x18, x12, x0
++    add   x19, x10, x0
++    csrr  x26, sepc
++    addi  x26, x26, 4
++    csrw  sepc, x26
++    sret
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_priv_misuse.s pb/sw/test/stage_smode/t_smode_priv_misuse.s
+--- pc/sw/test/stage_smode/t_smode_priv_misuse.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_priv_misuse.s	2026-12-04 08:47:10.529418805 +0530
+@@ -0,0 +1,57 @@
++# B8b lockstep test: mret/sret/sfence/CSR misuse from U and S; sfence legal in S
++.section .text
++.globl _start
++_start:
++    li    x11, 0               # x11 is set by Spike's boot ROM
++    li    x13, 0
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x0
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    sret                       # illegal in U
++    mret                       # illegal in U
++    sfence.vma                 # illegal in U
++    csrr  x4, sscratch         # illegal in U
++    ecall                      # switch to S via handler
++in_s:
++    li    x5, 0x1000
++    li    x6, 3
++    sfence.vma x5, x6          # legal in S
++    sfence.vma                 # legal in S
++    li    x7, 0x77
++    mret                       # illegal in S
++    csrr  x8, mstatus          # illegal in S
++    li    x16, 1
++    ecall                      # end
++.align 2
++mh:
++    csrr  x10, mcause
++    slli  x11, x11, 4
++    add   x11, x11, x10        # cause history
++    csrr  x12, mtval
++    add   x13, x13, x12        # tval checksum
++    csrr  x14, mepc
++    li    x15, 8
++    beq   x10, x15, to_s
++    li    x15, 9
++    beq   x10, x15, finish
++    addi  x14, x14, 4
++    csrw  mepc, x14
++    mret
++to_s:
++    li    x15, 0x800
++    csrs  mstatus, x15
++    la    x14, in_s
++    csrw  mepc, x14
++    mret
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_sret_basic.s pb/sw/test/stage_smode/t_smode_sret_basic.s
+--- pc/sw/test/stage_smode/t_smode_sret_basic.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_sret_basic.s	2026-12-04 08:47:10.529215579 +0530
+@@ -0,0 +1,56 @@
++# B8b lockstep test: S handler returns to U twice with sret
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    la    x1, sh
++    csrw  stvec, x1
++    li    x5, 0x100
++    csrw  medeleg, x5
++    li    x5, 0x2
++    csrs  mstatus, x5
++    li    x2, 0x1800
++    csrc  mstatus, x2
++    li    x2, 0x0
++    csrs  mstatus, x2
++    la    x3, low
++    csrw  mepc, x3
++    mret
++    li    x4, 0xBAD            # wrong path after mret
++low:
++    li    x6, 0
++    ecall
++    addi  x6, x6, 1
++    ecall
++    addi  x6, x6, 1
++    .word 0x30200073           # mret in U: illegal -> M, ends test
++    li    x7, 0xBAD
++.align 2
++sh:
++    addi  x9, x9, 1
++    csrr  x10, scause
++    csrr  x11, sepc
++    csrr  x13, sstatus
++    li    x14, 0x000C0122
++    and   x13, x13, x14
++    addi  x15, x11, 4
++    csrw  sepc, x15            # no nops: sret must see it
++    sret
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x16, sstatus
++    li    x14, 0x000C0122
++    and   x16, x16, x14
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_trap_fusion.s pb/sw/test/stage_smode/t_smode_trap_fusion.s
+--- pc/sw/test/stage_smode/t_smode_trap_fusion.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_trap_fusion.s	2026-12-04 08:47:10.529400979 +0530
+@@ -0,0 +1,44 @@
++# B8b lockstep test: traps and xRET directly around fusible pairs (lui+addi, auipc+addi,
++# auipc+jalr, add+lw deferred writeback, slt+bne). Same expected state with fusion on or off.
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x2, 0x80010000
++    li    x3, 0x5a5
++    sw    x3, 0(x2)
++    nop
++    nop
++    nop
++    add   x4, x2, x0            # idiom5: add + zero-offset lw (pend2)
++    lw    x5, 0(x4)
++    ecall                       # 1
++    lui   x6, 0x12345           # idiom1
++    addi  x6, x6, 0x678
++    ecall                       # 2
++    auipc x7, 0                 # idiom3: auipc + jalr to an ecall
++    jalr  x8, 12(x7)
++    .word 0x0000200B            # shadow, must not trap
++    ecall                       # 3
++    slt   x9, x0, x3            # idiom4: taken, skips a trap
++    bne   x9, x0, over
++    ecall                       # shadow
++over:
++    ecall                       # 4
++    li    x13, 0x600
++    li    x31, 0x600D
++done:
++    j     done
++.align 2
++mh:
++    addi  x20, x20, 1
++    csrr  x21, mcause
++    add   x22, x22, x21
++    csrr  x23, mepc
++    add   x24, x24, x23
++    addi  x23, x23, 4
++    csrw  mepc, x23
++    lui   x25, 0xABCDE          # fusible pair right before mret
++    addi  x25, x25, 1
++    mret
+diff -ruN pc/sw/test/stage_smode/t_smode_trap_muldiv.s pb/sw/test/stage_smode/t_smode_trap_muldiv.s
+--- pc/sw/test/stage_smode/t_smode_trap_muldiv.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_trap_muldiv.s	2026-12-04 08:47:10.529284737 +0530
+@@ -0,0 +1,44 @@
++# B8b lockstep test: ecall and illegal sret held behind iterative mul/div
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x1, 1234
++    li    x2, -7
++    la    x3, low
++    csrw  mepc, x3
++    li    x5, 0x1800
++    csrc  mstatus, x5
++    mret
++low:
++    mul   x6, x1, x2
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    addi  x9, x9, 1
++    li    x10, 2
++    beq   x9, x10, second
++    csrr  x11, mcause
++    csrr  x12, mepc
++    la    x3, low2
++    csrw  mepc, x3
++    mret
++low2:
++    div   x13, x1, x2
++    sret
++    li    x7, 0xBAD
++second:
++    rem   x14, x1, x2
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_trap_shadow.s pb/sw/test/stage_smode/t_smode_trap_shadow.s
+--- pc/sw/test/stage_smode/t_smode_trap_shadow.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_trap_shadow.s	2026-12-04 08:47:10.529310436 +0530
+@@ -0,0 +1,47 @@
++# B8b lockstep test: ecall/sret/mret/illegal in a branch or jump shadow must not act
++.section .text
++.globl _start
++_start:
++    la    x1, mh
++    csrw  mtvec, x1
++    li    x1, 1
++    beq   x1, x1, a
++    ecall
++    li    x7, 0xBAD
++a:
++    bne   x1, x0, b
++    mret
++    li    x7, 0xBAD
++b:
++    jal   x2, c
++    sret
++    li    x7, 0xBAD
++c:
++    la    x3, d
++    jalr  x4, 0(x3)
++    .word 0x0000200B
++d:
++    li    x5, 0x80010000
++    sw    x1, 0(x5)
++    lw    x8, 0(x5)            # load-use then taken branch over a trap
++    bne   x8, x0, e
++    ecall
++e:
++    beq   x1, x0, f            # not taken: the ecall is real
++    li    x6, 0x66
++    ecall
++f:
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done
+diff -ruN pc/sw/test/stage_smode/t_smode_xepc_align.s pb/sw/test/stage_smode/t_smode_xepc_align.s
+--- pc/sw/test/stage_smode/t_smode_xepc_align.s	1970-01-01 05:30:00.000000000 +0530
++++ pb/sw/test/stage_smode/t_smode_xepc_align.s	2026-12-04 08:47:10.529346945 +0530
+@@ -0,0 +1,39 @@
++# B8b lockstep test: xepc/tvec WARL bits; load-fed mepc then mret
++.section .text
++.globl _start
++_start:
++    li    x1, -1
++    csrw  mepc, x1
++    csrr  x10, mepc
++    csrw  sepc, x1
++    csrr  x11, sepc
++    csrw  mtvec, x1
++    csrr  x12, mtvec
++    csrw  stvec, x1
++    csrr  x13, stvec
++    la    x2, mh
++    addi  x2, x2, 1            # vectored mode: exceptions still use base
++    csrw  mtvec, x2
++    li    x3, 0x80010000
++    la    x4, tgt
++    sw    x4, 0(x3)
++    lw    x5, 0(x3)
++    csrw  mepc, x5
++    mret
++    li    x7, 0xBAD
++tgt:
++    ecall
++    li    x7, 0xBAD
++.align 2
++mh:
++    csrr  x20, mcause
++    csrr  x21, mepc
++    csrr  x22, mtval
++    csrr  x23, mstatus
++    li    x24, 0x000E19AA
++    and   x23, x23, x24
++    j     finish
++finish:
++    li    x31, 0x600D
++done:
++    j     done

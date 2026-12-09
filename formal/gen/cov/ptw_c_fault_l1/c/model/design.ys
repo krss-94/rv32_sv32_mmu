@@ -1,0 +1,12 @@
+# running in c/src/
+read_verilog -formal -sv sv32_perm.sv
+read_verilog -formal -sv sv32_ptw.sv
+read_verilog -formal -sv  w.sv
+prep -top ptw_formal
+async2sync
+memory_map
+opt -fast
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il
