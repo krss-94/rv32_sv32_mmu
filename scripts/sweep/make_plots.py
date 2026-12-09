@@ -24,16 +24,26 @@ ax[1].title.set_fontsize(8)
 labels = ["data 16p", "code 10p", "mixed"]; k4 = [get(4, 4, "4K", "data", 16), get(4, 4, "4K", "code", 10), get(4, 4, "4K", "mixed", 0)]; m4 = [get(4, 4, "4M", "data", 16), get(4, 4, "4M", "code", 10), get(4, 4, "4M", "mixed", 0)]
 xs = range(3); ax[4].bar([x - .2 for x in xs], [int(k["cycles"]) / 1000 for k in k4], .4, label="4 KiB pages"); ax[4].bar([x + .2 for x in xs], [int(k["cycles"]) / 1000 for k in m4], .4, label="4 MiB superpage")
 ax[4].set_xticks(list(xs)); ax[4].set_xticklabels(labels); ax[4].set_ylabel("kcycles (sim, I=D=4)"); ax[4].set_title("Mapping granularity"); ax[4].legend(fontsize=8)
-# panel 6: Vivado, only the points that exist
-vp = os.path.join(d, "sweep_vivado_from_pasted.csv"); v = list(csv.DictReader(open(vp))) if os.path.exists(vp) else []
-fm = {}; lut = {}
-for x in v:
-    n = int(x["I"]); ns = float(x["fmax_est_ns"]); per = float(x["period_ns"])
-    if n not in fm or per < fm[n][1]: fm[n] = (ns, per)          # tightest-constraint run per size = best Fmax estimate
-    if x["lut_synth"]: lut[n] = int(x["lut_synth"])
-a2 = ax[5]; a2.set_title("Standalone MMU (I=D=n), Vivado: only 2 of 12 points exist"); a2.set_xlabel("entries per TLB (I=D)")
-a2.plot(sorted(lut), [lut[n] for n in sorted(lut)], "s-", color="C0"); a2.set_ylabel("LUTs (synth cell count)", color="C0"); a2.set_xscale("log", base=2); a2.set_xticks([2, 4, 8, 16]); a2.set_xticklabels(["2", "4", "8", "16"])
-a3 = a2.twinx(); a3.plot(sorted(fm), [1000 / fm[n][0] for n in sorted(fm)], "o--", color="C3"); a3.set_ylabel("Fmax estimate MHz (period - WNS)", color="C3")
+# panel 6: Vivado
+fp = os.path.join(d, "sweep_vivado.csv")
+if os.path.exists(fp):
+    vv = list(csv.DictReader(open(fp))); a2 = ax[5]
+    for I in (2, 4, 8):
+        pts = sorted((int(x["D"]), int(x["lut_postroute"])) for x in vv if int(x["I"]) == I)
+        a2.plot([p[0] for p in pts], [p[1] for p in pts], "s-", label=f"I={I}")
+    a2.set_title("Standalone MMU, Vivado post-route LUTs (12 points, one run each, 8.0 ns)", fontsize=9); a2.set_xlabel("D_ENTRIES"); a2.set_ylabel("LUTs")
+    a2.set_xscale("log", base=2); a2.set_xticks([2, 4, 8, 16]); a2.set_xticklabels(["2", "4", "8", "16"]); a2.legend(fontsize=8); a2.grid(alpha=.3)
+else:
+        # old: only the points that existed
+    vp = os.path.join(d, "sweep_vivado_from_pasted.csv"); v = list(csv.DictReader(open(vp))) if os.path.exists(vp) else []
+    fm = {}; lut = {}
+    for x in v:
+        n = int(x["I"]); ns = float(x["fmax_est_ns"]); per = float(x["period_ns"])
+        if n not in fm or per < fm[n][1]: fm[n] = (ns, per)          # tightest-constraint run per size = best Fmax estimate
+        if x["lut_synth"]: lut[n] = int(x["lut_synth"])
+    a2 = ax[5]; a2.set_title("Standalone MMU (I=D=n), Vivado: only 2 of 12 points exist"); a2.set_xlabel("entries per TLB (I=D)")
+    a2.plot(sorted(lut), [lut[n] for n in sorted(lut)], "s-", color="C0"); a2.set_ylabel("LUTs (synth cell count)", color="C0"); a2.set_xscale("log", base=2); a2.set_xticks([2, 4, 8, 16]); a2.set_xticklabels(["2", "4", "8", "16"])
+    a3 = a2.twinx(); a3.plot(sorted(fm), [1000 / fm[n][0] for n in sorted(fm)], "o--", color="C3"); a3.set_ylabel("Fmax estimate MHz (period - WNS)", color="C3")
 fig.suptitle("Sv32 TLB sweep -- cycles/misses from simulation (synthetic kernels, FUSION_EN=0); area/Fmax from Vivado, out-of-context, router-estimated", fontsize=10)
 fig.tight_layout(); fig.savefig(out, dpi=130)
 # summary table (markdown)

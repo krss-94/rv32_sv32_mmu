@@ -22,6 +22,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Formal | perm unbounded; arb/PTW BMC+PDR; `mmu_top` BMC depth 30 (**bounded only**); `make formal` exit 0 after Finding 1 | verif_summary.md, b11c_wrapup.md |
 | Coverage | 124/132 functional bins; the 8 unhit are `same_tag` fills that need page tables changed without sfence (reachable in RTL, TB never does it), line 97.5 / branch 97.6 / toggle 96.6 | verif_summary.md, b6_coverage.md |
 | TLB-size sweep (simulation) | 288 unique runs, 0 failed; 12 kernels x 2 mappings x 12 (I,D) points | docs/results/sweep/, b13b_results.md |
+| TLB-size sweep, Vivado (standalone MMU) | 12/12 points, post-route 372-1853 LUTs, 2 meet 8.0 ns, one run each | docs/results/sweep/sweep_vivado.csv, b13b_results.md |
 | Timing, core with BRAM, config A | closes at 14 ns, WNS +0.168 ns; 64 RAMB36 (47.4%); 3372 Slice LUTs | b13d_bram.md |
 | Timing, fusion configs B/C/D/X | close at 18 ns, WNS +0.166 to +0.526 ns | b13d_bram.md |
 | BRAM core equals original core | 288/288 sweep rows identical | docs/results/bram/sw_base.csv, sw_bram.csv |
@@ -44,7 +45,7 @@ Everything above is **single-seed Vivado** and Verilator/Spike simulation. Nothi
 
 - Miss cost is exactly **6 cycles and 2 PTW reads** (4 KiB page), 1 read for a 4 MiB page (b13b_results.md).
 - The TLB shows a cliff: ~25-30% miss rate while the working set exceeds D, ~0.3% once it fits. 4 MiB superpages remove the dependence on TLB size.
-- Kernels are synthetic. Area/Fmax Vivado points exist for **2 of 12** (4x4, 8x8) design points, so no area/Fmax trade-off curve is claimed.
+- Kernels are synthetic. Vivado area/timing exists for all **12** (I,D) points (standalone MMU, one run each at an 8.0 ns target, docs/results/sweep/sweep_vivado.csv): about 69-75 LUTs and 55-58 FFs per TLB entry; only 2 points (D=2, I=2 or 4) meet 8.0 ns. Fmax estimates from failing runs are rough (the same 4x4 design gave 8.02, 8.755 and 9.47 ns at 7, 8 and 10 ns targets).
 
 ## Three bugs, root-caused
 
@@ -72,7 +73,7 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
 - SVA is simulation-only. CI (GitHub Actions run 48247428375, 2026-12-09, docs/results/ci_run.txt): `verify` (lint, pytest, sim, sva, formal, cov) and `mutants` jobs passed on a fresh checkout.
 - Vivado: single seed, 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
-- 10 of 12 TLB design points have no area/Fmax data; I != D never run in Vivado.
+- TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
 - Sweep checksums are compared RTL-vs-RTL only. close_limits/6_marker_probe.py documents 12 data-kernel rows where RTL differs from Spike by exactly 0x1900; no probe result is recorded, cause unresolved. Still not run: close_limits/2, /5, /6 (docs/results/b13c_limits.md, status update at the end).

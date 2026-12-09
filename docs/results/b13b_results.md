@@ -20,21 +20,35 @@ Cycles / hits / misses / walks come ONLY from the simulation (docs/results/sweep
 - **The mixed kernel does not care.** 308532 cycles at all 12 design points (4 KiB), 0 ITLB misses, 1 DTLB miss. 4 MiB: 310316 (+0.6%); that gap is code placement (different binaries), not translation: the same kernel has 0 misses in both.
 - Sim-vs-sim limits: the 4K-vs-4M comparison uses different binaries (up to ~0.6% layout noise). Comparisons across TLB sizes within one mapping use the identical binary, so they are exact.
 
-## Vivado points that exist (standalone sv32_mmu_top, xc7a100tcsg324-1, out-of-context, router-estimated, one seed; from the numbers you pasted)
-| I=D | period | WNS | Fmax est. (period-WNS) | LUT synth cell count | FF |
+## Vivado, standalone sv32_mmu_top, all 12 points (xc7a100tcsg324-1, out-of-context, router-estimated, default flow, ONE run per point at an 8.0 ns target)
+Source: fpga/runs/run_20261209_v15 .. v26, parsed into docs/results/sweep/sweep_vivado.csv (scripts/sweep/parse_vivado.py). Area/timing only; cycles are in sweep_sim.csv and are not combined with these numbers.
+| I | D | post-route LUT | post-route FF | WNS @ 8.0 ns | Fmax est. (8.0 - WNS) |
 |---|---|---|---|---|---|
-| 4 | 10 ns / 7 ns | +0.529 / -1.019 | 8.02 ns = 124.7 MHz (7 ns run) | 720 | 627 |
-| 8 | 10 ns / 8 ns | +0.248 / -0.610 | 8.61 ns = 116.1 MHz (8 ns run) | 1308 (post-route util: 1228) | 1081 |
-- 4 -> 8 entries each: +588 LUTs (+82%), +454 FFs (+72%), Fmax estimate -7%.
-- **Missing: 10 of 12 points** (all of I,D in {2,4,8}x{2,4,8,16} except 4x4 and 8x8; I != D combinations were never run). The 4x4 post-route util.rpt was not pasted, so its LUT count is a synth number, compared to the 8x8 synth number (same level).
-- To fill them in: `scripts/sweep/vivado_sweep.ps1` (12 runs at one period, 8.0 ns, ~35 min), then `parse_vivado.py fpga/runs docs/results/sweep/sweep_vivado.csv` and re-run `make_plots.py`.
+| 2 | 2 | 372 | 399 | +0.205 | 7.795 ns = 128.3 MHz |
+| 2 | 4 | 539 | 516 | -0.471 | 8.471 ns = 118.0 MHz |
+| 2 | 8 | 837 | 750 | -1.052 | 9.052 ns = 110.5 MHz |
+| 2 | 16 | 1409 | 1214 | -1.743 | 9.743 ns = 102.6 MHz |
+| 4 | 2 | 521 | 510 | +0.116 | 7.884 ns = 126.8 MHz |
+| 4 | 4 | 680 | 628 | -0.755 | 8.755 ns = 114.2 MHz |
+| 4 | 8 | 963 | 862 | -1.015 | 9.015 ns = 110.9 MHz |
+| 4 | 16 | 1558 | 1327 | -2.331 | 10.331 ns = 96.8 MHz |
+| 8 | 2 | 809 | 731 | -0.422 | 8.422 ns = 118.7 MHz |
+| 8 | 4 | 972 | 848 | -0.402 | 8.402 ns = 119.0 MHz |
+| 8 | 8 | 1249 | 1081 | -0.610 | 8.61 ns = 116.1 MHz |
+| 8 | 16 | 1853 | 1546 | -1.895 | 9.895 ns = 101.1 MHz |
+
+- **Area is linear in entries**: 69-75 LUTs and 55-58 FFs per TLB entry (I side or D side). 4x4 -> 8x8: +569 LUTs (+84%), +453 FFs (+72%).
+- **Only 2 of 12 points meet 8.0 ns**: I=2 D=2 (WNS +0.205), I=4 D=2 (WNS +0.116). All D=16 points are the worst (WNS -2.331 to -1.743).
+- **Fmax estimates from failing runs are rough.** The same flow on the same input is repeatable (8x8 at 8.0 ns gave -0.610 both times), but the 4x4 design gave Fmax estimates of 8.02 ns (7 ns target), 8.755 ns (8 ns), 9.47 ns (10 ns). Spread of ~1.4 ns across targets for one design. The estimates here range 96.8-128.3 MHz.
+- **The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn**: at the same 8.0 ns target 4x4 estimates 8.755 ns and 8x8 8.61 ns.
+- Not run: other target periods for the 12 points, multiple placement seeds, core-level (not standalone) area/Fmax per point, ARB_MODE other than 0.
 
 ## Conclusion (what the data supports)
-1. Keep **I=4 / D=4** as the default: for the small-footprint kernel TLB size has zero effect, and going to 8/8 costs ~80% more MMU LUTs and ~7% Fmax estimate (two Vivado points only).
+1. TLB size sets cost and timing, but only larger working sets reward it. Simulation (separately): the small-footprint mixed kernel takes the same cycles at every point, including 2x2. Vivado (separately): 2x2 is 308 LUTs smaller than 4x4 (372 vs 680) and meets 8.0 ns while 4x4 does not (WNS -0.755). I=D=4 is therefore not supported by this data as the best default; 2x2 is the cheapest/fastest for small programs, and D=8 is needed once a loop cycles over ~8 data pages (sim: 22523 -> 17771 cycles on data 8p, I=4), at +283 LUTs (+42%) for 4x4 -> 4x8 in Vivado.
 2. Larger TLBs only pay when the page working set crosses the current size, and then the gain is exactly 6 cycles per avoided miss. D=16 would help only a program cycling over more than 8 data pages; I=8 only one cycling over more than 4 code pages.
 3. Using 4 MiB superpages for bulk regions is worth far more than TLB entries: it flattens every kernel to ~zero misses at any size.
 4. NOT concluded: a "best trade-off" for real programs. The kernels are synthetic. CoreMark / Dhrystone / Embench were not attached, so none ran. A claim like "I=D=4 is enough for CoreMark" is not supported yet.
 
 ## NOT done
-CoreMark/Dhrystone/Embench port; Vivado for 10 of 12 points and for I != D; any Spike cross-check of the kernels (checksums are only compared across design points); replacement-policy variants; ARB_MODE other than 0; the core-level (not standalone) area/Fmax per point.
+CoreMark/Dhrystone/Embench port; any Spike cross-check of the kernels (checksums are only compared across design points); replacement-policy variants; ARB_MODE other than 0; the core-level (not standalone) area/Fmax per point.
 Reproduce: patched core copy as in HANDOFF, then `REPO=$PWD python3 scripts/sweep/run_sweep.py --repo $PWD --core <patched core copy> --work /tmp/sw --out docs/results/sweep/sweep_sim.csv` (resumable, ~4 min), `check_sweep.py`, `make_plots.py docs/results/sweep docs/results/tlb_sweep.png`.

@@ -13,10 +13,10 @@
 - [x] LICENSE.NOTE removed
 - [x] CI green on GitHub (run 48247428375, docs/results/ci_run.txt), README badge is live
 - [x] Fresh checkout lint/pytest/sim/sva/formal/cov/mutants green in CI. Not covered by CI: core rebuild from the patch chain
-- [ ] SPDX headers: 0 of 405 source files have one. Not auto-added: tlb mutant analysis refers to sv32_tlb.sv by line/cell numbers, so adding a header line to rtl/mmu would invalidate it
+- [x] SPDX headers added at end of file (keeps line numbers); CI green after (run 48249682660)
 - [ ] Demo GIF/video (sw/mmu/demo, docs/demo_script.md)
 - [ ] Spike directed 50/50 and MPRV 2/2 on the BRAM core: terminal only, no log file
-- [ ] Raw Vivado reports of the 2026-12-07 runs (core_B14, MMU 4x4/8x8): not in the zip, only pasted numbers
+- [x] 12-point MMU Vivado sweep rerun 2026-12-09 (fpga/runs v15..v26, raw reports in repo). The 2026-12-07 raw reports stay missing but are superseded
 - [ ] close_limits/2, /5, /6 not run; /6 refers to 12 data-kernel sweep rows where RTL differs from Spike by 0x1900, unresolved
 - [ ] Reproduce path: env/env_b13.sh uses CORE=$HOME/core_b11c; the zip has the core at ../core_b11c
 - [ ] `git tag v1.0-release`

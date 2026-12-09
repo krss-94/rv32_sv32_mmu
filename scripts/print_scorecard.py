@@ -78,6 +78,17 @@ def rows(repo):
     v, s = fus()
     out.append(("Random lockstep, BRAM core, fusion cfgs B/D/X/Y", v, "bram/lockstep_fusion/rand_fus/rand_summary.json", s))
 
+    def vivsweep():
+        p = R("sweep", "sweep_vivado.csv")
+        if not os.path.exists(p):
+            return "not measured", "MISSING"
+        rs = list(csv.DictReader(open(p, newline="")))
+        lut = [int(r["lut_postroute"]) for r in rs]
+        met = sum(1 for r in rs if float(r["wns"]) >= 0)
+        return f"{len(rs)}/12 points, post-route LUT {min(lut)}-{max(lut)}, {met} meet 8.0 ns, one run each", "OK" if len(rs) == 12 else "MISMATCH"
+    v, s = vivsweep()
+    out.append(("TLB-size sweep, Vivado (standalone MMU)", v, "sweep/sweep_vivado.csv", s))
+
     def bram_equiv():
         a, b = R("bram", "sw_base.csv"), R("bram", "sw_bram.csv")
         if not (os.path.exists(a) and os.path.exists(b)):
@@ -116,11 +127,8 @@ def rows(repo):
         ("MMU-compatible fusion configs", "B(1,0,0) D(1,1,0) X(1,1,1) Y(1,0,1); A and C not covered",
          "b11c_wrapup.md", "Not covered: A (0,0,0) and C (0,1,0)"),
         ("Per-miss cost", "6 cycles, 2 PTW reads (4 KiB) / 1 read (4 MiB)", "b13b_results.md", "exactly 6 cycles"),
-        ("Vivado, standalone MMU I=D=4", "WNS +0.529 @10 ns, 720 LUT (synth), 627 FF", "b13b_results.md", "720"),
-        ("Vivado, standalone MMU I=D=8", "WNS +0.248 @10 ns, 1308 LUT (synth), 1081 FF", "b13b_results.md", "1308"),
         ("Vivado, BRAM core cfg A", "14 ns closes, WNS +0.168; 64 RAMB36; 3372 LUT", "b13d_bram.md", "3372 Slice LUTs"),
         ("Vivado, BRAM core fusion cfgs", "B/C/D/X close at 18 ns (WNS +0.166..+0.526)", "b13d_bram.md", "| X (1,1,1) | 18.0 | +0.166 |"),
-        ("TLB sweep Vivado coverage", "2 of 12 design points (4x4, 8x8)", "b13b_results.md", "Missing: 10 of 12 points"),
         ("CoreMark/Dhrystone/Embench", "not measured (no sources in repo)", "b13c_limits.md", "CoreMark/Dhrystone/Embench: no sources in this repo"),
         ("CI on GitHub", "run 48247428375 passed: verify (lint pytest sim sva formal cov) + mutants", "ci_run.txt", "mutants in"),
     ]
