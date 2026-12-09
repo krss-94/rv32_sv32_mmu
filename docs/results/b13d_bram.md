@@ -25,7 +25,7 @@ The previous 64 KiB LUT-RAM core numbers (B13b / B13a) are a different memory si
 - Full TLB sweep grid (12 points x 24 kernel/mapping runs): 288/288 rows identical (cycles, ITLB/DTLB hit/miss, ptw_reads, checksum, status): docs/results/bram/sw_base.csv vs sw_bram.csv.
 - Lockstep vs Spike, configs A_baseline/C_isol_only/D_isol_scope_ablation: seeds 101-105 x 1000, PASS=1000 DIV=0 GENFAIL=0, exit=0 (docs/results/bram/seed_10*.log).
 - Directed suite vs Spike on the patched core: 50/50 and MPRV 2/2 (config A, from the session log; no log file in this zip).
-- Fusion configs B/D/X/Y lockstep, 100 programs seed 101: PASS=100 DIV=0 GENFAIL=0 (terminal output; log file not in this zip unless added).
+- Fusion configs B/D/X/Y lockstep, seeds 101-105 x 1000: PASS=5000 DIV=0 GENFAIL=0, 343,206,698 Spike-side events (docs/results/bram/lockstep_fusion/fus_5x1000.log).
 
 ## Not measured
 Vivado for the BRAM core at I/D other than 4/4; BRAM core with fusion at periods other than 18 ns; BRAM-core 1000x5 lockstep on fusion configs; multi-seed Vivado.

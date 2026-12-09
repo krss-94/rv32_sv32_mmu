@@ -12,3 +12,5 @@ seed 105: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (8183s)
 === RANDOM LOCKSTEP SUMMARY ===
 programs=5000 PASS=5000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=343206698
 page-fault/ecall traps taken (Spike side), by cause: 2:14547, 8:2203, 9:23985, 12:31365, 13:152877, 15:103904
+
+# note: run used CORE=/tmp/core_bramF (copy of core_bram_patched, BRAM inference patch); sim md5s for D/X/Y equal the 100-program run on /tmp/core_bram.
