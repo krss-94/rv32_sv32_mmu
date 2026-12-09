@@ -76,6 +76,6 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 - TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
-- Sweep checksums are compared RTL-vs-RTL only. close_limits/6_marker_probe.py documents 12 data-kernel rows where RTL differs from Spike by exactly 0x1900; no probe result is recorded, cause unresolved. Still not run: close_limits/2, /5, /6 (docs/results/b13c_limits.md, status update at the end).
+- Sweep checksums: RTL matches Spike exactly on 12 of 24 kernels; the other 12 (data kernel) differ by exactly 0x1900. Cause (close_limits/6, /5): the RTL maps stores to PA 0x80000000 to the UART port (core_top_pipelined.sv, `is_uart_txdata`), so the kernel's marker store never reaches the word 0 it later sums; Spike treats it as RAM. Marker probe: RTL checksum constant across markers, Spike's moves by 200 and 6400 as predicted. Not an RTL load/store bug. close_limits/2 (B10b mutants on the corrected core) is still running.
 - No demo GIF yet. Source: `sw/mmu/demo`, `docs/demo_script.md`.
 - License: this repo's code is Apache-2.0 (LICENSE); the base core in `core_b11c/` keeps its own MIT license file.
