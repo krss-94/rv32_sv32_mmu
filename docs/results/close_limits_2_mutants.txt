@@ -1,0 +1,16 @@
+m01_sum_ignored KILLED by t_fused_mmu2
+m02_mxr_ignored KILLED by t_mxr_on_off
+m04_a_ignored KILLED by t_ad_d4_recovery
+m05_d_ignored KILLED by t_ad_d4_recovery
+m03_u_page_open KILLED by t_ecall_paging
+m07_reserved_wnr_ok KILLED by t_mxr_on_off
+m08_asid_ignored KILLED by t_asid_isolation
+m06_misaligned_super_ok KILLED by t_sv32_super_misaligned_fault
+m10_sfence_noop KILLED by t_fused_mmu
+m09_global_ignored KILLED by t_global_pages_r2(uart)
+m11_sfence_asid_kills_global KILLED by t_global_pages_r2(uart)
+m13_store_cause_as_load KILLED by t_ad_d4_recovery
+m12_d4_inv_off KILLED by t_ad_d4_inv_drop(uart)
+m14_mprv_ignored KILLED by t_mprv_loadstore
+m15_replace_stuck SURVIVED
+built 15 of 15
