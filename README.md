@@ -31,7 +31,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Timing, fusion configs B/C/D/X | close at 18 ns, WNS +0.166 to +0.526 ns | b13d_bram.md |
 | BRAM core equals original core | 288/288 sweep rows identical | docs/results/bram/sw_base.csv, sw_bram.csv |
 
-Everything above is **single-seed Vivado** and Verilator/Spike simulation. Nothing is claimed for CoreMark/Dhrystone/Embench (not run).
+Vivado results are single runs, except the BRAM core (config A) at 14 ns, which was run under 4 placement variants (WNS +0.168 to +0.317 ns, docs/results/bram/vivado_placement_variants.txt); everything else is Verilator/Spike simulation. Nothing is claimed for CoreMark/Dhrystone/Embench (not run).
 
 ## Mutation matrix (planted, system level)
 
@@ -76,7 +76,7 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 - **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. Baseline paging work ran with FUSION_EN=0 (D3).
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
 - SVA is simulation-only. CI (GitHub Actions run 48247428375, 2026-12-09, docs/results/ci_run.txt): `verify` (lint, pytest, sim, sva, formal, cov) and `mutants` jobs passed on a fresh checkout.
-- Vivado: single seed, 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
+- Vivado: BRAM core config A at 14 ns closes under 4 placement-directive variants (not random seeds); all other points are single runs. 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
 - TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).

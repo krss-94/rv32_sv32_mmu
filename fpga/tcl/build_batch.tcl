@@ -64,7 +64,9 @@ if {[info exists ::env(EXPLORE)] && $::env(EXPLORE) == 1} {
     route_design -directive Explore
     phys_opt_design -directive AggressiveExplore
 } else {
-    opt_design; place_design; phys_opt_design; route_design
+    opt_design
+if {[info exists ::env(PLACE_DIR)] && $::env(PLACE_DIR) ne ""} { place_design -directive $::env(PLACE_DIR) } else { place_design }
+phys_opt_design; route_design
 }
 write_checkpoint -force post_route.dcp
 report_utilization    -file util.rpt
@@ -80,4 +82,5 @@ set f [open summary.txt w]
 puts $f "stage=$stage tag=$tag part=$part period=$period wns=$wns whs=$whs cfg(F,I,B)=$F$I$B ie/de/arb=$ie/$de/$arb elapsed_s=[expr {[clock seconds]-$t0}] vivado=[version -short]"
 close $f
 puts [read [open summary.txt r]]
+
 

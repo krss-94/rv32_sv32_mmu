@@ -28,4 +28,4 @@ The previous 64 KiB LUT-RAM core numbers (B13b / B13a) are a different memory si
 - Fusion configs B/D/X/Y lockstep, seeds 101-105 x 1000: PASS=5000 DIV=0 GENFAIL=0, 343,206,698 Spike-side events (docs/results/bram/lockstep_fusion/fus_5x1000.log).
 
 ## Not measured
-Vivado for the BRAM core at I/D other than 4/4; BRAM core with fusion at periods other than 18 ns; BRAM-core 1000x5 lockstep on fusion configs; multi-seed Vivado.
+Vivado for the BRAM core at I/D other than 4/4; BRAM core with fusion at periods other than 18 ns; BRAM-core 1000x5 lockstep on fusion configs; Vivado beyond config A at 14 ns (that point was run under 4 placement variants: WNS +0.168 to +0.317 ns, vivado_placement_variants.txt).

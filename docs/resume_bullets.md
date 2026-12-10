@@ -6,5 +6,5 @@
 - Ran a 12-point TLB-size sweep (288 simulation runs, 0 failed): per-miss cost exactly 6 cycles; 4 MiB superpages flatten all kernels to ~1 miss (docs/results/b13b_results.md).
 - Closed timing on Artix-7 xc7a100t at 14 ns (config A, WNS +0.168 ns, 64 RAMB36) with a BRAM-inferred core, equivalent to the original on 288/288 sweep runs (docs/results/b13d_bram.md).
 - [X] CoreMark/Dhrystone slowdown from the MMU: not measured. To measure: port the benchmark to S-mode, run with paging on vs off, same binary.
-- [X] Multi-seed Vivado timing spread: not measured. To measure: repeat the 14 ns run with placer seeds.
+- BRAM core (128 KiB, 64 RAMB36) closes at 14 ns under 4 placement-directive variants, WNS +0.168 to +0.317 ns (docs/results/bram/vivado_placement_variants.txt). Placement variants, not random seeds; config A only.
 - Ran a 12-point standalone-MMU Vivado sweep (xc7a100t, 8.0 ns target, one run each): post-route 372-1853 LUTs, ~69-75 LUTs per TLB entry (docs/results/sweep/sweep_vivado.csv). [X] multi-seed spread: not measured.

@@ -1,0 +1,5 @@
+# BRAM core, config A (F,I,B=0,0,0), 14.0 ns, default flow (EXPLORE=0), PLACE_DIR varies. Pasted from console, 2026-12-10, Vivado 2026.1, xc7a100tcsg324-1
+base               wns=0.168 whs=0.098 elapsed_s=475
+SpreadLogic_low    wns=0.258 whs=0.101 elapsed_s=443
+ExtraNetDelay_low  wns=0.271 whs=0.097 elapsed_s=520
+AltSpreadLogic_low wns=0.317 whs=0.097 elapsed_s=530
