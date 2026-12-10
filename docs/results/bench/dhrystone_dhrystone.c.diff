@@ -1,0 +1,13 @@
+--- dh_orig/dhrystone.c	2026-12-10 09:25:18.529632215 +0000
++++ dh_port/dhrystone.c	2026-12-10 09:25:18.542734013 +0000
+@@ -180,6 +180,10 @@
+     return (false);
+ } /* Func_3 */
+ 
++#include <stdarg.h>
++extern void dh_vprintf(const char*, va_list);
+ void debug_printf(const char* str, ...)
+ {
++  /* PORT CHANGE: upstream body is empty; print so the "should be" self-check values are visible on the UART */
++  va_list ap; va_start(ap, str); dh_vprintf(str, ap); va_end(ap);
+ }

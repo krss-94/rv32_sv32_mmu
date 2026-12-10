@@ -1,0 +1,42 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Thu Dec 10 14:28:39 2026
+| Host         : KRSSEFD5 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file util_hier.rpt
+| Design       : core_top_synth_wrapper
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+|          Instance          |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++----------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+| core_top_synth_wrapper     |              (top) |       3433 |       3389 |      44 |    0 | 2045 |     64 |      0 |          0 |
+|   (core_top_synth_wrapper) |              (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   u_core                   | core_top_pipelined |       3433 |       3389 |      44 |    0 | 2045 |     64 |      0 |          0 |
+|     (u_core)               | core_top_pipelined |         34 |         34 |       0 |    0 |  209 |     64 |      0 |          0 |
+|     u_csr_file             |           csr_file |        120 |        120 |       0 |    0 |  396 |      0 |      0 |          0 |
+|     u_ex_mem               |         ex_mem_reg |        215 |        215 |       0 |    0 |  244 |      0 |      0 |          0 |
+|     u_id_ex                |          id_ex_reg |       1025 |       1025 |       0 |    0 |  216 |      0 |      0 |          0 |
+|     u_if_id                |          if_id_reg |        291 |        291 |       0 |    0 |   64 |      0 |      0 |          0 |
+|     u_mem_wb               |         mem_wb_reg |        519 |        519 |       0 |    0 |  199 |      0 |      0 |          0 |
+|     u_mmu                  |       sv32_mmu_top |        691 |        691 |       0 |    0 |  474 |      0 |      0 |          0 |
+|       u_ptw                |           sv32_ptw |         92 |         92 |       0 |    0 |   67 |      0 |      0 |          0 |
+|       u_dtlb               |           sv32_tlb |        352 |        352 |       0 |    0 |  234 |      0 |      0 |          0 |
+|       u_itlb               |         sv32_tlb_0 |        243 |        243 |       0 |    0 |  162 |      0 |      0 |          0 |
+|     u_muldiv               |        muldiv_iter |        465 |        465 |       0 |    0 |  243 |      0 |      0 |          0 |
++----------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

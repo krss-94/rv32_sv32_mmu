@@ -1,0 +1,11 @@
+--- ../dh_port/dh_support.c	2026-12-10 09:25:18.533497399 +0000
++++ dh_port_pg/dh_support.c	2026-12-10 10:57:37.856370015 +0000
+@@ -25,7 +25,7 @@
+ }
+ int printf(const char *f, ...){ va_list ap; va_start(ap,f); dh_vprintf(f,ap); va_end(ap); return 0; }
+ static unsigned int g_t[8]; static int g_n;
+-unsigned int dh_rd_mcycle(void){ unsigned int c; __asm__ volatile("csrr %0, 0xB00":"=r"(c)); if(g_n<8) g_t[g_n++]=c; return c; }
++unsigned int dh_rd_mcycle(void){ extern unsigned int svc_cycles(void); unsigned int c = svc_cycles(); if(g_n<8) g_t[g_n++]=c; return c; }
+ void setStats(int en){
+   if(!en && g_n>=2){ printf("DHRY_CYCLES=%u\n", g_t[g_n-1]-g_t[g_n-2]); }
+ }

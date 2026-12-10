@@ -137,7 +137,7 @@ def rows(repo):
         ("Per-miss cost", "6 cycles, 2 PTW reads (4 KiB) / 1 read (4 MiB)", "b13b_results.md", "exactly 6 cycles"),
         ("Vivado, BRAM core cfg A", "14 ns closes, WNS +0.168; 64 RAMB36; 3372 LUT", "b13d_bram.md", "3372 Slice LUTs"),
         ("Vivado, BRAM core fusion cfgs", "B/C/D/X close at 18 ns (WNS +0.166..+0.526)", "b13d_bram.md", "| X (1,1,1) | 18.0 | +0.166 |"),
-        ("CoreMark/Dhrystone/Embench", "not measured (no sources in repo)", "b13c_limits.md", "CoreMark/Dhrystone/Embench: no sources in this repo"),
+        ("CoreMark/Dhrystone", "measured: A 1.2530 CoreMark/MHz, 0.5978 DMIPS/MHz; paging on +0.0005%/+0.027% (4 MiB)", "bench_results.md", "A paging off: CoreMark 23,942,864"),
         ("CI on GitHub", "run 48247428375 passed: verify (lint pytest sim sva formal cov) + mutants", "ci_run.txt", "mutants in"),
     ]
     for label, val, f, n in N:

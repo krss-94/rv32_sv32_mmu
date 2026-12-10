@@ -31,7 +31,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Timing, fusion configs B/C/D/X | close at 18 ns, WNS +0.166 to +0.526 ns | b13d_bram.md |
 | BRAM core equals original core | 288/288 sweep rows identical | docs/results/bram/sw_base.csv, sw_bram.csv |
 
-Vivado results are single runs, except the BRAM core (config A) at 14 ns, which was run under 4 placement variants (WNS +0.168 to +0.317 ns, docs/results/bram/vivado_placement_variants.txt); everything else is Verilator/Spike simulation. Nothing is claimed for CoreMark/Dhrystone/Embench (not run).
+Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 placement-directive variants (docs/results/bram/); config A at 13 ns fails under all 4 (WNS -0.230 to -0.567 ns) and is not claimed; the MMU sweep is one run per point. Everything else is Verilator/Spike simulation. CoreMark and Dhrystone were run on the RTL (ideal memory, mcycle timer): config A 1.2530 CoreMark/MHz and 0.5978 DMIPS/MHz; with Sv32 paging on, a 4 MiB superpage costs +0.0005% (CoreMark) and +0.027% (Dhrystone), 4 KiB pages cost +0.0005% and +3.18%; fusion configs B/D/X cost +2.97% cycles on CoreMark (single run). Details: docs/results/bench_results.md. Embench was not run.
 
 ## Mutation matrix (planted, system level)
 
@@ -78,7 +78,7 @@ Everything below is a boundary of what was measured or checked, not an open defe
 - **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. Baseline paging work ran with FUSION_EN=0 (D3).
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
 - SVA is simulation-only.
-- Vivado: the BRAM core closes under 4 placement-directive variants each (not random seeds): config A at 14 ns (WNS +0.168 to +0.317 ns) and fusion configs B, D, X at 18 ns (WNS +0.086 to +0.564 ns). Config C at 18 ns and the MMU sweep are single runs. 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports for the 2026-12-09 and 2026-12-10 runs are in fpga/runs (summary.txt per run).
+- Vivado: the BRAM core closes under 4 placement-directive variants each (not random seeds): config A at 14 ns (WNS +0.168 to +0.317 ns) and fusion configs B, D, X at 18 ns (WNS +0.086 to +0.564 ns). Config C at 18 ns closes under 4 variants too (WNS +0.495 to +1.313 ns); config A at 13 ns fails under all 4, so 14 ns is the claimed floor. The MMU sweep is single runs. 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports for the 2026-12-09 and 2026-12-10 runs are in fpga/runs (summary.txt per run).
 - TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).

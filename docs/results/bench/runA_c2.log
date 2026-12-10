@@ -1,0 +1,12 @@
+PASS t_fused_mmu2
+PASS t_global_pages_r2
+PASS t_ifetch_fault_recovery
+PASS t_invalid_l0
+PASS t_invalid_l1
+PASS t_mxr_on_off
+PASS t_nested_fault_in_handler
+PASS t_nonleaf_adu_bits
+PASS t_nonleaf_l0
+PASS t_page_boundary_ifetch
+PASS t_perm_r_s
+=== RTL-vs-SPIKE PASS=11 FAIL=0 ===

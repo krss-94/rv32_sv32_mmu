@@ -1,0 +1,16 @@
+PG satp=0x8048000b empty_region_cycles=117
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 23942994
+Total time (secs): 23
+Iterations/Sec   : 1
+Iterations       : 30
+Compiler version : GCC13.2.0
+Compiler flags   : -O2 -march=rv32im_zicsr -mabi=ilp32 -ffreestanding -nostdlib -fno-builtin -fno-pic -include stddef.h -Dmain=bench_main -DUART_PRINT -DPG_4K
+Memory location  : STACK
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xf8b3
+Correct operation validated. See README.md for run and reporting rules.

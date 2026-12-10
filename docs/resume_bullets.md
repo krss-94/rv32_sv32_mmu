@@ -5,6 +5,6 @@
 - Root-caused 3 pipeline/MMU bugs found by directed tests and lockstep (stale-walk TLB fill after csrw satp, stale fetch-fault latch faulting the wrong address after a redirect, fused-load fault losing an ADD result).
 - Ran a 12-point TLB-size sweep (288 simulation runs, 0 failed): per-miss cost exactly 6 cycles; 4 MiB superpages flatten all kernels to ~1 miss (docs/results/b13b_results.md).
 - Closed timing on Artix-7 xc7a100t at 14 ns (config A, WNS +0.168 ns, 64 RAMB36) with a BRAM-inferred core, equivalent to the original on 288/288 sweep runs (docs/results/b13d_bram.md).
-- [X] CoreMark/Dhrystone slowdown from the MMU: not measured. To measure: port the benchmark to S-mode, run with paging on vs off, same binary.
+- CoreMark/Dhrystone with the MMU on vs off (same RTL, ideal memory): +0.0005% cycles CoreMark, +0.027% Dhrystone with a 4 MiB superpage; Dhrystone +3.18% with 4 KiB pages. Config A: 1.2530 CoreMark/MHz, 0.5978 DMIPS/MHz.
 - BRAM core (128 KiB, 64 RAMB36) closes at 14 ns under 4 placement-directive variants, WNS +0.168 to +0.317 ns (docs/results/bram/vivado_placement_variants.txt). Placement variants, not random seeds; config A only.
 - Ran a 12-point standalone-MMU Vivado sweep (xc7a100t, 8.0 ns target, one run each): post-route 372-1853 LUTs, ~69-75 LUTs per TLB entry (docs/results/sweep/sweep_vivado.csv). [X] multi-seed spread: not measured.

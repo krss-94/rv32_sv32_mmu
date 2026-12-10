@@ -1,0 +1,36 @@
+--- cm_port/core_portme.c.orig	2026-12-10 09:23:19.148298894 +0000
++++ cm_port/core_portme.c	2026-12-10 09:23:33.093068846 +0000
+@@ -44,8 +44,10 @@
+ CORETIMETYPE
+ barebones_clock()
+ {
+-#error \
+-    "You must implement a method to measure time in barebones_clock()! This function should return current time.\n"
++    /* RV32IM core implements mcycle (CSR 0xB00, 32-bit, read-only): free-running cycle counter */
++    ee_u32 c;
++    __asm__ volatile("csrr %0, 0xB00" : "=r"(c));
++    return c;
+ }
+ /* Define : TIMER_RES_DIVIDER
+         Divider to trade off timer resolution and total time that can be
+@@ -59,7 +61,7 @@
+ #define MYTIMEDIFF(fin, ini)       ((fin) - (ini))
+ #define TIMER_RES_DIVIDER          1
+ #define SAMPLE_TIME_IMPLEMENTATION 1
+-#define EE_TICKS_PER_SEC           (CLOCKS_PER_SEC / TIMER_RES_DIVIDER)
++#define EE_TICKS_PER_SEC           1000000 /* 1 tick = 1 core cycle; nominal 1 MHz, so Iterations/Sec printed == CoreMark/MHz */
+ 
+ /** Define Host specific (POSIX), or target specific global time variables. */
+ static CORETIMETYPE start_time_val, stop_time_val;
+@@ -129,10 +131,7 @@
+ void
+ portable_init(core_portable *p, int *argc, char *argv[])
+ {
+-#error \
+-    "Call board initialization routines in portable init (if needed), in particular initialize UART!\n"
+-
+-    (void)argc; // prevent unused warning
++(void)argc; // prevent unused warning
+     (void)argv; // prevent unused warning
+ 
+     if (sizeof(ee_ptr_int) != sizeof(ee_u8 *))

@@ -19,7 +19,7 @@ Legend: CLOSED = done and reproduced; NEEDS-RUN = script provided, result not ye
 ## SCOPED-OUT (cannot be closed; do not claim)
 - First-version-fix control: the original wrong patch is not preserved in the repo. The revert-patch control (script 2) replaces it.
 - Mutant 76 unbounded proof: only bounded (5 cycles from reset, V pinned to 1) at TLB level; the bench now kills it at TLB level, and the MMU never fills V=0 (from the earlier analysis; the fill assertions in sv32_mmu_top were not re-read here). Not an unbounded equivalence proof.
-- CoreMark/Dhrystone/Embench: no sources in this repo.
+- Embench: not run.
 - Core-level I/D other than 4/4: needs a core RTL change (excluded in B13b).
 - Vivado: single runs; true multi-seed is not available in the batch flow here.
 

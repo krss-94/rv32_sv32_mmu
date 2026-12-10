@@ -1,0 +1,14 @@
+--- ../cm_port/core_portme.c	2026-12-10 09:23:33.093068846 +0000
++++ cm_port_pg/core_portme.c	2026-12-10 10:57:37.856221463 +0000
+@@ -45,9 +45,8 @@
+ barebones_clock()
+ {
+     /* RV32IM core implements mcycle (CSR 0xB00, 32-bit, read-only): free-running cycle counter */
+-    ee_u32 c;
+-    __asm__ volatile("csrr %0, 0xB00" : "=r"(c));
+-    return c;
++    extern ee_u32 svc_cycles(void); /* S-mode: no cycle CSR; ask the M-mode service (op 3) */
++    return svc_cycles();
+ }
+ /* Define : TIMER_RES_DIVIDER
+         Divider to trade off timer resolution and total time that can be

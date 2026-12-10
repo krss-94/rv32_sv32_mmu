@@ -1,0 +1,12 @@
+--- cm_port/ee_printf.c.orig	2026-12-10 09:23:19.149630145 +0000
++++ cm_port/ee_printf.c	2026-12-10 09:23:33.093256320 +0000
+@@ -662,7 +662,8 @@
+ void
+ uart_send_char(char c)
+ {
+-#error "You must implement the method uart_send_char to use this file!\n";
++    *(volatile unsigned char *)0x80000000u = (unsigned char)c; /* RTL maps stores to PA 0x80000000 to the UART port */
++    return;
+     /*	Output of a char to a UART usually follows the following model:
+             Wait until UART is ready
+             Write char to UART

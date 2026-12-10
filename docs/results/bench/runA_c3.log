@@ -1,0 +1,14 @@
+PASS t_perm_r_u
+PASS t_perm_w_s
+PASS t_perm_w_u
+PASS t_perm_x_s
+PASS t_perm_x_u
+PASS t_ptw_during_muldiv_stall
+PASS t_reserved_wnr
+PASS t_satp_bare_off
+PASS t_satp_write_then_fetch
+PASS t_sfence_all
+PASS t_sfence_asid
+PASS t_sfence_va
+PASS t_sfence_va_asid_r2
+=== RTL-vs-SPIKE PASS=13 FAIL=0 ===

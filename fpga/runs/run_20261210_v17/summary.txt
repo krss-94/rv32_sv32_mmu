@@ -1,0 +1,1 @@
+stage=core tag=core_bram_C_18.0_base part=xc7a100tcsg324-1 period=18.0 wns=0.526 whs=0.097 cfg(F,I,B)=010 ie/de/arb=4/4/0 elapsed_s=418 vivado=2026.1

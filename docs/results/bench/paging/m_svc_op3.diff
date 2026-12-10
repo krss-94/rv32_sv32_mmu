@@ -1,0 +1,13 @@
+--- m_svc.c.orig	2026-12-10 10:57:37.830440378 +0000
++++ m_svc.c	2026-12-10 10:57:37.838274115 +0000
+@@ -10,7 +10,9 @@
+ uint32_t m_svc_c(uint32_t op, uint32_t a, uint32_t b, uint32_t c) {
+     uint32_t v = 0xdead0000u, mpp = (b & 3u) << 11;
+     m_res_cause = 0xffffffffu; m_res_tval = 0; m_in_svc = 1;
+-    if (op == 1) {
++    if (op == 3) {   /* PORT ADDITION (bench copy only): return mcycle to S-mode */
++        __asm__ volatile("csrr %0, 0xB00" : "=r"(v));
++    } else if (op == 1) {
+         __asm__ volatile("li t0, 0x1800\n\tcsrc mstatus, t0\n\tcsrs mstatus, %[m]\n\tli t0, 0x20000\n\tcsrs mstatus, t0\n\t"
+                          "lw %[v], 0(%[a])\n\tli t0, 0x20000\n\tcsrc mstatus, t0"
+                          : [v] "+r"(v) : [a] "r"(a), [m] "r"(mpp) : "t0", "memory");

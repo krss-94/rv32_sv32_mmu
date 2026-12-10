@@ -1,0 +1,1 @@
+stage=mmu tag=s_8x8 part=xc7a100tcsg324-1 period=8.0 wns=-0.610 whs=0.173 cfg(F,I,B)=000 ie/de/arb=8/8/0 elapsed_s=193 vivado=2026.1
