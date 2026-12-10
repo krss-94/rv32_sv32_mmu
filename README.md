@@ -6,6 +6,10 @@ A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table
 
 ![architecture](docs/arch.svg)
 
+![demo: Sv32 demand paging, RTL vs Spike](docs/media/demo.gif)
+
+*Demo: an S-mode handler demand-pages 16 pages, then two U-mode accesses to kernel memory are killed. Verilator simulation of the core (not FPGA, FUSION_EN=0). The RTL and Spike UART logs are byte-identical (31 lines); that is a log comparison, not per-instruction lockstep. "Process killed" means the handler ends the U-mode run; there is no scheduler.*
+
 ## Scorecard
 
 Regenerate and check every row against the files: `python3 scripts/print_scorecard.py` (19/19 rows OK when this README was written).
