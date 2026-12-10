@@ -29,3 +29,9 @@ The previous 64 KiB LUT-RAM core numbers (B13b / B13a) are a different memory si
 
 ## Not measured
 Vivado for the BRAM core at I/D other than 4/4; BRAM core with fusion at periods other than 18 ns; BRAM-core 1000x5 lockstep on fusion configs; Vivado beyond config A at 14 ns (that point was run under 4 placement variants: WNS +0.168 to +0.317 ns, vivado_placement_variants.txt).
+
+## Placement variants (2026-12-10)
+Default flow, `PLACE_DIR` selects the place_design directive (empty = default). Variants, not random seeds. Data: docs/results/bram/vivado_placement_variants.txt (config A, 14 ns) and vivado_fusion_variants_raw.txt (B/D/X, 18 ns). Raw reports: fpga/runs/run_20261210_v1..v16.
+- Config A at 14 ns: WNS +0.168 / +0.258 / +0.271 / +0.317 ns.
+- Fusion B at 18 ns: +0.312 / +0.564 / +0.353 / +0.383. D: +0.383 / +0.086 / +0.271 / +0.130. X: +0.166 / +0.358 / +0.393 / +0.314.
+- Config C at 18 ns was not rerun.

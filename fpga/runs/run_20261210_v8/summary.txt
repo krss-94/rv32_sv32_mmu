@@ -1,0 +1,1 @@
+stage=core tag=core_bram_B_18_AltSpreadLogic_low part=xc7a100tcsg324-1 period=18.0 wns=0.383 whs=0.097 cfg(F,I,B)=100 ie/de/arb=4/4/0 elapsed_s=464 vivado=2026.1

@@ -1,0 +1,4 @@
+# BRAM core, fusion configs, 18.0 ns, default flow (EXPLORE=0), PLACE_DIR varies. Pasted from console, 2026-12-10, Vivado 2026.1, xc7a100tcsg324-1. Raw run reports: fpga/runs/run_20261210_v5..v16
+B(1,0,0) base 0.312 | SpreadLogic_low 0.564 | ExtraNetDelay_low 0.353 | AltSpreadLogic_low 0.383
+D(1,1,0) base 0.383 | SpreadLogic_low 0.086 | ExtraNetDelay_low 0.271 | AltSpreadLogic_low 0.130
+X(1,1,1) base 0.166 | SpreadLogic_low 0.358 | ExtraNetDelay_low 0.393 | AltSpreadLogic_low 0.314

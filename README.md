@@ -19,7 +19,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Random lockstep vs Spike, fusion configs B/D/X/Y, after the Finding 1 fix | seeds 101-105 x 1000 programs (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/b11c_wrapup.md, b11b_f1/ |
 | Random lockstep vs Spike, BRAM core, configs A/C/ablation | seeds 101-105 x 1000, PASS=1000 DIV=0 GENFAIL=0 per seed | docs/results/b13d_bram.md, bram/seed_10*.log |
 | Lockstep, BRAM core, fusion configs B/D/X/Y | seeds 101-105 x 1000 (each run on all 4 configs), PASS=5000, DIV=0, GENFAIL=0, 343,206,698 Spike-side events | docs/results/bram/lockstep_fusion/fus_5x1000.log |
-| Directed suite vs Spike (patched core) | 50/50 PASS (patched core); BRAM core, config A: 50/50 + MPRV 2/2 | b11c_wrapup.md, bram/bram_directed_A.log, bram/bram_mprv_A.log |
+| Directed suite vs Spike (patched core) | 50/50 PASS (patched core); BRAM core, config A: 50/50 + MPRV 2/2 (own VM); configs B, D, X: 50/50 + MPRV 2/2 (independent sandbox run, Verilator 5.020, Spike 8d3aef6, docs/results/bram/sandbox_directed/) | b11c_wrapup.md, bram/bram_directed_A.log, bram/bram_mprv_A.log |
 | Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
 | Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
 | TLB yosys mutations | 135/142 killed; the 7 survivors proven equivalent by 1-step induction | tlb_mutants_all142.csv, b13c_limits.md |
@@ -71,15 +71,19 @@ python3 scripts/print_scorecard.py
 ```
 Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` then the b11b Finding 1 patch (recipe in HANDOFF.md). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
 
-## Honest limitations
+## Scope and known limits
+
+Everything below is a boundary of what was measured or checked, not an open defect.
 
 - **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. Baseline paging work ran with FUSION_EN=0 (D3).
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
-- SVA is simulation-only. CI (GitHub Actions run 48247428375, 2026-12-09, docs/results/ci_run.txt): `verify` (lint, pytest, sim, sva, formal, cov) and `mutants` jobs passed on a fresh checkout.
-- Vivado: BRAM core config A at 14 ns closes under 4 placement-directive variants (not random seeds); all other points are single runs. 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports from the 2026-12-07 runs are not in this repo.
+- SVA is simulation-only.
+- Vivado: the BRAM core closes under 4 placement-directive variants each (not random seeds): config A at 14 ns (WNS +0.168 to +0.317 ns) and fusion configs B, D, X at 18 ns (WNS +0.086 to +0.564 ns). Config C at 18 ns and the MMU sweep are single runs. 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports for the 2026-12-09 and 2026-12-10 runs are in fpga/runs (summary.txt per run).
 - TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
 - Sweep checksums: RTL matches Spike exactly on 12 of 24 kernels; the other 12 (data kernel) differ by exactly 0x1900. Cause (close_limits/6, /5): the RTL maps stores to PA 0x80000000 to the UART port (core_top_pipelined.sv, `is_uart_txdata`), so the kernel's marker store never reaches the word 0 it later sums; Spike treats it as RAM. Marker probe: RTL checksum constant across markers, Spike's moves by 200 and 6400 as predicted. Not an RTL load/store bug. close_limits/2 (corrected core): 14/15 RTL mutants killed, m15 survives at system level (killed at unit level by tb_tlb_open F); revert-control of the b11c fusion fix fails t_fused_mmu and t_fused_mmu2 and passes with the patch.
-- No demo GIF yet. Source: `sw/mmu/demo`, `docs/demo_script.md`.
-- License: this repo's code is Apache-2.0 (LICENSE); the base core in `core_b11c/` keeps its own MIT license file.
+
+## License
+
+License: this repo's code is Apache-2.0 (LICENSE); the base core in `core_b11c/` keeps its own MIT license file.

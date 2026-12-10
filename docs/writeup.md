@@ -20,4 +20,4 @@ Python model + pytest; SymbiYosys (perm unbounded, arb/PTW BMC+PDR, TLB structur
 Separately, the BRAM-inferred core (128 KiB) closes at 14 ns on xc7a100t (WNS +0.168), equal to the original on 288/288 rows (b13d_bram.md). Simulation cycles and Vivado numbers are never combined in one claim.
 
 ## 5. Limitations
-See README "Honest limitations". The short version: fusion+MMU verified on B, D, X, Y only (A and C not covered), mmu_top proofs are bounded, Vivado is one run per point (no seeds), CI is green but does not rebuild the core from the patch chain.
+See README "Scope and known limits". The short version: fusion+MMU verified on B, D, X, Y only (A and C not covered), mmu_top proofs are bounded, Vivado is one run per point (no seeds), CI is green but does not rebuild the core from the patch chain.
