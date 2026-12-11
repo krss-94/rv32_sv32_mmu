@@ -1,0 +1,33 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Dec 11 06:08:35 2026
+| Host         : KRSSEFD5 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file util_hier.rpt
+| Design       : sv32_mmu_top
+| Device       : xc7a100tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+|     Instance     |          Module          | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+| sv32_mmu_top     |                    (top) |        972 |        972 |       0 |    0 | 848 |      0 |      0 |          0 |
+|   (sv32_mmu_top) |                    (top) |         13 |         13 |       0 |    0 |  92 |      0 |      0 |          0 |
+|   u_dtlb         | sv32_tlb__parameterized0 |        310 |        310 |       0 |    0 | 234 |      0 |      0 |          0 |
+|   u_itlb         |                 sv32_tlb |        549 |        549 |       0 |    0 | 443 |      0 |      0 |          0 |
+|   u_ptw          |                 sv32_ptw |        102 |        102 |       0 |    0 |  77 |      0 |      0 |          0 |
++------------------+--------------------------+------------+------------+---------+------+-----+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

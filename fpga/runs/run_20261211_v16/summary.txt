@@ -1,0 +1,1 @@
+stage=mmu tag=s_4x8_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.709 whs=0.179 cfg(F,I,B)=000 ie/de/arb=4/8/0 elapsed_s=293 vivado=2026.1

@@ -1,0 +1,1 @@
+stage=mmu tag=s_8x4_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.812 whs=0.202 cfg(F,I,B)=000 ie/de/arb=8/4/0 elapsed_s=246 vivado=2026.1

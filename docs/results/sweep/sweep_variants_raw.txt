@@ -1,0 +1,419 @@
+
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+30 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+46 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+51 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+61 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x2_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=0.271 whs=0.173 cfg(F,I,B)=000 ie/de/arb=2/2/0 elapsed_s=135 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+58 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+139 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+150 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x4_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.321 whs=0.161 cfg(F,I,B)=000 ie/de/arb=2/4/0 elapsed_s=244 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+58 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+425 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+439 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x8_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.290 whs=0.191 cfg(F,I,B)=000 ie/de/arb=2/8/0 elapsed_s=27331 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+48 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+60 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+271 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+286 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x16_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.541 whs=0.208 cfg(F,I,B)=000 ie/de/arb=2/16/0 elapsed_s=570 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+69 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x2_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=0.103 whs=0.178 cfg(F,I,B)=000 ie/de/arb=4/2/0 elapsed_s=183 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+32 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+58 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+109 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+120 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x4_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.640 whs=0.168 cfg(F,I,B)=000 ie/de/arb=4/4/0 elapsed_s=295 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+58 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+173 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+189 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x8_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.924 whs=0.194 cfg(F,I,B)=000 ie/de/arb=4/8/0 elapsed_s=330 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+50 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+60 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+392 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+407 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x16_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.907 whs=0.225 cfg(F,I,B)=000 ie/de/arb=4/16/0 elapsed_s=341 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+72 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x2_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.033 whs=0.169 cfg(F,I,B)=000 ie/de/arb=8/2/0 elapsed_s=259 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+58 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+103 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+114 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x4_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.575 whs=0.192 cfg(F,I,B)=000 ie/de/arb=8/4/0 elapsed_s=451 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+60 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+146 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+160 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x8_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.771 whs=0.192 cfg(F,I,B)=000 ie/de/arb=8/8/0 elapsed_s=382 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+54 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+60 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+208 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+223 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x16_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.893 whs=0.191 cfg(F,I,B)=000 ie/de/arb=8/16/0 elapsed_s=482 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+30 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+46 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+51 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+61 Infos, 105 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x2_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=0.309 whs=0.171 cfg(F,I,B)=000 ie/de/arb=2/2/0 elapsed_s=118 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+72 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+87 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x4_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.252 whs=0.188 cfg(F,I,B)=000 ie/de/arb=2/4/0 elapsed_s=285 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+490 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+505 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x8_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-1.010 whs=0.188 cfg(F,I,B)=000 ie/de/arb=2/8/0 elapsed_s=240 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+48 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+396 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+411 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x16_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-1.702 whs=0.169 cfg(F,I,B)=000 ie/de/arb=2/16/0 elapsed_s=429 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+70 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x2_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.055 whs=0.191 cfg(F,I,B)=000 ie/de/arb=4/2/0 elapsed_s=176 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+32 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+70 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x4_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.583 whs=0.180 cfg(F,I,B)=000 ie/de/arb=4/4/0 elapsed_s=231 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+477 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+493 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x8_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.709 whs=0.179 cfg(F,I,B)=000 ie/de/arb=4/8/0 elapsed_s=293 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+50 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+409 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+424 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x16_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-1.973 whs=0.188 cfg(F,I,B)=000 ie/de/arb=4/16/0 elapsed_s=254 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+72 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x2_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.160 whs=0.186 cfg(F,I,B)=000 ie/de/arb=8/2/0 elapsed_s=213 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+284 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+298 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x4_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.675 whs=0.179 cfg(F,I,B)=000 ie/de/arb=8/4/0 elapsed_s=207 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+191 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+206 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x8_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-0.755 whs=0.194 cfg(F,I,B)=000 ie/de/arb=8/8/0 elapsed_s=248 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+54 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+227 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+238 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x16_ExtraNetDelay_low part=xc7a100tcsg324-1 period=8.0 wns=-2.873 whs=0.195 cfg(F,I,B)=000 ie/de/arb=8/16/0 elapsed_s=293 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+30 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+46 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+51 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+61 Infos, 105 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x2_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=0.448 whs=0.169 cfg(F,I,B)=000 ie/de/arb=2/2/0 elapsed_s=95 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+157 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+172 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x4_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.351 whs=0.189 cfg(F,I,B)=000 ie/de/arb=2/4/0 elapsed_s=187 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+292 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+307 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x8_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.670 whs=0.174 cfg(F,I,B)=000 ie/de/arb=2/8/0 elapsed_s=234 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+48 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+352 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+367 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_2x16_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.637 whs=0.191 cfg(F,I,B)=000 ie/de/arb=2/16/0 elapsed_s=285 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+59 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+71 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x2_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.052 whs=0.171 cfg(F,I,B)=000 ie/de/arb=4/2/0 elapsed_s=138 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+32 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+144 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+160 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x4_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.456 whs=0.165 cfg(F,I,B)=000 ie/de/arb=4/4/0 elapsed_s=289 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+482 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+498 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x8_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.746 whs=0.180 cfg(F,I,B)=000 ie/de/arb=4/8/0 elapsed_s=337 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+50 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+406 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+421 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_4x16_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.893 whs=0.189 cfg(F,I,B)=000 ie/de/arb=4/16/0 elapsed_s=316 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+40 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+108 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+123 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x2_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.570 whs=0.147 cfg(F,I,B)=000 ie/de/arb=8/2/0 elapsed_s=261 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+42 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+54 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+150 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+165 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x4_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-0.812 whs=0.202 cfg(F,I,B)=000 ie/de/arb=8/4/0 elapsed_s=246 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+36 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+204 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+215 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x8_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.233 whs=0.184 cfg(F,I,B)=000 ie/de/arb=8/8/0 elapsed_s=261 vivado=2026.1
+# } else { error "stage must be mmu|core" }
+Synthesis finished with 0 errors, 0 critical warnings and 14 warnings.
+54 Infos, 32 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Project 1-461] DRC finished with 0 Errors
+19 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+55 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+385 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+400 Infos, 107 Warnings, 0 Critical Warnings and 0 Errors encountered.
+0 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+stage=mmu tag=s_8x16_AltSpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=-1.965 whs=0.194 cfg(F,I,B)=000 ie/de/arb=8/16/0 elapsed_s=326 vivado=2026.1

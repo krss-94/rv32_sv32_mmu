@@ -1,0 +1,1 @@
+stage=mmu tag=s_4x2_SpreadLogic_low part=xc7a100tcsg324-1 period=8.0 wns=0.103 whs=0.178 cfg(F,I,B)=000 ie/de/arb=4/2/0 elapsed_s=183 vivado=2026.1
