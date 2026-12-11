@@ -26,7 +26,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Formal | perm unbounded; arb/PTW BMC+PDR; `mmu_top` BMC depth 30 (**bounded only**); `make formal` exit 0 after Finding 1 | verif_summary.md, b11c_wrapup.md |
 | Coverage | 124/132 functional bins; the 8 unhit are `same_tag` fills that need page tables changed without sfence (reachable in RTL, TB never does it), line 97.5 / branch 97.6 / toggle 96.6 | verif_summary.md, b6_coverage.md |
 | TLB-size sweep (simulation) | 288 unique runs, 0 failed; 12 kernels x 2 mappings x 12 (I,D) points | docs/results/sweep/, b13b_results.md |
-| TLB-size sweep, Vivado (standalone MMU) | 12/12 points, post-route 372-1853 LUTs, 2 meet 8.0 ns, one run each | docs/results/sweep/sweep_vivado.csv, b13b_results.md |
+| TLB-size sweep, Vivado (standalone MMU) | 12/12 points x 4 placements, post-route 372-1853 LUTs, 2 meet 8.0 ns (I=D=2 4/4, I=4/D=2 2/4) | docs/results/sweep/sweep_vivado.csv, b13b_results.md |
 | Timing, core with BRAM, config A | closes at 14 ns, WNS +0.168 ns; 64 RAMB36 (47.4%); 3372 Slice LUTs | b13d_bram.md |
 | Timing, fusion configs B/C/D/X | close at 18 ns, WNS +0.166 to +0.526 ns | b13d_bram.md |
 | BRAM core equals original core | 288/288 sweep rows identical | docs/results/bram/sw_base.csv, sw_bram.csv |
@@ -49,7 +49,7 @@ Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 pl
 
 - Miss cost is exactly **6 cycles and 2 PTW reads** (4 KiB page), 1 read for a 4 MiB page (b13b_results.md).
 - The TLB shows a cliff: ~25-30% miss rate while the working set exceeds D, ~0.3% once it fits. 4 MiB superpages remove the dependence on TLB size.
-- Kernels are synthetic. Vivado area/timing exists for all **12** (I,D) points (standalone MMU, one run each at an 8.0 ns target, docs/results/sweep/sweep_vivado.csv): about 69-75 LUTs and 55-58 FFs per TLB entry; only 2 points (D=2, I=2 or 4) meet 8.0 ns. Fmax estimates from failing runs are rough (the same 4x4 design gave 8.02, 8.755 and 9.47 ns at 7, 8 and 10 ns targets).
+- Kernels are synthetic. Vivado area/timing exists for all **12** (I,D) points (standalone MMU, 4 placements each at an 8.0 ns target, docs/results/sweep/sweep_vivado.csv): about 69-75 LUTs and 55-58 FFs per TLB entry; only 2 points (D=2, I=2 or 4) meet 8.0 ns. Fmax estimates from failing runs are rough (the same 4x4 design gave 8.02, 8.755 and 9.47 ns at 7, 8 and 10 ns targets).
 
 ## Three bugs, root-caused
 
@@ -79,7 +79,7 @@ Everything below is a boundary of what was measured or checked, not an open defe
 - Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
 - SVA is simulation-only.
 - Vivado: the BRAM core closes under 4 placement-directive variants each (not random seeds): config A at 14 ns (WNS +0.168 to +0.317 ns) and fusion configs B, D, X at 18 ns (WNS +0.086 to +0.564 ns). Config C at 18 ns closes under 4 variants too (WNS +0.495 to +1.313 ns); config A at 13 ns fails under all 4, so 14 ns is the claimed floor. The MMU sweep (12 points at 8.0 ns) was run under 4 placements each: only I=D=2 (4 of 4) and I=4/D=2 (2 of 4) close (docs/results/sweep/sweep_placements.md). 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports for the 2026-12-09 and 2026-12-10 runs are in fpga/runs (summary.txt per run).
-- TLB sweep Vivado: one run per point at one target (8.0 ns), no placement seeds. The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
+- TLB sweep Vivado: 4 placements per point (original run + 3 directive variants, not random seeds) at one target (8.0 ns). The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
 - Sweep checksums: RTL matches Spike exactly on 12 of 24 kernels; the other 12 (data kernel) differ by exactly 0x1900. Cause (close_limits/6, /5): the RTL maps stores to PA 0x80000000 to the UART port (core_top_pipelined.sv, `is_uart_txdata`), so the kernel's marker store never reaches the word 0 it later sums; Spike treats it as RAM. Marker probe: RTL checksum constant across markers, Spike's moves by 200 and 6400 as predicted. Not an RTL load/store bug. close_limits/2 (corrected core): 14/15 RTL mutants killed, m15 survives at system level (killed at unit level by tb_tlb_open F); revert-control of the b11c fusion fix fails t_fused_mmu and t_fused_mmu2 and passes with the patch.

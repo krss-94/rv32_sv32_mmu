@@ -21,7 +21,7 @@ Legend: CLOSED = done and reproduced; NEEDS-RUN = script provided, result not ye
 - Mutant 76 unbounded proof: only bounded (5 cycles from reset, V pinned to 1) at TLB level; the bench now kills it at TLB level, and the MMU never fills V=0 (from the earlier analysis; the fill assertions in sv32_mmu_top were not re-read here). Not an unbounded equivalence proof.
 - Embench: not run.
 - Core-level I/D other than 4/4: needs a core RTL change (excluded in B13b).
-- Vivado: single runs; true multi-seed is not available in the batch flow here.
+- Vivado: results use 4 placement-directive variants per point, not random seeds.
 
 ## Status update 2026-12-09 (B14 reconciliation)
 - close_limits/1 (random lockstep A, C, D_isol_scope_ablation, seeds 101..105 x 1000): DONE on the BRAM core (core_b11c + rtl/core_patches/bram). PASS=1000 DIV=0 GENFAIL=0 exit=0 on all 5 seeds (docs/results/bram/seed_10*.log). Not run on the unpatched core_b11c separately; the BRAM core is cycle-identical to it on the 288-run sweep grid.
