@@ -1,0 +1,160 @@
+SBY 10:44:45 [/tmp/mmu_cov_dp] Removing directory '/tmp/mmu_cov_dp'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_perm.sv' to '/tmp/mmu_cov_dp/src/sv32_perm.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_ptw.sv' to '/tmp/mmu_cov_dp/src/sv32_ptw.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv' to '/tmp/mmu_cov_dp/src/sv32_tlb.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../rtl/mmu/sv32_ptw_arb.sv' to '/tmp/mmu_cov_dp/src/sv32_ptw_arb.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_mmu_top.sv' to '/tmp/mmu_cov_dp/src/sv32_mmu_top.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/mmu_top_formal.sv' to '/tmp/mmu_cov_dp/src/mmu_top_formal.sv'.
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: smtbmc boolector
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: starting process "cd /tmp/mmu_cov_dp/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: Warning: Replacing memory \e_flags with list of registers. See sv32_tlb.sv:111
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: Warning: Replacing memory \e_ppn with list of registers. See sv32_tlb.sv:111
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: Warning: Replacing memory \e_vpn with list of registers. See sv32_tlb.sv:111
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: Warning: Replacing memory \e_asid with list of registers. See sv32_tlb.sv:111
+SBY 10:44:45 [/tmp/mmu_cov_dp] base: finished (returncode=0)
+SBY 10:44:45 [/tmp/mmu_cov_dp] prep: starting process "cd /tmp/mmu_cov_dp/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:44:45 [/tmp/mmu_cov_dp] prep: finished (returncode=0)
+SBY 10:44:45 [/tmp/mmu_cov_dp] smt2: starting process "cd /tmp/mmu_cov_dp/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 10:44:45 [/tmp/mmu_cov_dp] smt2: finished (returncode=0)
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: starting process "cd /tmp/mmu_cov_dp; yosys-smtbmc -s boolector --presat --unroll -c --noprogress -t 25  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Solver: boolector
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 1 at mmu_top_formal.dut: c_both_need_walk
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 4 at mmu_top_formal.dut: c_sf_discard_i
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 4 at mmu_top_formal.dut: c_sf_discard_d
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 4 at mmu_top_formal.dut: c_d_fill
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 4 at mmu_top_formal.dut: c_i_fill
+SBY 10:44:45 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 5 at mmu_top_formal.dut: c_i_walk_fault
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 5 at mmu_top_formal.dut: c_d_walk_fault
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace6.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace6_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace6.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace6.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 5 at mmu_top_formal.dut: c_d_store_ok
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace7.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace7_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace7.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace7.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Reached cover statement in step 6 at mmu_top_formal.dut: c_d_perm_fault
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace8.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace8_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace8.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace8.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 8..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 9..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 10..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Reached cover statement in step 10 at mmu_top_formal.dut: c_d4_rewalk_fault
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace9.vcd
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace9_tb.v
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace9.smtc
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace9.yw
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 10..
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Reached cover statement in step 10 at mmu_top_formal.dut: c_d4_rewalk_ok
+SBY 10:44:46 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace10.vcd
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to Verilog testbench: engine_0/trace10_tb.v
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to constraints file: engine_0/trace10.smtc
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Writing trace to Yosys witness file: engine_0/trace10.yw
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 10..
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 11..
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 12..
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:01  Checking cover reachability in step 13..
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Checking cover reachability in step 14..
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Reached cover statement in step 14 at mmu_top_formal.dut.u_itlb: c_replace_full
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace11.vcd
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace11_tb.v
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace11.smtc
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace11.yw
+SBY 10:44:47 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Checking cover reachability in step 14..
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Reached cover statement in step 14 at mmu_top_formal.dut.u_dtlb: c_replace_full
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to VCD file: engine_0/trace12.vcd
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to Verilog testbench: engine_0/trace12_tb.v
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to constraints file: engine_0/trace12.smtc
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Writing trace to Yosys witness file: engine_0/trace12.yw
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Checking cover reachability in step 14..
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:02  Checking cover reachability in step 15..
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:03  Checking cover reachability in step 16..
+SBY 10:44:48 [/tmp/mmu_cov_dp] engine_0: ##   0:00:03  Checking cover reachability in step 17..
+SBY 10:44:49 [/tmp/mmu_cov_dp] engine_0: ##   0:00:03  Checking cover reachability in step 18..
+SBY 10:44:49 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Checking cover reachability in step 19..
+SBY 10:44:49 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Reached cover statement in step 19 at mmu_top_formal.dut.u_dtlb: c_rr_wrap
+SBY 10:44:49 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Writing trace to VCD file: engine_0/trace13.vcd
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Writing trace to Verilog testbench: engine_0/trace13_tb.v
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Writing trace to constraints file: engine_0/trace13.smtc
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Writing trace to Yosys witness file: engine_0/trace13.yw
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Checking cover reachability in step 19..
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Reached cover statement in step 19 at mmu_top_formal.dut.u_itlb: c_rr_wrap
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:04  Writing trace to VCD file: engine_0/trace14.vcd
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:05  Writing trace to Verilog testbench: engine_0/trace14_tb.v
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:05  Writing trace to constraints file: engine_0/trace14.smtc
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:05  Writing trace to Yosys witness file: engine_0/trace14.yw
+SBY 10:44:50 [/tmp/mmu_cov_dp] engine_0: ##   0:00:05  Checking cover reachability in step 19..
+SBY 10:44:51 [/tmp/mmu_cov_dp] engine_0: ##   0:00:05  Checking cover reachability in step 20..
+SBY 10:44:51 [/tmp/mmu_cov_dp] engine_0: ##   0:00:06  Checking cover reachability in step 21..
+SBY 10:44:52 [/tmp/mmu_cov_dp] engine_0: ##   0:00:06  Checking cover reachability in step 22..
+SBY 10:44:53 [/tmp/mmu_cov_dp] engine_0: ##   0:00:07  Checking cover reachability in step 23..
+SBY 10:44:54 [/tmp/mmu_cov_dp] engine_0: ##   0:00:08  Checking cover reachability in step 24..
+SBY 10:44:55 [/tmp/mmu_cov_dp] engine_0: ##   0:00:10  Unreached cover statement at mmu_top_formal.dut.u_itlb: c_same_tag_fill
+SBY 10:44:55 [/tmp/mmu_cov_dp] engine_0: ##   0:00:10  Unreached cover statement at mmu_top_formal.dut.u_dtlb: c_same_tag_fill
+SBY 10:44:55 [/tmp/mmu_cov_dp] engine_0: ##   0:00:10  Status: failed
+SBY 10:44:55 [/tmp/mmu_cov_dp] engine_0: finished (returncode=1)
+SBY 10:44:55 [/tmp/mmu_cov_dp] engine_0: Status returned by engine: FAIL
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:10 (10)
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:10 (10)
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: engine_0 (smtbmc boolector) returned FAIL
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: cover trace: /tmp/mmu_cov_dp/engine_0/trace0.vcd
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   reached cover statement mmu_top_formal.dut.c_both_need_walk at sv32_mmu_top.sv:333.45-333.72 step 1
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: cover trace: /tmp/mmu_cov_dp/engine_0/trace1.vcd
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   reached cover statement mmu_top_formal.dut.c_sf_discard_i at sv32_mmu_top.sv:331.87-331.112 step 4
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: cover trace: /tmp/mmu_cov_dp/engine_0/trace10.vcd
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   reached cover statement mmu_top_formal.dut.c_d4_rewalk_ok at sv32_mmu_top.sv:329.61-329.86 step 10
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: cover trace: /tmp/mmu_cov_dp/engine_0/trace11.vcd
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   reached cover statement mmu_top_formal.dut.u_itlb.c_replace_full at sv32_tlb.sv:196.52-196.77 step 14
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: cover trace: /tmp/mmu_cov_dp/engine_0/trace12.vcd
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   reached cover statement mmu_top_formal.dut.u_dtlb.c_replace_full at sv32_tlb.sv:196.52-196.77 step 14
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: and 10 further traces
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: unreached cover statements:
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   mmu_top_formal.dut.u_dtlb.c_same_tag_fill at sv32_tlb.sv:198.37-198.63
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary:   mmu_top_formal.dut.u_itlb.c_same_tag_fill at sv32_tlb.sv:198.37-198.63
+SBY 10:44:55 [/tmp/mmu_cov_dp] summary: see /tmp/mmu_cov_dp/FAIL for a complete summary
+SBY 10:44:55 [/tmp/mmu_cov_dp] DONE (FAIL, rc=2)
+SBY 10:44:55 The following tasks failed: ['dp']

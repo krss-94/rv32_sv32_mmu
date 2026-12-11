@@ -1,0 +1,57 @@
+SBY 10:44:56 [sva_prove_dp] Removing directory '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_perm.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_perm.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_ptw.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_ptw.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_tlb.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../rtl/mmu/sv32_ptw_arb.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_ptw_arb.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/gen/sv32_mmu_top.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_mmu_top.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/mmu_top_formal.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/mmu_top_formal.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sv32_mmu_sva_imm.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/sv32_mmu_sva_imm.sv'.
+SBY 10:44:56 [sva_prove_dp] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../sva/mmu_bind.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/sva_prove_dp/src/mmu_bind.sv'.
+SBY 10:44:56 [sva_prove_dp] engine_0: smtbmc boolector
+SBY 10:44:56 [sva_prove_dp] base: starting process "cd sva_prove_dp/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:44:56 [sva_prove_dp] base: finished (returncode=0)
+SBY 10:44:56 [sva_prove_dp] prep: starting process "cd sva_prove_dp/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:44:57 [sva_prove_dp] prep: finished (returncode=0)
+SBY 10:44:57 [sva_prove_dp] smt2: starting process "cd sva_prove_dp/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 10:44:57 [sva_prove_dp] smt2: finished (returncode=0)
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: starting process "cd sva_prove_dp; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 15  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: starting process "cd sva_prove_dp; yosys-smtbmc -s boolector --presat --unroll -i --noprogress -t 15  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Solver: boolector
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Solver: boolector
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Assert failed in mmu_top_formal: dut.u_sva.a_max_two_reads
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: ##   0:00:00  Status: failed
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: finished (returncode=1)
+SBY 10:44:57 [sva_prove_dp] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY 10:44:57 [sva_prove_dp] engine_0.induction: terminating process
+SBY 10:44:57 [sva_prove_dp] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 10:44:57 [sva_prove_dp] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 10:44:57 [sva_prove_dp] summary: engine_0 (smtbmc boolector) returned FAIL for basecase
+SBY 10:44:57 [sva_prove_dp] summary: counterexample trace [basecase]: sva_prove_dp/engine_0/trace.vcd
+SBY 10:44:57 [sva_prove_dp] summary:   failed assertion mmu_top_formal.\dut.u_sva.a_max_two_reads at sv32_mmu_sva_imm.sv:39.36-39.74 step 6
+SBY 10:44:57 [sva_prove_dp] DONE (FAIL, rc=2)
+SBY 10:44:57 The following tasks failed: ['dp']

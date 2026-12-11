@@ -1,0 +1,144 @@
+SBY 10:44:27 [tlb_prove_g0_bmc] Removing directory '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/tlb_prove_g0_bmc'.
+SBY 10:44:27 [tlb_prove_g0_bmc] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/../rtl/mmu/sv32_tlb.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/tlb_prove_g0_bmc/src/sv32_tlb.sv'.
+SBY 10:44:27 [tlb_prove_g0_bmc] Copy '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/tlb_formal.sv' to '/media/psf/Home/Downloads/rv32_final/rv32_sv32_mmu/formal/tlb_prove_g0_bmc/src/tlb_formal.sv'.
+SBY 10:44:27 [tlb_prove_g0_bmc] engine_0: abc bmc3
+SBY 10:44:27 [tlb_prove_g0_bmc] base: starting process "cd tlb_prove_g0_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 10:44:27 [tlb_prove_g0_bmc] base: Warning: Replacing memory \e_flags with list of registers. See sv32_tlb.sv:111
+SBY 10:44:27 [tlb_prove_g0_bmc] base: Warning: Replacing memory \e_ppn with list of registers. See sv32_tlb.sv:111
+SBY 10:44:27 [tlb_prove_g0_bmc] base: Warning: Replacing memory \e_vpn with list of registers. See sv32_tlb.sv:111
+SBY 10:44:27 [tlb_prove_g0_bmc] base: Warning: Replacing memory \e_asid with list of registers. See sv32_tlb.sv:111
+SBY 10:44:28 [tlb_prove_g0_bmc] base: finished (returncode=0)
+SBY 10:44:28 [tlb_prove_g0_bmc] prep: starting process "cd tlb_prove_g0_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY 10:44:28 [tlb_prove_g0_bmc] prep: finished (returncode=0)
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: starting process "cd tlb_prove_g0_bmc/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\clk like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\rst_n like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_v like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [8] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [9] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [10] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [11] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [12] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [13] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [14] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [15] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [16] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [17] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [18] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_vpn [19] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_asid [8] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [8] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [9] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [10] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [11] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [12] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [13] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [14] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [15] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [16] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [17] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [18] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [19] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [20] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_ppn [21] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\fill_flags [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\inv_v like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\inv_idx like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_v like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_va_v like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [8] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [9] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [10] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [11] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [12] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [13] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [14] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [15] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [16] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [17] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [18] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_vpn [19] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid_v like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [0] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [1] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [2] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [3] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [4] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [5] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [6] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [7] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating undriven bit tlb_formal.\sf_asid [8] like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: Warning: Treating a total of 96 undriven bits in tlb_formal like $anyseq.
+SBY 10:44:28 [tlb_prove_g0_bmc] aig: finished (returncode=0)
+SBY 10:44:28 [tlb_prove_g0_bmc] engine_0: starting process "cd tlb_prove_g0_bmc; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 16 -v; write_cex -a engine_0/trace.aiw'"
+SBY 10:44:28 [tlb_prove_g0_bmc] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 16 -v; write_cex -a engine_0/trace.aiw"
+SBY 10:44:28 [tlb_prove_g0_bmc] engine_0: Warning: The last 7 outputs are interpreted as constraints.
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: Running "bmc3". PI/PO/Reg = 252/12/229. And =   3957. Lev =    29. ObjNums =  1627.
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: Params: FramesMax = 16. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.14 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 1 + : Var =    1548. Cla =     5534. Conf =      0. Learn =      0.    0 MB   4 MB     0.14 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 2 + : Var =    2667. Cla =     9965. Conf =    244. Learn =    241.    0 MB   4 MB     0.14 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 3 + : Var =    3786. Cla =    14396. Conf =   1467. Learn =   1457.    0 MB   4 MB     0.15 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 4 + : Var =    4905. Cla =    18827. Conf =   4986. Learn =   4967.    0 MB   5 MB     0.19 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 5 + : Var =    6024. Cla =    23258. Conf =   9367. Learn =   9339.    0 MB   5 MB     0.26 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 6 + : Var =    7143. Cla =    27689. Conf =  14478. Learn =  10118.    0 MB   5 MB     0.34 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 7 + : Var =    8262. Cla =    32120. Conf =  19559. Learn =  12800.    0 MB   6 MB     0.42 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 8 + : Var =    9381. Cla =    36551. Conf =  25000. Learn =  15349.    0 MB   7 MB     0.50 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 9 + : Var =   10500. Cla =    40982. Conf =  29251. Learn =  16565.    0 MB   7 MB     0.59 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 10 + : Var =   11619. Cla =    45413. Conf =  34196. Learn =  18247.    0 MB   7 MB     0.67 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 11 + : Var =   12738. Cla =    49844. Conf =  39186. Learn =  16208.    0 MB   8 MB     0.76 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 12 + : Var =   13857. Cla =    54275. Conf =  44481. Learn =  21495.    0 MB   9 MB     0.85 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 13 + : Var =   14976. Cla =    58706. Conf =  48001. Learn =  20701.    0 MB   8 MB     0.93 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 14 + : Var =   16095. Cla =    63137. Conf =  51661. Learn =  24353.    0 MB   9 MB     0.99 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: 15 + : Var =   17214. Cla =    67568. Conf =  55686. Learn =  20539.    0 MB   8 MB     1.07 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: Runtime:  CNF = 0.0 sec (0.5 %)  UNSAT = 0.9 sec (86.2 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 9  Vars = 17214  Used = 17205 (99.95 %)
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: Buffs = 570. Dups = 0.   Hash hits = 0.  Hash misses = 13244.  UniProps = 0.
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: No output asserted in 16 frames. Resource limit reached (conf limit 0). Time =     1.07 sec
+SBY 10:44:29 [tlb_prove_g0_bmc] engine_0: Counter-example is not available.
+SBY 10:44:30 [tlb_prove_g0_bmc] engine_0: finished (returncode=0)
+SBY 10:44:30 [tlb_prove_g0_bmc] engine_0: Status returned by engine: PASS
+SBY 10:44:30 [tlb_prove_g0_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 10:44:30 [tlb_prove_g0_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 10:44:30 [tlb_prove_g0_bmc] summary: engine_0 (abc bmc3) returned PASS
+SBY 10:44:30 [tlb_prove_g0_bmc] summary: engine_0 did not produce any traces
+SBY 10:44:30 [tlb_prove_g0_bmc] DONE (PASS, rc=0)
