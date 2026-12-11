@@ -23,7 +23,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
 | Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
 | TLB yosys mutations | 135/142 killed; the 7 survivors proven equivalent by 1-step induction | tlb_mutants_all142.csv, b13c_limits.md |
-| Formal | perm unbounded; arb/PTW BMC+PDR; `mmu_top` BMC depth 30 (**bounded only**); `make formal` exit 0 after Finding 1 | verif_summary.md, b11c_wrapup.md |
+| Formal | **All blocks + 16 SVA proved unbounded**: perm, arb, PTW, TLB (g0/g1/inv, 2 & 4 entries), `mmu_top` (dp/rr; 2+2 TLB entries, under stated contracts), and 16 bound SVA (`formal/run_unbounded.sh`, Boolector k-induction); CI runs `make formal` under Yosys 0.33 (exit 0) | verif_summary.md, docs/results/formal_sva/, b11c_wrapup.md |
 | Coverage | 124/132 functional bins; the 8 unhit are `same_tag` fills that need page tables changed without sfence (reachable in RTL, TB never does it), line 97.5 / branch 97.6 / toggle 96.6 | verif_summary.md, b6_coverage.md |
 | TLB-size sweep (simulation) | 288 unique runs, 0 failed; 12 kernels x 2 mappings x 12 (I,D) points | docs/results/sweep/, b13b_results.md |
 | TLB-size sweep, Vivado (standalone MMU) | 12/12 points x 4 placements, post-route 372-1853 LUTs, 2 meet 8.0 ns (I=D=2 4/4, I=4/D=2 2/4) | docs/results/sweep/sweep_vivado.csv, b13b_results.md |
@@ -76,8 +76,8 @@ Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has i
 Everything below is a boundary of what was measured or checked, not an open defect.
 
 - **Fusion + MMU is verified only for configs B, D, X, Y.** Configs A and C are non-fusion configs and have no fusion+MMU result (b11c_wrapup.md); their paging lockstep (5 x 1000) is clean on the BRAM core. Baseline paging work ran with FUSION_EN=0 (D3).
-- Formal for `mmu_top` is **bounded** (BMC 30); unbounded attempts stalled. Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
-- SVA is simulation-only.
+- Formal proofs (`mmu_top` dp/rr at 2+2 entries, TLB g0/g1/inv, 2 & 4-entry TLB structural, and all 16 SVA assertions) are **unbounded** via Boolector k-induction with proved-from-reset helper assertions (zero added assumptions, non-vacuity covers + planted-bug checks in `docs/results/formal_sva/`); CI runs Yosys 0.33 BMC (`make formal`). Proofs depend on stated contracts, including page-table consistency (verif_summary.md).
+- Concurrent SVA (`sva/sv32_mmu_sva.sv`) runs in Verilator simulation; its 16 immediate-assert equivalents (`formal/sv32_mmu_sva_imm.sv`) are proved unbounded via `yosys-slang` + Boolector (`formal/sva_prove.sby`).
 - Vivado: the BRAM core closes under 4 placement-directive variants each (not random seeds): config A at 14 ns (WNS +0.168 to +0.317 ns) and fusion configs B, D, X at 18 ns (WNS +0.086 to +0.564 ns). Config C at 18 ns closes under 4 variants too (WNS +0.495 to +1.313 ns); config A at 13 ns fails under all 4, so 14 ns is the claimed floor. The MMU sweep (12 points at 8.0 ns) was run under 4 placements each: only I=D=2 (4 of 4) and I=4/D=2 (2 of 4) close (docs/results/sweep/sweep_placements.md). 13 ns closes only with EXPLORE=1 (+0.014 ns, not claimed); WNS is not monotonic in period (placement noise). Raw reports for the 2026-12-09 and 2026-12-10 runs are in fpga/runs (summary.txt per run).
 - TLB sweep Vivado: 4 placements per point (original run + 3 directive variants, not random seeds) at one target (8.0 ns). The earlier "-7% Fmax from 4 to 8 entries" claim is withdrawn (b13b_results.md).
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.

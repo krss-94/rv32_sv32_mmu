@@ -1,0 +1,29 @@
+[tasks]
+dp
+rr
+
+[options]
+mode prove
+depth 15
+
+[engines]
+smtbmc boolector
+
+[script]
+plugin -i slang
+dp: read_slang --top mmu_top_formal -D SV32_FORMAL_PROPS -D SV32_FORMAL_NO_SAME_TAG -D SV32_FORMAL_A_INV -D SV32_FORMAL_TABLES_CONSISTENT -D SV32_FORMAL_PROVE_HELPERS -D SV32_FORMAL_SVA_PROVE sv32_perm.sv sv32_ptw.sv sv32_tlb.sv sv32_ptw_arb.sv sv32_mmu_top.sv mmu_top_formal.sv sv32_mmu_sva_imm.sv mmu_bind.sv
+rr: read_slang --top mmu_top_formal -D ARB_RR -D SV32_FORMAL_PROPS -D SV32_FORMAL_NO_SAME_TAG -D SV32_FORMAL_A_INV -D SV32_FORMAL_TABLES_CONSISTENT -D SV32_FORMAL_PROVE_HELPERS -D SV32_FORMAL_SVA_PROVE sv32_perm.sv sv32_ptw.sv sv32_tlb.sv sv32_ptw_arb.sv sv32_mmu_top.sv mmu_top_formal.sv sv32_mmu_sva_imm.sv mmu_bind.sv
+prep -top mmu_top_formal
+async2sync
+memory_map
+opt -fast
+
+[files]
+gen/sv32_perm.sv
+gen/sv32_ptw.sv
+../rtl/mmu/sv32_tlb.sv
+../rtl/mmu/sv32_ptw_arb.sv
+gen/sv32_mmu_top.sv
+mmu_top_formal.sv
+sv32_mmu_sva_imm.sv
+../sva/mmu_bind.sv

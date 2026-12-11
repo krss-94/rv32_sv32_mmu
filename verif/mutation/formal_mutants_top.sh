@@ -5,7 +5,7 @@ set -u
 D=${1:-24}; ROOT=$(cd "$(dirname "$0")/../.." && pwd); T=/tmp/top_mut; rm -rf $T; mkdir -p $T
 declare -A SED
 SED[t1_d4_inv_disabled]="s/assign d_inv       = d_adf_hit \&\& !d_issued \&\& !d_stale;/assign d_inv       = 1'b0;/"
-SED[t2_stale_discard_removed]="s/wire d_discard = d_stale | sf_v;/wire d_discard = 1'b0;/"
+SED[t2_stale_discard_removed]="s/wire d_discard = d_stale | sf_any;/wire d_discard = 1'b0;/"
 SED[t3_fill_on_fault]="s/wire d_fill_go = ptw_resp_valid \&\&  owner_d \&\& !ptw_resp_fault \&\& !d_discard;/wire d_fill_go = ptw_resp_valid \&\&  owner_d \&\& !d_discard;/"
 SED[t4_stale_not_set_at_grant]="s/if ((d_issued \&\& !(ptw_resp_valid \&\&  owner_d)) || d_granted) d_stale <= 1'b1;/if ((d_issued \&\& !(ptw_resp_valid \&\&  owner_d))) d_stale <= 1'b1;/"
 SED[t5_d_perm_ignored]="s/wire d_ok_hit   = d_active \\&\\& d_hit \\&\\& d_pok;/wire d_ok_hit   = d_active \\&\\& d_hit;/"  # (the I-side twin is an equivalent mutant: perm_flt already faults it, and I never sees A/D-only fails)

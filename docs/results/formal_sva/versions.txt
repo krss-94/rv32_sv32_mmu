@@ -1,0 +1,3 @@
+Yosys 0.71+230 (git sha1 f144d5186, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)
+3.2.4
+SBY v0.71-7-gb21f778

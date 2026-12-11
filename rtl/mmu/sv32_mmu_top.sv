@@ -205,7 +205,9 @@ module sv32_mmu_top #(
       if (gen_bad) begin
         dbg_stale_fill_cnt <= dbg_stale_fill_cnt + 32'd1;
 `ifndef SYNTHESIS
+`ifndef SV32_FORMAL_PROPS
         $display("B9C_ASSERT: TLB fill from a stale walk (walk gen %0d, current %0d, kill %0d)", walk_gen_q, gen_q, sf_any);
+`endif
 `endif
       end
     end
@@ -248,6 +250,25 @@ module sv32_mmu_top #(
   always @* if (f_ok) a_no_gen_mismatch: assert (!gen_bad);
   always @* if (f_ok && f_sf_flt_i && !f_p_iflt) a_i_no_stale_fault: assert (!i_flt_q);
   always @* if (f_ok && f_sf_flt_d && !f_p_dflt) a_d_no_stale_fault: assert (!d_flt_q);
+`ifdef SV32_FORMAL_PROVE_HELPERS
+  // Helper invariants for unbounded k-induction (proved from reset; zero new assumptions)
+  always @* if (f_ok) begin
+    a_h_i_flt_xl:   assert (!(i_flt_q && i_req_valid && !i_xlate_en));
+    a_h_d_flt_xl:   assert (!(d_flt_q && d_req_valid && !d_xlate_en));
+    a_h_i_flt_iss:  assert (!(i_flt_q && i_issued));
+    a_h_d_flt_iss:  assert (!(d_flt_q && d_issued));
+    a_h_i_iss_arb:  assert (i_issued == (arb_busy && !owner_d));
+    a_h_d_iss_arb:  assert (d_issued == (arb_busy &&  owner_d));
+    a_h_arb_ptw:    assert (arb_busy == !ptw_req_ready);
+    a_h_i_st_iss:   assert (!i_stale || i_issued);
+    a_h_d_st_iss:   assert (!d_stale || d_issued);
+    a_h_i_stale_eq: assert (i_stale == f_sfd_i);
+    a_h_d_stale_eq: assert (d_stale == f_sfd_d);
+    a_h_gen_sync:   assert (!((i_issued && !i_stale) || (d_issued && !d_stale)) || (walk_gen_q == gen_q));
+    a_h_i_iss_req:  assert (!(i_issued && !i_stale) || (i_req_valid && i_xlate_en && !i_hit && ptw_resp_vpn == i_va[31:12]));
+    a_h_d_iss_req:  assert (!(d_issued && !d_stale) || (d_req_valid && d_xlate_en && !d_hit && ptw_resp_vpn == d_va[31:12]));
+  end
+`endif
   // D4 history (for covers)
   reg f_d4_d;
   always @(posedge clk or negedge rst_n) begin

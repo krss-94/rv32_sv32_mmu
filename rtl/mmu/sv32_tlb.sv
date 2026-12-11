@@ -165,6 +165,19 @@ module sv32_tlb #(
         f_ovl = 1'b1;
   end
   always @* if (f_ok && f_upd) m_tables_consistent: assume (!f_ovl);
+`ifdef SV32_FORMAL_PROVE_HELPERS
+  logic f_pair_ovl;
+  always @* begin
+    f_pair_ovl = 1'b0;
+    for (int i = 0; i < ENTRIES; i++)
+      for (int j = i + 1; j < ENTRIES; j++)
+        if (e_v[i] && e_v[j]
+            && (e_g[i] || e_g[j] || e_asid[i] == e_asid[j])
+            && ((e_super[i] || e_super[j]) ? (e_vpn[i][19:10] == e_vpn[j][19:10]) : (e_vpn[i] == e_vpn[j])))
+          f_pair_ovl = 1'b1;
+  end
+  always @* if (f_ok) a_no_ovl: assert (!f_pair_ovl);
+`endif
 `endif
 `ifdef SV32_FORMAL_NO_SAME_TAG
   // used with sv32_mmu_top: a fill never lands on a tag that is already cached

@@ -19,9 +19,10 @@ All numbers below come from a clean run in one session. Tools: Verilator 5.020, 
 | sv32_perm | bmc, unbounded prove (k-induction) and cover pass (z3) |
 | sv32_ptw_arb | BMC 16 + PDR proved, both arbiter modes |
 | sv32_ptw | BMC 24 + PDR proved, now incl. `a_idle_after_resp` |
-| sv32_tlb g0/g1/inv | BMC 20; `inv` also UNBOUNDED (abc `int`, 46 s) |
-| sv32_tlb structural (2 entries) | replacement policy, no duplicate tags, invalidate clears: BMC 16 + UNBOUNDED (`int`, 0.03 s); 4 entries BMC 16 |
-| sv32_mmu_top (2+2 entries) | 12 properties, BMC depth 30, both arbiter modes: done&&!fault => permitted hit; faulting walk caches nothing; filled leaves valid/accessed/aligned (+W,D for stores); sfence-overlapped walk fills nothing and latches no fault; no I-side D4 |
+| sv32_tlb g0/g1/inv | BMC 20 (Yosys 0.33) + **UNBOUNDED** (`g0`, `g1`, `inv` via Boolector k-induction, `formal/tlb_prove.sby`) |
+| sv32_tlb structural (2 & 4 entries) | replacement policy, no duplicate tags, invalidate clears: BMC 16 + **UNBOUNDED** for both 2 and 4 entries (`formal/tlb_struct_prove.sby`) |
+| sv32_mmu_top (2+2 entries) | 12 properties, both arbiter modes (`dp`, `rr`): BMC depth 30 (Yosys 0.33 CI) + **UNBOUNDED** (`formal/mmu_top_prove.sby`, Boolector k-induction with proved helper assertions, non-vacuity covers + planted-bug verified) |
+| sv32_mmu_sva (16 properties) | Bound via `sva/mmu_bind.sv`; Verilator simulation (`sva/sv32_mmu_sva.sv`) + **UNBOUNDED** (`formal/sva_prove.sby`, `yosys-slang` + Boolector, `dp` & `rr`, planted-bug verified) |
 | Covers | 17 original + perm's 9 + 3 TLB + 11 top-level, all reachable; a planted impossible cover is reported unreachable |
 
 Planted bugs: `make mutants` kills 21 of 21 (6 TLB, 8 PTW, 7 top-level), 0 survive (78 s). Top-level mutants: D4 invalidate off, stale-discard removed, fill on fault, stale flag not set at grant, D permission ignored, store walks as load, fault latched from a stale walk.
@@ -29,7 +30,7 @@ Planted bugs: `make mutants` kills 21 of 21 (6 TLB, 8 PTW, 7 top-level), 0 survi
 Contracts the proofs depend on (stated as assumptions in `formal/mmu_top_formal.sv` and `sv32_tlb.sv`): held request until done, fault-done request drops, memory latency 1-3 cycles, and page-table consistency. Without the last one formal finds real multi-match counterexamples (see HANDOFF "B7 CONTRACTS"); `CONTRACT=0 formal/run_props.sh` reproduces them.
 
 ## Simulation-only
-SVA is simulation-only because Yosys 0.33 cannot read it; the bypass assertions are exercised only by the D4 TB. TLB replace-when-full and the D4 re-walk are now also formal covers; top-level "no PA on fault" is not literally true (PA is not gated), the proved form is `done && !fault` => permitted hit.
+Under system Yosys 0.33 (CI), SVA is simulation-only; under OSS CAD Suite (`yosys-slang`), all 16 SVA assertions (`formal/sv32_mmu_sva_imm.sv`) are proved unbounded (`docs/results/formal_sva/`); the bypass assertions are exercised only by the D4 TB. TLB replace-when-full and the D4 re-walk are now also formal covers; top-level "no PA on fault" is not literally true (PA is not gated), the proved form is `done && !fault` => permitted hit.
 
 ## Not done
-Unbounded proofs for mmu_top, TLB g0/g1 and 4 entries; the walker has no kill port, so "kill returns to IDLE" does not apply (stale-discard is proved instead); core integration (B8+), Spike lockstep, PyUVM, cocotb, MCY, Vivado. The CI file parses but has not run on GitHub.
+The walker has no kill port, so "kill returns to IDLE" does not apply (stale-discard is proved instead); core integration (B8+), Spike lockstep, PyUVM, cocotb, MCY, Vivado. The CI file parses but has not run on GitHub.

@@ -81,6 +81,7 @@ module sv32_ptw #(
                                         input logic eff_s, input logic sum, input logic mxr);
     only_ad_fail = perm_rwx_ok(f, acc, eff_s, sum, mxr) & ~perm_ok(f, acc, eff_s, sum, mxr);
   endfunction
+// SPDX-License-Identifier: Apache-2.0
   // --- end inline ---
   typedef enum logic [2:0] {S_IDLE, S_RD1, S_WAIT1, S_RD0, S_WAIT0, S_RESP} state_e;
   state_e state;

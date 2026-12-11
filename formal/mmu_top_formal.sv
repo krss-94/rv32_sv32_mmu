@@ -53,5 +53,23 @@ module mmu_top_formal (
   end
   always @* if (!pend_q) assume (!mem_rvalid);
   always @* if (pend_q && lc >= 2'd2) assume (mem_rvalid);
+`ifdef SV32_FORMAL_SVA_PROVE
+  // Helper invariants for unbounded SVA k-induction (proved from reset; zero new assumptions)
+  wire [2:0] f_ptw_st = dut.u_ptw.state;
+  always @* if (!init) begin
+    a_h_ptw_valid_st: assert (f_ptw_st <= 3'd5);
+    a_h_ptw_pend:     assert (pend_q == (f_ptw_st == 3'd2 || f_ptw_st == 3'd4));
+    a_h_ptw_lc:       assert (!pend_q || lc <= 2'd2);
+    a_h_ptw_nonneg:   assert (dut.u_sva.rd_cnt >= 0 && dut.u_sva.walk_age >= 0);
+    a_h_ptw_rd_cnt:   assert (dut.u_sva.rd_cnt <= (
+      (f_ptw_st == 3'd1) ? 0 :
+      (f_ptw_st == 3'd2 || f_ptw_st == 3'd3) ? 1 : 2));
+    a_h_ptw_age:      assert (dut.u_sva.walk_age <= (
+      (f_ptw_st == 3'd0 || f_ptw_st == 3'd1) ? 0 :
+      (f_ptw_st == 3'd2) ? (1 + {30'd0, lc}) :
+      (f_ptw_st == 3'd3) ? 4 :
+      (f_ptw_st == 3'd4) ? (5 + {30'd0, lc}) : 8));
+  end
+`endif
 endmodule
 // SPDX-License-Identifier: Apache-2.0

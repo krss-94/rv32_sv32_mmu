@@ -1,0 +1,23 @@
+[tasks]
+n2 bmc n2
+n4 bmc n4
+
+[options]
+mode prove
+depth 16
+
+[engines]
+smtbmc boolector
+
+[script]
+read_verilog -formal -sv -DSV32_FORMAL_PROPS sv32_tlb.sv
+n2: read_verilog -formal -sv -DN2 tlb_struct_formal.sv
+n4: read_verilog -formal -sv -DN4 tlb_struct_formal.sv
+prep -top tlb_struct_formal
+async2sync
+memory_map
+opt -fast
+
+[files]
+../rtl/mmu/sv32_tlb.sv
+tlb_struct_formal.sv

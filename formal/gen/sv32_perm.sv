@@ -57,6 +57,7 @@ module sv32_perm (
                                         input logic eff_s, input logic sum, input logic mxr);
     only_ad_fail = perm_rwx_ok(f, acc, eff_s, sum, mxr) & ~perm_ok(f, acc, eff_s, sum, mxr);
   endfunction
+// SPDX-License-Identifier: Apache-2.0
   // --- end inline ---
   assign ok           = perm_ok(pte_flags, acc, eff_s, sum, mxr);
   assign ad_only_fail = only_ad_fail(pte_flags, acc, eff_s, sum, mxr);
