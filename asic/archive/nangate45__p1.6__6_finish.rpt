@@ -1,0 +1,542 @@
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns max -1.19
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns max -0.05
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -0.05
+
+==========================================================================
+finish report_clock_min_period
+--------------------------------------------------------------------------
+clk period_min = 1.65 fmax = 604.41
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock clk
+   0.27 source latency u_mmu.u_dtlb.e_vpn[38]$_DFFE_PN0P_/CK ^
+  -0.25 target latency u_id_ex.pend2_data_out[1]$_DFFE_PN0P_/CK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.22 setup skew
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: u_csr_file.mcycle_cnt[0]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_csr_file.mcycle_cnt[0]$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   27.68    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     4   49.79    0.04    0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.04    0.00    0.07 ^ clkbuf_2_3_0_clk/A (CLKBUF_X3)
+    16   64.74    0.05    0.09    0.16 ^ clkbuf_2_3_0_clk/Z (CLKBUF_X3)
+                                         clknet_2_3_0_clk (net)
+                  0.05    0.00    0.16 ^ clkbuf_6_60_0_clk/A (CLKBUF_X3)
+    11   25.07    0.02    0.06    0.22 ^ clkbuf_6_60_0_clk/Z (CLKBUF_X3)
+                                         clknet_6_60_0_clk (net)
+                  0.02    0.00    0.22 ^ clkbuf_leaf_279_clk/A (CLKBUF_X3)
+     7    9.96    0.01    0.04    0.26 ^ clkbuf_leaf_279_clk/Z (CLKBUF_X3)
+                                         clknet_leaf_279_clk (net)
+                  0.01    0.00    0.26 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/CK (DFFR_X1)
+     1    1.46    0.01    0.07    0.33 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/QN (DFFR_X1)
+                                         _16978_ (net)
+                  0.01    0.00    0.33 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/D (DFFR_X1)
+                                  0.33   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   27.68    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     4   49.79    0.04    0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.04    0.00    0.07 ^ clkbuf_2_3_0_clk/A (CLKBUF_X3)
+    16   64.74    0.05    0.09    0.16 ^ clkbuf_2_3_0_clk/Z (CLKBUF_X3)
+                                         clknet_2_3_0_clk (net)
+                  0.05    0.00    0.16 ^ clkbuf_6_60_0_clk/A (CLKBUF_X3)
+    11   25.07    0.02    0.06    0.22 ^ clkbuf_6_60_0_clk/Z (CLKBUF_X3)
+                                         clknet_6_60_0_clk (net)
+                  0.02    0.00    0.22 ^ clkbuf_leaf_279_clk/A (CLKBUF_X3)
+     7    9.96    0.01    0.04    0.26 ^ clkbuf_leaf_279_clk/Z (CLKBUF_X3)
+                                         clknet_leaf_279_clk (net)
+                  0.01    0.00    0.26 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/CK (DFFR_X1)
+                          0.05    0.31   clock uncertainty
+                          0.00    0.31   clock reconvergence pessimism
+                          0.01    0.32   library hold time
+                                  0.32   data required time
+-----------------------------------------------------------------------------
+                                  0.32   data required time
+                                 -0.33   data arrival time
+-----------------------------------------------------------------------------
+                                  0.01   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: u_ex_mem.alu_result_out[31]$_DFFE_PN0N_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: dmem_write_data[10] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   27.68    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     4   49.79    0.04    0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.04    0.00    0.07 ^ clkbuf_2_2_0_clk/A (CLKBUF_X3)
+    16   64.85    0.05    0.09    0.16 ^ clkbuf_2_2_0_clk/Z (CLKBUF_X3)
+                                         clknet_2_2_0_clk (net)
+                  0.05    0.00    0.16 ^ clkbuf_6_39_0_clk/A (CLKBUF_X3)
+    10   28.11    0.02    0.06    0.22 ^ clkbuf_6_39_0_clk/Z (CLKBUF_X3)
+                                         clknet_6_39_0_clk (net)
+                  0.02    0.00    0.22 ^ clkbuf_leaf_363_clk/A (CLKBUF_X3)
+     8   11.00    0.01    0.04    0.27 ^ clkbuf_leaf_363_clk/Z (CLKBUF_X3)
+                                         clknet_leaf_363_clk (net)
+                  0.01    0.00    0.27 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/CK (DFFR_X1)
+     2    5.34    0.02    0.11    0.38 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/Q (DFFR_X1)
+                                         net280 (net)
+                  0.02    0.00    0.38 ^ rebuffer4134/A (BUF_X4)
+     4   13.07    0.01    0.03    0.41 ^ rebuffer4134/Z (BUF_X4)
+                                         net4118 (net)
+                  0.01    0.00    0.41 ^ _30837_/A (XNOR2_X2)
+     2    5.69    0.02    0.04    0.45 ^ _30837_/ZN (XNOR2_X2)
+                                         _15574_ (net)
+                  0.02    0.00    0.45 ^ _33327_/A4 (NAND4_X2)
+     2    5.20    0.02    0.04    0.48 v _33327_/ZN (NAND4_X2)
+                                         _15798_ (net)
+                  0.02    0.00    0.48 v _33338_/A3 (OR3_X4)
+     1    1.96    0.01    0.07    0.56 v _33338_/ZN (OR3_X4)
+                                         _15799_ (net)
+                  0.01    0.00    0.56 v _33349_/A (AOI221_X4)
+     5   14.19    0.01    0.12    0.68 ^ _33349_/ZN (AOI221_X4)
+                                         _15800_ (net)
+                  0.01    0.00    0.68 ^ _33415_/A (AOI21_X1)
+     1    1.73    0.02    0.01    0.69 v _33415_/ZN (AOI21_X1)
+                                         _15806_ (net)
+                  0.02    0.00    0.69 v _33438_/B1 (AOI221_X4)
+     2    5.35    0.01    0.12    0.81 ^ _33438_/ZN (AOI221_X4)
+                                         _15808_ (net)
+                  0.01    0.00    0.81 ^ _35682_/A1 (OR3_X4)
+     1    6.79    0.01    0.02    0.84 ^ _35682_/ZN (OR3_X4)
+                                         _16008_ (net)
+                  0.01    0.00    0.84 ^ _35737_/B (OAI211_X4)
+     2   12.00    0.02    0.03    0.87 v _35737_/ZN (OAI211_X4)
+                                         _16013_ (net)
+                  0.02    0.00    0.87 v place3531/A (BUF_X8)
+     2    6.70    0.00    0.03    0.90 v place3531/Z (BUF_X8)
+                                         net3515 (net)
+                  0.00    0.00    0.90 v _35771_/A1 (NAND2_X4)
+     2   19.80    0.02    0.02    0.92 ^ _35771_/ZN (NAND2_X4)
+                                         _16016_ (net)
+                  0.02    0.00    0.92 ^ _21811_/B1 (AOI21_X4)
+     2   16.71    0.02    0.02    0.94 v _21811_/ZN (AOI21_X4)
+                                         _16236_ (net)
+                  0.02    0.00    0.94 v _21822_/A1 (NOR2_X4)
+     2    9.91    0.02    0.03    0.98 ^ _21822_/ZN (NOR2_X4)
+                                         _16237_ (net)
+                  0.02    0.00    0.98 ^ _21834_/A1 (NAND2_X4)
+     3   15.85    0.01    0.02    1.00 v _21834_/ZN (NAND2_X4)
+                                         _16238_ (net)
+                  0.01    0.00    1.00 v _21911_/A2 (NOR3_X4)
+     3   13.69    0.04    0.06    1.06 ^ _21911_/ZN (NOR3_X4)
+                                         _16245_ (net)
+                  0.04    0.00    1.06 ^ _23089_/B1 (AOI21_X4)
+     6   35.91    0.03    0.04    1.10 v _23089_/ZN (AOI21_X4)
+                                         _16334_ (net)
+                  0.03    0.00    1.10 v _26942_/B1 (OAI21_X4)
+     2   14.78    0.03    0.05    1.15 ^ _26942_/ZN (OAI21_X4)
+                                         _14938_ (net)
+                  0.03    0.00    1.15 ^ _26943_/A3 (AND3_X4)
+     1    3.75    0.01    0.04    1.19 ^ _26943_/ZN (AND3_X4)
+                                         net690 (net)
+                  0.01    0.00    1.19 ^ output706/A (BUF_X4)
+     1    6.22    0.01    0.02    1.21 ^ output706/Z (BUF_X4)
+                                         dmem_write_data[10] (net)
+                  0.01    0.00    1.21 ^ dmem_write_data[10] (out)
+                                  1.21   data arrival time
+
+                          1.60    1.60   clock clk (rise edge)
+                          0.00    1.60   clock network delay (propagated)
+                         -0.20    1.40   clock uncertainty
+                          0.00    1.40   clock reconvergence pessimism
+                         -0.24    1.16   output external delay
+                                  1.16   data required time
+-----------------------------------------------------------------------------
+                                  1.16   data required time
+                                 -1.21   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.05   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: u_ex_mem.alu_result_out[31]$_DFFE_PN0N_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: dmem_write_data[10] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1   27.68    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X3)
+     4   49.79    0.04    0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+                                         clknet_0_clk (net)
+                  0.04    0.00    0.07 ^ clkbuf_2_2_0_clk/A (CLKBUF_X3)
+    16   64.85    0.05    0.09    0.16 ^ clkbuf_2_2_0_clk/Z (CLKBUF_X3)
+                                         clknet_2_2_0_clk (net)
+                  0.05    0.00    0.16 ^ clkbuf_6_39_0_clk/A (CLKBUF_X3)
+    10   28.11    0.02    0.06    0.22 ^ clkbuf_6_39_0_clk/Z (CLKBUF_X3)
+                                         clknet_6_39_0_clk (net)
+                  0.02    0.00    0.22 ^ clkbuf_leaf_363_clk/A (CLKBUF_X3)
+     8   11.00    0.01    0.04    0.27 ^ clkbuf_leaf_363_clk/Z (CLKBUF_X3)
+                                         clknet_leaf_363_clk (net)
+                  0.01    0.00    0.27 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/CK (DFFR_X1)
+     2    5.34    0.02    0.11    0.38 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/Q (DFFR_X1)
+                                         net280 (net)
+                  0.02    0.00    0.38 ^ rebuffer4134/A (BUF_X4)
+     4   13.07    0.01    0.03    0.41 ^ rebuffer4134/Z (BUF_X4)
+                                         net4118 (net)
+                  0.01    0.00    0.41 ^ _30837_/A (XNOR2_X2)
+     2    5.69    0.02    0.04    0.45 ^ _30837_/ZN (XNOR2_X2)
+                                         _15574_ (net)
+                  0.02    0.00    0.45 ^ _33327_/A4 (NAND4_X2)
+     2    5.20    0.02    0.04    0.48 v _33327_/ZN (NAND4_X2)
+                                         _15798_ (net)
+                  0.02    0.00    0.48 v _33338_/A3 (OR3_X4)
+     1    1.96    0.01    0.07    0.56 v _33338_/ZN (OR3_X4)
+                                         _15799_ (net)
+                  0.01    0.00    0.56 v _33349_/A (AOI221_X4)
+     5   14.19    0.01    0.12    0.68 ^ _33349_/ZN (AOI221_X4)
+                                         _15800_ (net)
+                  0.01    0.00    0.68 ^ _33415_/A (AOI21_X1)
+     1    1.73    0.02    0.01    0.69 v _33415_/ZN (AOI21_X1)
+                                         _15806_ (net)
+                  0.02    0.00    0.69 v _33438_/B1 (AOI221_X4)
+     2    5.35    0.01    0.12    0.81 ^ _33438_/ZN (AOI221_X4)
+                                         _15808_ (net)
+                  0.01    0.00    0.81 ^ _35682_/A1 (OR3_X4)
+     1    6.79    0.01    0.02    0.84 ^ _35682_/ZN (OR3_X4)
+                                         _16008_ (net)
+                  0.01    0.00    0.84 ^ _35737_/B (OAI211_X4)
+     2   12.00    0.02    0.03    0.87 v _35737_/ZN (OAI211_X4)
+                                         _16013_ (net)
+                  0.02    0.00    0.87 v place3531/A (BUF_X8)
+     2    6.70    0.00    0.03    0.90 v place3531/Z (BUF_X8)
+                                         net3515 (net)
+                  0.00    0.00    0.90 v _35771_/A1 (NAND2_X4)
+     2   19.80    0.02    0.02    0.92 ^ _35771_/ZN (NAND2_X4)
+                                         _16016_ (net)
+                  0.02    0.00    0.92 ^ _21811_/B1 (AOI21_X4)
+     2   16.71    0.02    0.02    0.94 v _21811_/ZN (AOI21_X4)
+                                         _16236_ (net)
+                  0.02    0.00    0.94 v _21822_/A1 (NOR2_X4)
+     2    9.91    0.02    0.03    0.98 ^ _21822_/ZN (NOR2_X4)
+                                         _16237_ (net)
+                  0.02    0.00    0.98 ^ _21834_/A1 (NAND2_X4)
+     3   15.85    0.01    0.02    1.00 v _21834_/ZN (NAND2_X4)
+                                         _16238_ (net)
+                  0.01    0.00    1.00 v _21911_/A2 (NOR3_X4)
+     3   13.69    0.04    0.06    1.06 ^ _21911_/ZN (NOR3_X4)
+                                         _16245_ (net)
+                  0.04    0.00    1.06 ^ _23089_/B1 (AOI21_X4)
+     6   35.91    0.03    0.04    1.10 v _23089_/ZN (AOI21_X4)
+                                         _16334_ (net)
+                  0.03    0.00    1.10 v _26942_/B1 (OAI21_X4)
+     2   14.78    0.03    0.05    1.15 ^ _26942_/ZN (OAI21_X4)
+                                         _14938_ (net)
+                  0.03    0.00    1.15 ^ _26943_/A3 (AND3_X4)
+     1    3.75    0.01    0.04    1.19 ^ _26943_/ZN (AND3_X4)
+                                         net690 (net)
+                  0.01    0.00    1.19 ^ output706/A (BUF_X4)
+     1    6.22    0.01    0.02    1.21 ^ output706/Z (BUF_X4)
+                                         dmem_write_data[10] (net)
+                  0.01    0.00    1.21 ^ dmem_write_data[10] (out)
+                                  1.21   data arrival time
+
+                          1.60    1.60   clock clk (rise edge)
+                          0.00    1.60   clock network delay (propagated)
+                         -0.20    1.40   clock uncertainty
+                          0.00    1.40   clock reconvergence pessimism
+                         -0.24    1.16   output external delay
+                                  1.16   data required time
+-----------------------------------------------------------------------------
+                                  1.16   data required time
+                                 -1.21   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.05   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_32679_/ZN                             13.81   15.56   -1.75 (VIOLATED)
+
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+0.06210290640592575
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.3128
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+-1.7542747259140015
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+13.809200286865234
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+-0.1270
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 1
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 34
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+finish report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_ex_mem.alu_result_out[31]$_DFFE_PN0N_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_id_ex.pend2_data_out[26]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.09    0.16 ^ clkbuf_2_2_0_clk/Z (CLKBUF_X3)
+   0.07    0.22 ^ clkbuf_6_39_0_clk/Z (CLKBUF_X3)
+   0.04    0.27 ^ clkbuf_leaf_363_clk/Z (CLKBUF_X3)
+   0.00    0.27 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/CK (DFFR_X1)
+   0.11    0.38 ^ u_ex_mem.alu_result_out[31]$_DFFE_PN0N_/Q (DFFR_X1)
+   0.03    0.41 ^ rebuffer4134/Z (BUF_X4)
+   0.04    0.45 ^ _30837_/ZN (XNOR2_X2)
+   0.04    0.48 v _33327_/ZN (NAND4_X2)
+   0.07    0.56 v _33338_/ZN (OR3_X4)
+   0.12    0.68 ^ _33349_/ZN (AOI221_X4)
+   0.01    0.69 v _33415_/ZN (AOI21_X1)
+   0.12    0.81 ^ _33438_/ZN (AOI221_X4)
+   0.02    0.84 ^ _35682_/ZN (OR3_X4)
+   0.03    0.87 v _35737_/ZN (OAI211_X4)
+   0.06    0.93 ^ _22111_/ZN (AOI21_X4)
+   0.02    0.95 v _27559_/ZN (NOR3_X4)
+   0.07    1.02 ^ _22726_/Z (MUX2_X2)
+   0.02    1.04 v _25432_/ZN (AOI21_X4)
+   0.04    1.08 ^ _25435_/ZN (AOI21_X4)
+   0.04    1.12 ^ _36848_/CO (HA_X1)
+   0.06    1.18 ^ _36542_/CO (FA_X1)
+   0.02    1.20 v _32375_/ZN (AOI21_X4)
+   0.03    1.23 ^ _32376_/ZN (OAI21_X4)
+   0.02    1.24 v _32386_/ZN (AOI21_X4)
+   0.03    1.27 ^ _32387_/ZN (OAI21_X4)
+   0.02    1.29 v _32401_/ZN (AOI21_X4)
+   0.03    1.32 ^ _32402_/ZN (OAI21_X4)
+   0.02    1.34 v _32456_/ZN (AOI22_X4)
+   0.06    1.40 ^ _32470_/ZN (AOI211_X2)
+   0.01    1.42 v _32487_/ZN (NOR3_X4)
+   0.04    1.45 ^ _32512_/ZN (NOR3_X4)
+   0.01    1.46 v _32532_/ZN (NOR2_X2)
+   0.08    1.54 ^ _32534_/ZN (AOI221_X2)
+   0.02    1.57 v _32535_/ZN (AOI21_X1)
+   0.06    1.62 v _32536_/Z (XOR2_X1)
+   0.03    1.66 ^ _32539_/ZN (OAI22_X2)
+   0.00    1.66 ^ u_id_ex.pend2_data_out[26]$_DFFE_PN0P_/D (DFFR_X1)
+           1.66   data arrival time
+
+   1.60    1.60   clock clk (rise edge)
+   0.00    1.60   clock source latency
+   0.00    1.60 ^ clk (in)
+   0.06    1.66 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.09    1.76 ^ clkbuf_2_0_0_clk/Z (CLKBUF_X3)
+   0.07    1.82 ^ clkbuf_6_14_0_clk/Z (CLKBUF_X3)
+   0.04    1.86 ^ clkbuf_leaf_481_clk/Z (CLKBUF_X3)
+   0.00    1.86 ^ u_id_ex.pend2_data_out[26]$_DFFE_PN0P_/CK (DFFR_X1)
+  -0.20    1.66   clock uncertainty
+   0.00    1.66   clock reconvergence pessimism
+  -0.04    1.62   library setup time
+           1.62   data required time
+---------------------------------------------------------
+           1.62   data required time
+          -1.66   data arrival time
+---------------------------------------------------------
+          -0.03   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_csr_file.mcycle_cnt[0]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_csr_file.mcycle_cnt[0]$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.09    0.16 ^ clkbuf_2_3_0_clk/Z (CLKBUF_X3)
+   0.06    0.22 ^ clkbuf_6_60_0_clk/Z (CLKBUF_X3)
+   0.04    0.26 ^ clkbuf_leaf_279_clk/Z (CLKBUF_X3)
+   0.00    0.26 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/CK (DFFR_X1)
+   0.07    0.33 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/QN (DFFR_X1)
+   0.00    0.33 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/D (DFFR_X1)
+           0.33   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.06    0.06 ^ clkbuf_0_clk/Z (CLKBUF_X3)
+   0.09    0.16 ^ clkbuf_2_3_0_clk/Z (CLKBUF_X3)
+   0.06    0.22 ^ clkbuf_6_60_0_clk/Z (CLKBUF_X3)
+   0.04    0.26 ^ clkbuf_leaf_279_clk/Z (CLKBUF_X3)
+   0.00    0.26 ^ u_csr_file.mcycle_cnt[0]$_DFF_PN0_/CK (DFFR_X1)
+   0.05    0.31   clock uncertainty
+   0.00    0.31   clock reconvergence pessimism
+   0.01    0.32   library hold time
+           0.32   data required time
+---------------------------------------------------------
+           0.32   data required time
+          -0.33   data arrival time
+---------------------------------------------------------
+           0.01   slack (MET)
+
+
+
+==========================================================================
+finish critical path target clock latency max path
+--------------------------------------------------------------------------
+0.2600
+
+==========================================================================
+finish critical path target clock latency min path
+--------------------------------------------------------------------------
+0.2612
+
+==========================================================================
+finish critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+1.2145
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+-0.0545
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+-4.487443
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.43e-02   6.18e-04   2.61e-04   1.52e-02  51.2%
+Combinational          1.67e-03   2.22e-03   5.26e-04   4.42e-03  14.8%
+Clock                  4.77e-03   5.30e-03   2.59e-05   1.01e-02  33.9%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.08e-02   8.14e-03   8.13e-04   2.97e-02 100.0%
+                          69.9%      27.4%       2.7%

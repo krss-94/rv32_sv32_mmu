@@ -1,0 +1,6 @@
+run/
+*.gds
+*.odb
+*.def
+*.spef
+*.lyrdb

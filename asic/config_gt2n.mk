@@ -1,0 +1,12 @@
+export DESIGN_NAME = rv32_sv32_asic
+export PLATFORM = gt2n
+asic_dir := $(abspath $(dir $(DESIGN_CONFIG)))
+export VERILOG_FILES = $(addprefix $(asic_dir)/,$(filter-out rtl/core/core_top_pipelined.sv,$(shell cat $(asic_dir)/sources.f))) $(asic_dir)/rtl/rv32_sv32_asic.sv
+export SYNTH_HDL_FRONTEND = slang
+export VERILOG_TOP_PARAMS = FUSION_EN 0 ISOL_EN 0 BR_CMP_EN 0
+export SDC_FILE = $(asic_dir)/processor_gt2n.sdc
+export CORE_UTILIZATION = 25
+export PLACE_DENSITY = 0.35
+export CORE_MARGIN = 0.5
+export TNS_END_PERCENT = 100
+export MAX_ROUTING_LAYER = M5
