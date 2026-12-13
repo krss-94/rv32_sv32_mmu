@@ -23,8 +23,10 @@ Core + MMU through OpenROAD Flow Scripts. Full results and caveats: [asic/README
 
 <table>
 <tr><td width="50%" align="center"><a href="asic/figures/layout.jpg"><img src="asic/figures/layout.jpg" alt="Routed layout (nangate45, 2 ns)"></a><br><sub>Routed layout (nangate45, 2 ns)</sub></td><td width="50%" align="center"><a href="asic/figures/density.jpg"><img src="asic/figures/density.jpg" alt="Placement density"></a><br><sub>Placement density</sub></td></tr>
-<tr><td width="50%" align="center"><a href="asic/figures/clock.jpg"><img src="asic/figures/clock.jpg" alt="Clock tree"></a><br><sub>Clock tree</sub></td><td width="50%" align="center"><a href="asic/figures/module_montage.jpg"><img src="asic/figures/module_montage.jpg" alt="Placement by module (click to enlarge)"></a><br><sub>Placement by module (click to enlarge)</sub></td></tr>
+<tr><td width="50%" align="center"><a href="asic/figures/clock.jpg"><img src="asic/figures/clock.jpg" alt="Clock tree"></a><br><sub>Clock tree</sub></td><td width="50%" align="center"><a href="asic/figures/module_map.jpg"><img src="asic/figures/module_map.jpg" alt="Module map"></a><br><sub>Module map (cells coloured by instance)</sub></td></tr>
 </table>
+
+<p align="center"><a href="asic/figures/module_montage.jpg"><img src="asic/figures/module_montage.jpg" alt="Placement by module" width="100%"></a><br><sub>Placement by module, one panel each</sub></p>
 
 | Platform | Closing period | Post-route area | Router DRC |
 |---|---|---|---|
