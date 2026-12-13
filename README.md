@@ -38,6 +38,9 @@ Fusion and isolation off; memories are external ports. The routed nangate45 netl
 
 ## Scorecard
 
+<details>
+<summary>Every result with its source file</summary>
+
 Regenerate and check every row against the files: `python3 scripts/print_scorecard.py`.
 
 | What | Result | Source |
@@ -59,7 +62,12 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 
 Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 placement-directive variants (docs/results/bram/); config A at 13 ns fails under all 4 (WNS -0.230 to -0.567 ns) and is not claimed; the MMU sweep ran 4 placements per point (docs/results/sweep/). Everything else is Verilator/Spike simulation. CoreMark and Dhrystone were run on the RTL (ideal memory, mcycle timer): config A 1.2530 CoreMark/MHz and 0.5978 DMIPS/MHz; with Sv32 paging on, a 4 MiB superpage costs +0.0005% (CoreMark) and +0.027% (Dhrystone), 4 KiB pages cost +0.0005% and +3.18%; fusion configs B/D/X cost +2.97% cycles on CoreMark (single run). Details: docs/results/bench_results.md. Embench was not run.
 
+</details>
+
 ## Mutation matrix (planted, system level)
+
+<details>
+<summary>Which layer killed which mutant</summary>
 
 | Layer | Mutants | Killed by first |
 |---|---|---|
@@ -69,7 +77,12 @@ Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 pl
 
 12/12 killed, control pm00 survives (file: docs/results/mutation_report.md). Three mutants (pm07, pm09, pm11) are caught only by the 60-120 s mmu_top BMC.
 
+</details>
+
 ## TLB sweep
+
+<details>
+<summary>Plot and findings</summary>
 
 ![sweep](docs/results/tlb_sweep.png)
 
@@ -77,7 +90,12 @@ Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 pl
 - The TLB shows a cliff: ~25-30% miss rate while the working set exceeds D, ~0.3% once it fits. 4 MiB superpages remove the dependence on TLB size.
 - Kernels are synthetic. Vivado area/timing exists for all **12** (I,D) points (standalone MMU, 4 placements each at an 8.0 ns target, docs/results/sweep/sweep_vivado.csv): about 69-75 LUTs and 55-58 FFs per TLB entry; only 2 points (D=2, I=2 or 4) meet 8.0 ns. Fmax estimates from failing runs are rough (the same 4x4 design gave 8.02, 8.755 and 9.47 ns at 7, 8 and 10 ns targets).
 
+</details>
+
 ## Three bugs, root-caused
+
+<details>
+<summary>Stale ITLB fill, stale fetch fault, lost ADD result</summary>
 
 1. **Stale walk fills the ITLB under the old root (B9c, D9).** `csrw satp` (same ASID, new root) as the last instruction of a code page, with the walk for the next page in flight. The walk finished under the frozen old root/ASID, filled the ITLB, the refetch hit it, and the OLD page ran (x10=1, Spike: 2). Found by `t_sf_satp_kill`. Fix: `walk_kill` on `sv32_mmu_top`, a generation counter checked at every fill, no satp freeze. Negative control fails exactly that test. (docs/decisions/D9.md, results/b9c_results.md)
 2. **Stale fetch-fault latch (latent B9a bug, found by B9b's `t_dt_hammer2`, D8).** A fetch fault could be latched in the MMU while `stall_pc_ifid` was high (data-walk freeze, load-use or muldiv stall). The capture required `!stall_pc_ifid`, so the I request never dropped; a later redirect changed the VA and the stale latch faulted the NEW address (spurious cause 12 on a mapped page). Fix: if a redirect arrives while IF is presenting a fault, drop the request for one cycle (`if_drop`), costing one cycle on that rare path. (docs/decisions/D8.md, results/b9b_results.md)
@@ -85,7 +103,12 @@ Vivado: BRAM core configs A (14 ns), B, D, X and C (18 ns) each close under 4 pl
 
 Also: Finding 1 (a pointer PTE with U/A/D set must fault, as Spike does) was found by the directed suite and adopted in B11c (rtl/core_patches/b11b/finding1_ptw_nonleaf_uad.patch).
 
+</details>
+
 ## Reproduce
+
+<details>
+<summary>Commands and tool versions</summary>
 
 ```
 make all          # lint, pytest, sim, sva, formal   (formal alone ~201 s)
@@ -97,7 +120,12 @@ python3 scripts/print_scorecard.py
 ```
 Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` (commands in [docs/core_patches.md](docs/core_patches.md); the Finding 1 fix is already in `rtl/mmu`). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
 
+</details>
+
 ## Scope and known limits
+
+<details>
+<summary>What was and was not measured</summary>
 
 Everything below is a boundary of what was measured or checked, not an open defect.
 
@@ -109,6 +137,8 @@ Everything below is a boundary of what was measured or checked, not an open defe
 - Not in scope: Sv39, H-ext, PMP, hardware A/D update, A-extension, interrupt delegation, multi-core, misaligned cross-page accesses.
 - Spike flushes its whole TLB on every sfence/satp write, so 4 sfence tests are self-checked rather than compared to Spike (b9c_results.md).
 - Sweep checksums: RTL matches Spike exactly on 12 of 24 kernels; the other 12 (data kernel) differ by exactly 0x1900. Cause (close_limits/6, /5): the RTL maps stores to PA 0x80000000 to the UART port (core_top_pipelined.sv, `is_uart_txdata`), so the kernel's marker store never reaches the word 0 it later sums; Spike treats it as RAM. Marker probe: RTL checksum constant across markers, Spike's moves by 200 and 6400 as predicted. Not an RTL load/store bug. close_limits/2 (corrected core): 14/15 RTL mutants killed, m15 survives at system level (killed at unit level by tb_tlb_open F); revert-control of the b11c fusion fix fails t_fused_mmu and t_fused_mmu2 and passes with the patch.
+
+</details>
 
 ## License
 
