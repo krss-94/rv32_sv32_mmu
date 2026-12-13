@@ -93,7 +93,7 @@ def rows(repo):
         rs = list(csv.DictReader(open(p, newline="")))
         lut = [int(r["lut_postroute"]) for r in rs]
         met = sum(1 for r in rs if float(r["wns"]) >= 0)
-        return f"{len(rs)}/12 points, post-route LUT {min(lut)}-{max(lut)}, {met} meet 8.0 ns, one run each", "OK" if len(rs) == 12 else "MISMATCH"
+        return f"{len(rs)}/12 points, post-route LUT {min(lut)}-{max(lut)}, {met} meet 8.0 ns in the baseline run of each point", "OK" if len(rs) == 12 else "MISMATCH"
     v, s = vivsweep()
     out.append(("TLB-size sweep, Vivado (standalone MMU)", v, "sweep/sweep_vivado.csv", s))
 

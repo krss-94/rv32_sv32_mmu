@@ -15,5 +15,6 @@ echo "$W: BMC(depth $D): ${b:-NO_RESULT} | PDR: ${p:-NO_RESULT}"
 # exit status: a failed property (BMC or PDR counterexample) or a missing BMC result must fail make/CI
 case "${b:-}" in *"asserted in frame"*) exit 1;; "") exit 3;; esac
 case "${p:-}" in *DISPROVED*|*"was asserted"*) exit 1;; esac
+if [ "${REQUIRE_PDR:-0}" = 1 ]; then case "${p:-}" in *"Property proved"*) ;; *) echo "$W: PDR proof required but not obtained"; exit 4;; esac; fi
 exit 0
 # SPDX-License-Identifier: Apache-2.0
