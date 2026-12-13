@@ -1,4 +1,4 @@
-# rv32_sv32_mmu
+<p align="center"><img src="docs/media/banner.gif" width="100%" alt="RISC-V Sv32 MMU, checked against Spike, RTL to GDS. MMU cells highlighted on the routed die."></p>
 
 A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table walker, ASID, 4 MiB superpages, `sfence.vma`, Svade) retrofitted into a pipelined RV32IM core, checked in lockstep against Spike with paging on, formally proven in part, mutation-tested, timed on Artix-7, and taken RTL-to-GDS with OpenROAD.
 
