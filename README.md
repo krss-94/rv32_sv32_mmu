@@ -52,7 +52,7 @@ Regenerate and check every row against the files: `python3 scripts/print_scoreca
 | Planted system-level mutants | 12/12 killed; unmutated control survives all 15 checks | mutation_planted.csv, mutation_report.md |
 | Earlier planted mutants (TLB/PTW/top) | 21/21 killed | verif_summary.md |
 | TLB yosys mutations | 135/142 killed; the 7 survivors proven equivalent by 1-step induction | tlb_mutants_all142.csv, b13c_limits.md |
-| Formal | **All blocks + 16 SVA proved unbounded**: perm, arb, PTW, TLB (g0/g1/inv, 2 & 4 entries), `mmu_top` (dp/rr; 2+2 TLB entries, under stated contracts), and 16 bound SVA (`formal/run_unbounded.sh`, Boolector k-induction); CI runs `make formal` under Yosys 0.33 (exit 0) | verif_summary.md, docs/results/formal_sva/, b11c_wrapup.md |
+| Formal | **All blocks + 16 SVA proved unbounded**: perm, arb, PTW, TLB (g0/g1/inv, 2 & 4 entries), `mmu_top` (dp/rr; 2+2 TLB entries, under stated contracts), and 16 bound SVA. `mmu_top`, TLB and SVA: `formal/run_unbounded.sh` (Boolector k-induction); perm: k-induction, arbiter and PTW: ABC PDR (all in `make formal`). CI runs `make formal` under Yosys 0.33 (exit 0) | verif_summary.md, docs/results/formal_sva/, b11c_wrapup.md |
 | Coverage | 124/132 functional bins; the 8 unhit are `same_tag` fills that need page tables changed without sfence (reachable in RTL, TB never does it), line 97.5 / branch 97.6 / toggle 96.6 | verif_summary.md, b6_coverage.md |
 | TLB-size sweep (simulation) | 288 unique runs, 0 failed; 12 kernels x 2 mappings x 12 (I,D) points | docs/results/sweep/, b13b_results.md |
 | TLB-size sweep, Vivado (standalone MMU) | 12/12 points x 4 placements, post-route 372-1853 LUTs, 2 meet 8.0 ns (I=D=2 4/4, I=4/D=2 2/4) | docs/results/sweep/sweep_vivado.csv, b13b_results.md |
@@ -118,7 +118,7 @@ make lockstep     # B11a vs Spike    (needs the patched core, Spike, riscv gcc)
 make randlock     # B11b random lockstep (hours; see scripts/run_b11b_full.sh)
 python3 scripts/print_scorecard.py
 ```
-Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` (commands in [docs/core_patches.md](docs/core_patches.md); the Finding 1 fix is already in `rtl/mmu`). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
+Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` (commands in [docs/core_patches.md](docs/core_patches.md); the Finding 1 fix is already in `rtl/mmu`). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
 
 </details>
 
@@ -142,4 +142,4 @@ Everything below is a boundary of what was measured or checked, not an open defe
 
 ## License
 
-License: this repo's code is Apache-2.0 (LICENSE); the base core in `core_b11c/` keeps its own MIT license file.
+License: this repo's code is Apache-2.0 (LICENSE); the base core ([riscv-fusion-isolation-pipeline](https://github.com/krss-94/riscv-fusion-isolation-pipeline), not stored here) keeps its own license.

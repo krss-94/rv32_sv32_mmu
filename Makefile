@@ -1,7 +1,7 @@
 # rv32_sv32_mmu — targets implemented through B4. Needs: verilator>=5, sby+z3, python3, pytest.
 RTL := rtl/pkg/sv32_pkg.sv rtl/mmu/sv32_perm.sv rtl/mmu/sv32_tlb.sv rtl/mmu/sv32_ptw.sv rtl/mmu/sv32_ptw_arb.sv rtl/mmu/sv32_mmu_top.sv
 W   := build
-.PHONY: randlock randcheck sw smoke props mutants all lint pytest sim sva formal covers lockstep cov mutate_quick clean smoke versions flatten
+.PHONY: randlock randcheck sw smoke props mutants all lint pytest sim sva formal covers lockstep cov mutate_quick clean smoke toolcheck versions flatten
 all: lint pytest sim sva formal
 lint:
 	verilator --lint-only -Wall rtl/pkg/sv32_pkg.sv rtl/mmu/sv32_perm.sv --top-module sv32_perm
@@ -19,7 +19,7 @@ flatten:
 formal: flatten
 	cd formal && ./run_covers.sh
 	cd formal && sby -f perm.sby bmc && sby -f perm.sby prove && sby -f perm.sby cover
-	cd formal && ./run_abc.sh arb.sby dp_bmc 16 && ./run_abc.sh arb.sby rr_bmc 16 && ./run_abc.sh ptw.sby bmc 24
+	cd formal && REQUIRE_PDR=1 ./run_abc.sh arb.sby dp_bmc 16 && REQUIRE_PDR=1 ./run_abc.sh arb.sby rr_bmc 16 && REQUIRE_PDR=1 ./run_abc.sh ptw.sby bmc 24
 	cd formal && ./run_abc.sh tlb.sby g0_bmc 20 && ./run_abc.sh tlb.sby g1_bmc 20 && ./run_abc.sh tlb.sby inv_bmc 20
 	cd formal && ./run_abc.sh tlb_struct.sby n2 16 && ./run_abc.sh tlb_struct.sby n4 16
 	cd formal && ./run_int.sh tlb_struct.sby n2 60 && ./run_int.sh tlb.sby inv_bmc 150
@@ -35,8 +35,8 @@ randlock:     ; bash tb/lockstep/run_rand_mmu.sh
 randcheck:    ; python3 tests_py/test_rand_prog.py && bash tests_py/host_rp/run.sh && python3 tb/lockstep/rand_prog.py check --seeds 101 102 103 104 105 --n 1000
 cov:          ; bash scripts/run_cov.sh
 mutate_quick: ; @echo "TODO (B12)"
-clean:        ; rm -rf $(W) formal/perm_* 
-smoke:        ; bash scripts/smoke_test.sh
+clean:        ; rm -rf $(W) formal/perm_bmc formal/perm_prove formal/perm_cover
+toolcheck:    ; bash scripts/smoke_test.sh
 versions:     ; bash scripts/collect_versions.sh
 
 # B10a: bare-metal tests. sw builds them; smoke needs CORE (core copy with harness/), SPIKE, SIM (FUSION_EN=0 sim) and CC/OBJCOPY/OBJDUMP if not riscv32-*.
