@@ -1,14 +1,14 @@
 # rv32_sv32_asic: RV32IM + Sv32 MMU RTL-to-GDS
 
 Integrated 5-stage RV32IM core with Sv32 MMU (split TLBs, 2-level PTW, ASID, superpages, sfence.vma, Svade),
-taken through OpenROAD Flow Scripts on two platforms. Config: `FUSION_EN=0 ISOL_EN=0 BR_CMP_EN=0`.
+taken through OpenROAD Flow Scripts on three platforms. Config: `FUSION_EN=0 ISOL_EN=0 BR_CMP_EN=0`.
 
-Platforms: **nangate45** (open 45 nm, real library) and **gt2n** (predictive 2 nm-class collateral from ORFS;
+Platforms: **nangate45** (open 45 nm academic library), **Sky130HD** (open SkyWater 130 nm PDK) and **gt2n** (predictive 2 nm-class collateral from ORFS;
 NOT a commercial or foundry 2 nm implementation).
 
 ## Tools
 Yosys 0.71 + slang frontend, OpenROAD (`~/asic/tools/openroad`), ORFS in `~/asic/src/OpenROAD-flow-scripts`,
-KLayout, Verilator. Exact versions: `run/versions.txt`.
+KLayout, Verilator. Exact versions: `versions.txt`.
 
 ## Source modifications (vs original repos, which are untouched)
 - `prepare.py` generates `rtl/rv32_sv32_asic.sv`: the two internal 128 KiB memories are exposed as ports at the
@@ -17,6 +17,25 @@ KLayout, Verilator. Exact versions: `run/versions.txt`.
 - gt2n only: `config_gt2n.mk` sets `MAX_ROUTING_LAYER = M5` (the gt2n platform requires it per design).
 
 ## Reproduce
+
+The core RTL is not stored in this folder. Build the working tree from the base core and this repo's patches
+(`REPO` is your clone of this repository):
+
+```bash
+git clone https://github.com/krss-94/riscv-fusion-isolation-pipeline core
+git -C core checkout -q 30fa157
+for p in b8b/b8b_core b9a/b9a_over_b8b b9b/b9b_over_b9a b9c/b9c_over_b9b b11c/b11c_fusion_pend2_pc; do
+  patch -d core -p1 < "$REPO/rtl/core_patches/$p.patch"
+done
+mkdir -p ~/asic/rv32_sv32_asic/rtl
+cp -r "$REPO"/asic/. ~/asic/rv32_sv32_asic/
+cp -r core/rtl ~/asic/rv32_sv32_asic/rtl/core
+cp -r "$REPO"/rtl/mmu "$REPO"/rtl/pkg ~/asic/rv32_sv32_asic/rtl/
+cd ~/asic/rv32_sv32_asic && sha256sum -c sources.sha256
+```
+
+The run scripts also expect your own `~/asic/env.sh` and the tool paths listed under Tools.
+
 ```bash
 cd ~/asic/rv32_sv32_asic
 bash run.sh                   # nangate45, 20 ns baseline -> run/{results,reports,logs}/nangate45/.../base
@@ -46,6 +65,14 @@ python3 metal_area.py         # routed metal area per layer, both nodes
 gt2n has no routed SPEF in this flow; min period and hold use placement-estimated parasitics
 (`/tmp/rv32_fmax.tcl`: read libs, `6_final.odb/.sdc`, `source platforms/gt2n/setRC.tcl`, `estimate_parasitics -placement`).
 
+## Evidence in this folder
+
+- Committed: per-run finish reports (`archive/`: timing and power), constraints, configs, run and check scripts, tool versions, figures.
+- Not committed: GDS/ODB/netlists, stage logs, DRC and antenna reports, lockstep logs, `audit/audit.txt`, `synth_check.txt`,
+  `congestion.rpt` and the `/tmp/rv32_fmax.tcl` script. Numbers taken from those (area, cell counts, wirelength, DRC,
+  antenna, gate-level lockstep) cannot be checked from this repository alone.
+- The gt2n hold figure below comes from that separate estimate; the committed flow report shows 1.54 ps.
+
 ## Results (measured, post-route)
 
 Each node at its own closing period: nangate45 p2 (2 ns), gt2n p600 (600 ps).
@@ -55,7 +82,7 @@ Each node at its own closing period: nangate45 p2 (2 ns), gt2n p600 (600 ps).
 | Closing period | 2 ns quoted (1.75 ns meets timing with zero margin; 1.6 ns fails) | 600 ps (575 ps fails) |
 | Setup slack (flow report) | +0.04 ns, WNS/TNS 0 | +1.55 ps, WNS/TNS 0 |
 | Hold slack | +0.01 ns (routed SPEF) | +2.28 ps (estimated parasitics) |
-| Critical path at first failure | `u_csr_file.satp` -> `u_id_ex.pend2_data_out` (reg-to-reg) | `u_if_id.instr_out` -> `u_id_ex.pend2_data_out` (reg-to-reg) |
+| Critical path at first failure | `u_ex_mem.alu_result_out` -> `dmem_write_data` (output port, 1.6 ns) | `u_if_id.instr_out` -> `u_id_ex.pend2_data_out` (reg-to-reg) |
 | Router DRC | 0 | 0 |
 | Antenna | OpenROAD 0; KLayout deck 3 markers (2 x METAL8, 1 x METAL9) at both 20 ns and 2 ns (p2), no other violations; net identity at 2 ns not checked | OpenROAD 0; KLayout not run (ORFS ships no gt2n DRC deck) |
 | Synthesized area | 39,596.8 um^2 (20,172 cells) | 1,112.6 um^2 (24,526 cells) |
@@ -66,7 +93,7 @@ Each node at its own closing period: nangate45 p2 (2 ns), gt2n p600 (600 ps).
 | Timing-repair buffers | 1,828 cells, 1,608 um^2 (3.9%) | 3,555 cells, 69 um^2 (5.3%) |
 | Clock buffers + inverters | 1,024 cells, 1,129 um^2 (2.8%) | 1,386 cells, 55 um^2 (4.2%) |
 | Remaining cells (total minus the rows above) | 1,915 cells, 831 um^2 (2.0%) | 10,281 cells (8,580 are tap/endcap), 73 um^2 (5.6%) |
-| Raw clock skew (setup path) | ~10 ps (20 ns run) | ~26 ps |
+| Raw clock skew (setup path) | ~20 ps (20 ns run) | ~26 ps |
 | Final GDS | 20.7 MB (20.9 MB at 20 ns) | 46.7 MB |
 | Total signal wirelength (final route) | 426,495 um (20 ns run) | 96,271 um |
 | Routed metal area (length x LEF width, all nets incl. clock, no vias/PDN) | 41,427 um^2 (m2 9,910; m3 11,008; m4 7,064; m5 5,278; m6 3,941; m7 1,438; m8 1,328; m9 1,180; m10 280) | 1,419 um^2 (M2 447, M3 536, M4 175, M5 261) |
@@ -95,7 +122,7 @@ Flags overridden on the make command line (`VERILOG_TOP_PARAMS`). The two flags 
 | 2.2 ns | -0.00 ns (fails by <5 ps) | +0.01 ns | 44,784 um^2 | 0 |
 | 2.5 ns | +0.06 ns | +0.01 ns | 44,524 um^2 | 0 |
 
-- Closes at about 2.5 ns (2.3 and 2.4 ns not tried) versus 2.0 ns with the flags off: about 25% slower clock.
+- Closes at about 2.5 ns (2.3 and 2.4 ns not tried) versus 2.0 ns with the flags off: about 25% longer period.
 - Area: +9.2% at 2.5 ns (44,524 vs 40,781 um^2, fusion off) and +10.5% at 2.0 ns. Flops 3,295 -> 3,547 (+252, +1,289 um^2); combinational cells 13,746 -> 15,428.
 - Only the PPA cost is measured. The benefit (cycles) is not measured here.
 - Lockstep with these flags on (`FUSION=1 bash checks/compare.sh <demo.bin>`, `FUSION_EN=1 ISOL_EN=1` on both the original core and the ASIC wrapper, RTL boundary, `run/compare_f1`): 2M cycles, 30 output ports, 0 mismatches, `PASS demo_demand_paging`, counters identical to fusion-off (ITLB 3 / DTLB 63 / PTW 119). This checks wrapper vs original with the same flags; it is not a fusion-on vs fusion-off equivalence proof, and it is one workload. Gate-level, fusion on: routed `f2.5` (2.5 ns) netlist vs original core with `FUSION_EN=1 ISOL_EN=1`, 2M cycles, `PASS demo_demand_paging`, counters 3 / 63 / 119 (`run/compare_gl_f1_f2.5`).
@@ -165,7 +192,6 @@ Each node at its own closing point, fusion/isolation/branch-compare off.
 - Functional checks cover one workload (demand-paging demo) with fusion/isolation/branch-compare off. The gate-level run uses zero-delay cell models generated from the nangate45 liberty (`checks/lib2v.py`, 76 cells), so it checks logic equivalence of the routed netlist, not timing (no SDF). The CTS dummy-load inverters (`clkload*`) have unconnected outputs, which Verilator reports as PINMISSING warnings. Fusion-off gate-level was run on the nangate45 2 ns netlist and fusion-on on the 2.5 ns netlist; not run on gt2n or Sky130HD.
 - Memories are external ports, so memory area and timing are not included.
 - Routed metal area = sum of (final-route length x LEF default width) per layer. It excludes vias and the power grid, and ignores any wide-wire rules.
-- The gt2n "Other" cells (8,580 cells, 52 um^2) are not identified.
 
 ## Per-stage design area (OpenROAD `Design area` line at the end of each stage log, um^2)
 
