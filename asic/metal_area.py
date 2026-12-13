@@ -1,5 +1,6 @@
 import re
-P='/home/parallels/asic/src/OpenROAD-flow-scripts/flow/platforms/'
+import os
+P=os.path.expanduser('~/asic/src/OpenROAD-flow-scripts/flow/platforms/')
 def widths(lef):
     w={}; l=None
     for ln in open(lef):

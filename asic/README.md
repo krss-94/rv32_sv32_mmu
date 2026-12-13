@@ -125,15 +125,15 @@ Ratios: Sky130HD is 4.5x slower and 5.3x larger than nangate45; gt2n is 3.3x fas
 
 ## Layout figures (nangate45, 2 ns run, OpenROAD)
 
-![routed layout](figures/layout.png)
+![routed layout](figures/layout.jpg)
 
 *Routed layout. The large empty regions are unused core area (36% utilisation). Memories are external ports.*
 
-![placement density](figures/density.png)
+![placement density](figures/density.jpg)
 
 *Placement-density heat map (dark = empty, red = dense). This is placement density, not routing congestion.*
 
-![clock tree](figures/clock.png)
+![clock tree](figures/clock.jpg)
 
 *Clock nets.*
 
