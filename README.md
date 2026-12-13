@@ -10,9 +10,16 @@ A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table
 
 *Demo: an S-mode handler demand-pages 16 pages, then two U-mode accesses to kernel memory are killed. Verilator simulation of the core (not FPGA, FUSION_EN=0). The RTL and Spike UART logs are byte-identical (31 lines); that is a log comparison, not per-instruction lockstep. "Process killed" means the handler ends the U-mode run; there is no scheduler.*
 
+## Summary
+
+- **Lockstep vs Spike:** 5,000 program runs on the BRAM core with fusion (configs B/D/X/Y), 0 divergences.
+- **Formal:** all MMU blocks and 16 SVA assertions proved unbounded, under stated contracts.
+- **Mutation testing:** 12/12 planted system-level bugs caught.
+- **FPGA (Artix-7, Vivado):** BRAM core closes at 14 ns; fusion configs at 18 ns.
+
 ## Scorecard
 
-Regenerate and check every row against the files: `python3 scripts/print_scorecard.py` (19/19 rows OK when this README was written).
+Regenerate and check every row against the files: `python3 scripts/print_scorecard.py`.
 
 | What | Result | Source |
 |---|---|---|
@@ -69,7 +76,7 @@ make lockstep     # B11a vs Spike    (needs the patched core, Spike, riscv gcc)
 make randlock     # B11b random lockstep (hours; see scripts/run_b11b_full.sh)
 python3 scripts/print_scorecard.py
 ```
-Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` then the b11b Finding 1 patch (recipe in HANDOFF.md). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
+Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` (commands in [docs/core_patches.md](docs/core_patches.md); the Finding 1 fix is already in `rtl/mmu`). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
 
 ## Scope and known limits
 

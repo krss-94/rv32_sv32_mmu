@@ -13,3 +13,5 @@ fpga/runs/*/
 *.log
 sw/mmu/build/
 sw/mmu/build_ss/
+
+/build/
