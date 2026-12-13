@@ -1,6 +1,6 @@
 # rv32_sv32_mmu
 
-A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table walker, ASID, 4 MiB superpages, `sfence.vma`, Svade) retrofitted into a pipelined RV32IM core, checked in lockstep against Spike with paging on, formally proven in part, mutation-tested, and timed on Artix-7.
+A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table walker, ASID, 4 MiB superpages, `sfence.vma`, Svade) retrofitted into a pipelined RV32IM core, checked in lockstep against Spike with paging on, formally proven in part, mutation-tested, timed on Artix-7, and taken RTL-to-GDS with OpenROAD.
 
 [![ci](https://github.com/krss-94/rv32_sv32_mmu/actions/workflows/ci.yml/badge.svg)](https://github.com/krss-94/rv32_sv32_mmu/actions/workflows/ci.yml) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
@@ -16,6 +16,23 @@ A parameterized **RISC-V Sv32 MMU** (split I/D TLBs, 2-level hardware page-table
 - **Formal:** all MMU blocks and 16 SVA assertions proved unbounded, under stated contracts.
 - **Mutation testing:** 12/12 planted system-level bugs caught.
 - **FPGA (Artix-7, Vivado):** BRAM core closes at 14 ns; fusion configs at 18 ns.
+
+## ASIC: RTL to GDS
+
+Core + MMU through OpenROAD Flow Scripts. Full results and caveats: [asic/README.md](asic/README.md).
+
+<table>
+<tr><td width="50%" align="center"><a href="asic/figures/layout.jpg"><img src="asic/figures/layout.jpg" alt="Routed layout (nangate45, 2 ns)"></a><br><sub>Routed layout (nangate45, 2 ns)</sub></td><td width="50%" align="center"><a href="asic/figures/density.jpg"><img src="asic/figures/density.jpg" alt="Placement density"></a><br><sub>Placement density</sub></td></tr>
+<tr><td width="50%" align="center"><a href="asic/figures/clock.jpg"><img src="asic/figures/clock.jpg" alt="Clock tree"></a><br><sub>Clock tree</sub></td><td width="50%" align="center"><a href="asic/figures/module_montage.jpg"><img src="asic/figures/module_montage.jpg" alt="Placement by module (click to enlarge)"></a><br><sub>Placement by module (click to enlarge)</sub></td></tr>
+</table>
+
+| Platform | Closing period | Post-route area | Router DRC |
+|---|---|---|---|
+| nangate45 (academic 45 nm library) | 2 ns | 40,917 um^2 | 0 (KLayout flags 3 antenna markers) |
+| Sky130HD (open 130 nm PDK) | 9 ns | 217,970 um^2 | 0 |
+| gt2n (predictive 2 nm-class, not a real process) | 600 ps | 1,308 um^2 | 0 |
+
+Fusion and isolation off; memories are external ports. The routed nangate45 netlist passes a 2M-cycle lockstep against the RTL (one workload, zero-delay).
 
 ## Scorecard
 
@@ -77,10 +94,6 @@ make randlock     # B11b random lockstep (hours; see scripts/run_b11b_full.sh)
 python3 scripts/print_scorecard.py
 ```
 Set `CORE` to the core copy (env/env_b13.sh assumes `~/core_b11c`; the zip has it at `../core_b11c`). Core patches: clone `krss-94/riscv-fusion-isolation-pipeline` at `30fa157`, apply `rtl/core_patches/{b8b,b9a,b9b,b9c,b11c}` (commands in [docs/core_patches.md](docs/core_patches.md); the Finding 1 fix is already in `rtl/mmu`). BRAM variant: `rtl/core_patches/bram/bram_inference.diff`. Tools: Verilator 5.020, Yosys 0.33, sby b21f778, Spike d56c7ec, riscv64-unknown-elf-gcc 13.2, Vivado 2026.1 (env/versions.env).
-
-## ASIC flow
-
-RTL-to-GDS with OpenROAD on nangate45, Sky130HD and a predictive 2 nm-class platform (not a foundry process). Results, figures and caveats: [asic/README.md](asic/README.md).
 
 ## Scope and known limits
 
