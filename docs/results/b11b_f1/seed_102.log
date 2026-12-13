@@ -1,0 +1,10 @@
+== sim B_fusion_only: /tmp/lockstep_f1/core_B_fusion_only/ls_B_fusion_only md5 7e76ce93d9ffdac7de99f29ac70464fd
+== sim D_proposed: /tmp/lockstep_f1/core_D_proposed/ls_D_proposed md5 3d4ff6f5699e51092db5ab7a87ebdde9
+== sim X_fusion_isol_br: /tmp/lockstep_f1/core_X_fusion_isol_br/ls_X_fusion_isol_br md5 d6fd25120067d23b60b73973d778eafd
+== sim Y_fusion_br: /tmp/lockstep_f1/core_Y_fusion_br/ls_Y_fusion_br md5 bcc6b76f29e5ec9e8c6880d672dd09f0
+seed 102: programs=1000 PASS=1000 DIV=0 GENFAIL=0   (10275s)
+
+=== RANDOM LOCKSTEP SUMMARY ===
+programs=1000 PASS=1000 DIV=0 GENFAIL=0  events compared (Spike side, all streams)=68634757
+page-fault/ecall traps taken (Spike side), by cause: 2:2915, 8:420, 9:4769, 12:6312, 13:30435, 15:20759
+exit=0
