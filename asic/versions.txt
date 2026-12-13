@@ -1,0 +1,5 @@
+aarch64
+Yosys 0.71+230 (git sha1 f144d5186, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)
+7a07fa6 
+KLayout 0.28.16
+Python 3.12.3

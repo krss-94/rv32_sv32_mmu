@@ -1,0 +1,636 @@
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns max -911.56
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns max -37.78
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack max -37.78
+
+==========================================================================
+finish report_clock_min_period
+--------------------------------------------------------------------------
+clk period_min = 562.78 fmax = 1776.90
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock clk
+ 205.94 source latency u_mmu.u_dtlb.e_vpn[58]$_DFFE_PN0P_/CLK ^
+-182.62 target latency u_regfile.regs[29][0]$_DFFE_PP_/CLK ^
+  20.00 clock uncertainty
+   0.00 CRPR
+--------------
+  43.32 setup skew
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: dmem_word_rdata[20] (input port clocked by clk)
+Endpoint: mem_rdata_raw_d[20]$_DFFE_PN_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                         20.00   20.00 v input external delay
+     1    0.00    0.00    0.00   20.00 v dmem_word_rdata[20] (in)
+                                         dmem_word_rdata[20] (net)
+                  0.13    0.10   20.10 v hold12494/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.80   11.41   31.51 v hold12494/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net12478 (net)
+                  3.80    0.18   31.69 v hold11834/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.74   13.76   45.45 v hold11834/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11818 (net)
+                  3.74    0.18   45.62 v hold12495/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.76   13.75   59.37 v hold12495/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net12479 (net)
+                  3.76    0.18   59.55 v hold11693/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.93   13.95   73.51 v hold11693/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11677 (net)
+                  3.93    0.24   73.74 v hold12496/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.62   13.72   87.46 v hold12496/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net12480 (net)
+                  3.62    0.15   87.60 v hold11835/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    5.16   15.28  102.89 v hold11835/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11819 (net)
+                  5.17    0.42  103.31 v input4402/A (gt2_6t_buf_x1_w31_ulvt)
+     1    0.00    1.50    6.04  109.35 v input4402/Y (gt2_6t_buf_x1_w31_ulvt)
+                                         net4401 (net)
+                  1.50    0.12  109.47 v hold11836/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.48   11.94  121.41 v hold11836/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11820 (net)
+                  3.48    0.10  121.51 v hold11694/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.53   13.30  134.81 v hold11694/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11678 (net)
+                  3.53    0.12  134.93 v hold11837/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.40   13.20  148.13 v hold11837/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11821 (net)
+                  3.40    0.07  148.21 v _22019_/A (gt2_6t_nand3_x1_w13_hvt)
+     1    0.00    5.35   10.56  158.77 ^ _22019_/Y (gt2_6t_nand3_x1_w13_hvt)
+                                         _10634_ (net)
+                  5.35    0.23  159.00 ^ hold11838/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    4.07   15.05  174.05 ^ hold11838/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11822 (net)
+                  4.07    0.20  174.25 ^ _22020_/B (gt2_6t_oai21_x1_w13_hvt)
+     1    0.00    5.26   14.09  188.34 v _22020_/Y (gt2_6t_oai21_x1_w13_hvt)
+                                         _02719_ (net)
+                  5.26    0.06  188.40 v hold11839/A (gt2_6t_buf_x1_w13_hvt)
+     1    0.00    3.64   14.69  203.09 v hold11839/Y (gt2_6t_buf_x1_w13_hvt)
+                                         net11823 (net)
+                  3.64    0.08  203.18 v mem_rdata_raw_d[20]$_DFFE_PN_/D (gt2_6t_dffasync_x1_w31_lvt)
+                                203.18   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    0.00    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  4.32    3.54    3.54 ^ wire11158/A (gt2_6t_buf_x2_w13_lvt)
+     1    0.00    6.06   12.98   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+                                         net11142 (net)
+                  8.45    4.62   21.13 ^ wire11157/A (gt2_6t_buf_x1_w31_elvt)
+     1    0.00    5.95   10.02   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+                                         net11141 (net)
+                 13.16    9.04   40.19 ^ clkbuf_0_clk/A (gt2_6t_buf_x1_w31_lvt)
+     2    0.00    9.06   15.50   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_0_clk (net)
+                  9.86    3.05   58.74 ^ clkbuf_1_0_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.26   19.72   78.46 ^ clkbuf_1_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_1_0_0_clk (net)
+                  6.16    2.73   81.19 ^ clkbuf_2_0_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    4.34   16.38   97.57 ^ clkbuf_2_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_2_0_0_clk (net)
+                  5.05    2.45  100.01 ^ clkbuf_3_0_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.20   16.37  116.39 ^ clkbuf_3_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_3_0_0_clk (net)
+                  7.84    4.57  120.95 ^ clkbuf_4_1_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     4    0.00    7.79   21.63  142.58 ^ clkbuf_4_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_4_1_0_clk (net)
+                  8.33    2.22  144.81 ^ clkbuf_6_5__f_clk/A (gt2_6t_buf_x1_w31_lvt)
+    15    0.01   25.13   31.83  176.64 ^ clkbuf_6_5__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_6_5__leaf_clk (net)
+                 25.50    3.28  179.92 ^ clkbuf_leaf_704_clk/A (gt2_6t_buf_x2_w31_lvt)
+     5    0.00    7.17   17.02  196.94 ^ clkbuf_leaf_704_clk/Y (gt2_6t_buf_x2_w31_lvt)
+                                         clknet_leaf_704_clk (net)
+                  7.37    1.63  198.57 ^ mem_rdata_raw_d[20]$_DFFE_PN_/CLK (gt2_6t_dffasync_x1_w31_lvt)
+                          5.00  203.57   clock uncertainty
+                          0.00  203.57   clock reconvergence pessimism
+                         -0.70  202.87   library hold time
+                                202.87   data required time
+-----------------------------------------------------------------------------
+                                202.87   data required time
+                               -203.18   data arrival time
+-----------------------------------------------------------------------------
+                                  0.31   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: u_ex_mem.alu_result_out[16]$_DFFE_PN0N_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: dmem_write_data[21] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    0.00    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  4.32    3.54    3.54 ^ wire11158/A (gt2_6t_buf_x2_w13_lvt)
+     1    0.00    6.06   12.98   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+                                         net11142 (net)
+                  8.45    4.62   21.13 ^ wire11157/A (gt2_6t_buf_x1_w31_elvt)
+     1    0.00    5.95   10.02   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+                                         net11141 (net)
+                 13.16    9.04   40.19 ^ clkbuf_0_clk/A (gt2_6t_buf_x1_w31_lvt)
+     2    0.00    9.06   15.50   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_0_clk (net)
+                  9.92    3.18   58.87 ^ clkbuf_1_1_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.27   19.76   78.63 ^ clkbuf_1_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_1_1_0_clk (net)
+                  6.18    2.75   81.38 ^ clkbuf_2_3_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    4.32   16.37   97.75 ^ clkbuf_2_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_2_3_0_clk (net)
+                  5.01    2.41  100.16 ^ clkbuf_3_7_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.21   16.35  116.51 ^ clkbuf_3_7_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_3_7_0_clk (net)
+                  7.81    4.52  121.04 ^ clkbuf_4_14_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     4    0.00    7.46   21.17  142.21 ^ clkbuf_4_14_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_4_14_0_clk (net)
+                  8.11    2.40  144.61 ^ clkbuf_6_57__f_clk/A (gt2_6t_buf_x1_w31_lvt)
+    12    0.01   22.98   29.71  174.32 ^ clkbuf_6_57__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_6_57__leaf_clk (net)
+                 23.33    2.98  177.31 ^ clkbuf_leaf_312_clk/A (gt2_6t_buf_x2_w31_lvt)
+     5    0.00    7.06   16.70  194.00 ^ clkbuf_leaf_312_clk/Y (gt2_6t_buf_x2_w31_lvt)
+                                         clknet_leaf_312_clk (net)
+                  7.13    1.01  195.01 ^ u_ex_mem.alu_result_out[16]$_DFFE_PN0N_/CLK (gt2_6t_dffasync_x1_w31_elvt)
+     2    0.00   10.06   25.80  220.81 v u_ex_mem.alu_result_out[16]$_DFFE_PN0N_/Q (gt2_6t_dffasync_x1_w31_elvt)
+                                         net4649 (net)
+                 10.06    0.89  221.70 v place11027/A (gt2_6t_buf_x6_w31_elvt)
+     3    0.00    2.99   10.19  231.89 v place11027/Y (gt2_6t_buf_x6_w31_elvt)
+                                         net11011 (net)
+                  4.66    3.46  235.35 v rebuffer11177/A (gt2_6t_buf_x6_w31_elvt)
+     3    0.00    2.76    8.45  243.80 v rebuffer11177/Y (gt2_6t_buf_x6_w31_elvt)
+                                         net11161 (net)
+                  3.00    1.56  245.35 v _34577_/B (gt2_6t_xnor2_x1_w31_elvt)
+     1    0.00    5.85    5.54  250.89 ^ _34577_/Y (gt2_6t_xnor2_x1_w31_elvt)
+                                         _18232_ (net)
+                  5.85    0.21  251.10 ^ _34599_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.34    7.69  258.80 ^ _34599_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         _18234_ (net)
+                  2.34    0.12  258.91 ^ _34633_/A (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00    6.50    8.39  267.30 v _34633_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _18237_ (net)
+                  6.51    0.47  267.77 v _36888_/A3 (gt2_6t_oai31_x1_w31_elvt)
+     4    0.00   10.69   13.84  281.61 ^ _36888_/Y (gt2_6t_oai31_x1_w31_elvt)
+                                         _18440_ (net)
+                 11.03    2.62  284.24 ^ _37321_/A (gt2_6t_nand3_x1_w31_elvt)
+     4    0.00   10.13   12.64  296.88 v _37321_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _18479_ (net)
+                 10.13    0.59  297.47 v _37421_/A (gt2_6t_and3_x1_w31_elvt)
+     1    0.00    2.11    8.04  305.52 v _37421_/Y (gt2_6t_and3_x1_w31_elvt)
+                                         _18488_ (net)
+                  2.11    0.15  305.67 v _37454_/B (gt2_6t_aoi211_x1_w31_elvt)
+     2    0.00    8.43    8.07  313.73 ^ _37454_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _18491_ (net)
+                  8.45    1.00  314.74 ^ _37521_/B (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00    5.74    8.20  322.94 v _37521_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _18497_ (net)
+                  5.75    0.74  323.68 v rebuffer11165/A (gt2_6t_buf_x1_w31_elvt)
+     2    0.00    2.89    7.30  330.98 v rebuffer11165/Y (gt2_6t_buf_x1_w31_elvt)
+                                         net11149 (net)
+                  2.89    0.28  331.26 v _37532_/B1 (gt2_6t_oai33_x1_w31_elvt)
+     1    0.00    8.92   11.81  343.07 ^ _37532_/Y (gt2_6t_oai33_x1_w31_elvt)
+                                         _18498_ (net)
+                  8.98    1.96  345.04 ^ _37598_/A2 (gt2_6t_ao21_x1_w31_elvt)
+     2    0.00    6.43   13.33  358.36 ^ _37598_/Y (gt2_6t_ao21_x1_w31_elvt)
+                                         _18504_ (net)
+                  6.63    1.25  359.61 ^ _32382_/B (gt2_6t_nor2_x4_w31_elvt)
+     2    0.00    9.42    3.97  363.57 v _32382_/Y (gt2_6t_nor2_x4_w31_elvt)
+                                         _19915_ (net)
+                  9.83    4.67  368.24 v _32393_/C (gt2_6t_aoi211_x1_w31_elvt)
+     3    0.00   15.97   15.91  384.15 ^ _32393_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _19916_ (net)
+                 16.69    4.92  389.07 ^ _32493_/B (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00   10.34   11.80  400.86 v _32493_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _19925_ (net)
+                 10.34    0.18  401.05 v rebuffer11159/A (gt2_6t_buf_x3_w31_elvt)
+     4    0.00    3.37   10.80  411.84 v rebuffer11159/Y (gt2_6t_buf_x3_w31_elvt)
+                                         net11143 (net)
+                  3.52    1.44  413.29 v _33339_/A (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00   10.76   10.39  423.67 ^ _33339_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _20020_ (net)
+                 10.76    0.77  424.44 ^ rebuffer11169/A (gt2_6t_buf_x2_w31_elvt)
+     4    0.00    3.23    9.32  433.76 ^ rebuffer11169/Y (gt2_6t_buf_x2_w31_elvt)
+                                         net11153 (net)
+                  3.28    0.89  434.65 ^ _32976_/A2 (gt2_6t_aoi211_x1_w31_elvt)
+     1    0.00   11.46    5.71  440.36 v _32976_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _17762_ (net)
+                 11.46    0.13  440.49 v _32977_/B (gt2_6t_aoi21_x1_w31_elvt)
+     2    0.00   13.68    8.68  449.17 ^ _32977_/Y (gt2_6t_aoi21_x1_w31_elvt)
+                                         _17763_ (net)
+                 13.68    0.51  449.68 ^ _32978_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.70    9.17  458.85 ^ _32978_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         net5088 (net)
+                  2.70    0.33  459.18 ^ output5104/A (gt2_6t_buf_x1_w31_elvt)
+     1    0.00    1.17    4.74  463.91 ^ output5104/Y (gt2_6t_buf_x1_w31_elvt)
+                                         dmem_write_data[21] (net)
+                  1.17    0.11  464.03 ^ dmem_write_data[21] (out)
+                                464.03   data arrival time
+
+                        525.00  525.00   clock clk (rise edge)
+                          0.00  525.00   clock network delay (propagated)
+                        -20.00  505.00   clock uncertainty
+                          0.00  505.00   clock reconvergence pessimism
+                        -78.75  426.25   output external delay
+                                426.25   data required time
+-----------------------------------------------------------------------------
+                                426.25   data required time
+                               -464.03   data arrival time
+-----------------------------------------------------------------------------
+                                -37.78   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: u_ex_mem.alu_result_out[16]$_DFFE_PN0N_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: dmem_write_data[21] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    0.00    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  4.32    3.54    3.54 ^ wire11158/A (gt2_6t_buf_x2_w13_lvt)
+     1    0.00    6.06   12.98   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+                                         net11142 (net)
+                  8.45    4.62   21.13 ^ wire11157/A (gt2_6t_buf_x1_w31_elvt)
+     1    0.00    5.95   10.02   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+                                         net11141 (net)
+                 13.16    9.04   40.19 ^ clkbuf_0_clk/A (gt2_6t_buf_x1_w31_lvt)
+     2    0.00    9.06   15.50   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_0_clk (net)
+                  9.92    3.18   58.87 ^ clkbuf_1_1_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.27   19.76   78.63 ^ clkbuf_1_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_1_1_0_clk (net)
+                  6.18    2.75   81.38 ^ clkbuf_2_3_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    4.32   16.37   97.75 ^ clkbuf_2_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_2_3_0_clk (net)
+                  5.01    2.41  100.16 ^ clkbuf_3_7_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     2    0.00    5.21   16.35  116.51 ^ clkbuf_3_7_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_3_7_0_clk (net)
+                  7.81    4.52  121.04 ^ clkbuf_4_14_0_clk/A (gt2_6t_buf_x3_w31_hvt)
+     4    0.00    7.46   21.17  142.21 ^ clkbuf_4_14_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+                                         clknet_4_14_0_clk (net)
+                  8.11    2.40  144.61 ^ clkbuf_6_57__f_clk/A (gt2_6t_buf_x1_w31_lvt)
+    12    0.01   22.98   29.71  174.32 ^ clkbuf_6_57__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+                                         clknet_6_57__leaf_clk (net)
+                 23.33    2.98  177.31 ^ clkbuf_leaf_312_clk/A (gt2_6t_buf_x2_w31_lvt)
+     5    0.00    7.06   16.70  194.00 ^ clkbuf_leaf_312_clk/Y (gt2_6t_buf_x2_w31_lvt)
+                                         clknet_leaf_312_clk (net)
+                  7.13    1.01  195.01 ^ u_ex_mem.alu_result_out[16]$_DFFE_PN0N_/CLK (gt2_6t_dffasync_x1_w31_elvt)
+     2    0.00   10.06   25.80  220.81 v u_ex_mem.alu_result_out[16]$_DFFE_PN0N_/Q (gt2_6t_dffasync_x1_w31_elvt)
+                                         net4649 (net)
+                 10.06    0.89  221.70 v place11027/A (gt2_6t_buf_x6_w31_elvt)
+     3    0.00    2.99   10.19  231.89 v place11027/Y (gt2_6t_buf_x6_w31_elvt)
+                                         net11011 (net)
+                  4.66    3.46  235.35 v rebuffer11177/A (gt2_6t_buf_x6_w31_elvt)
+     3    0.00    2.76    8.45  243.80 v rebuffer11177/Y (gt2_6t_buf_x6_w31_elvt)
+                                         net11161 (net)
+                  3.00    1.56  245.35 v _34577_/B (gt2_6t_xnor2_x1_w31_elvt)
+     1    0.00    5.85    5.54  250.89 ^ _34577_/Y (gt2_6t_xnor2_x1_w31_elvt)
+                                         _18232_ (net)
+                  5.85    0.21  251.10 ^ _34599_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.34    7.69  258.80 ^ _34599_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         _18234_ (net)
+                  2.34    0.12  258.91 ^ _34633_/A (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00    6.50    8.39  267.30 v _34633_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _18237_ (net)
+                  6.51    0.47  267.77 v _36888_/A3 (gt2_6t_oai31_x1_w31_elvt)
+     4    0.00   10.69   13.84  281.61 ^ _36888_/Y (gt2_6t_oai31_x1_w31_elvt)
+                                         _18440_ (net)
+                 11.03    2.62  284.24 ^ _37321_/A (gt2_6t_nand3_x1_w31_elvt)
+     4    0.00   10.13   12.64  296.88 v _37321_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _18479_ (net)
+                 10.13    0.59  297.47 v _37421_/A (gt2_6t_and3_x1_w31_elvt)
+     1    0.00    2.11    8.04  305.52 v _37421_/Y (gt2_6t_and3_x1_w31_elvt)
+                                         _18488_ (net)
+                  2.11    0.15  305.67 v _37454_/B (gt2_6t_aoi211_x1_w31_elvt)
+     2    0.00    8.43    8.07  313.73 ^ _37454_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _18491_ (net)
+                  8.45    1.00  314.74 ^ _37521_/B (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00    5.74    8.20  322.94 v _37521_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _18497_ (net)
+                  5.75    0.74  323.68 v rebuffer11165/A (gt2_6t_buf_x1_w31_elvt)
+     2    0.00    2.89    7.30  330.98 v rebuffer11165/Y (gt2_6t_buf_x1_w31_elvt)
+                                         net11149 (net)
+                  2.89    0.28  331.26 v _37532_/B1 (gt2_6t_oai33_x1_w31_elvt)
+     1    0.00    8.92   11.81  343.07 ^ _37532_/Y (gt2_6t_oai33_x1_w31_elvt)
+                                         _18498_ (net)
+                  8.98    1.96  345.04 ^ _37598_/A2 (gt2_6t_ao21_x1_w31_elvt)
+     2    0.00    6.43   13.33  358.36 ^ _37598_/Y (gt2_6t_ao21_x1_w31_elvt)
+                                         _18504_ (net)
+                  6.63    1.25  359.61 ^ _32382_/B (gt2_6t_nor2_x4_w31_elvt)
+     2    0.00    9.42    3.97  363.57 v _32382_/Y (gt2_6t_nor2_x4_w31_elvt)
+                                         _19915_ (net)
+                  9.83    4.67  368.24 v _32393_/C (gt2_6t_aoi211_x1_w31_elvt)
+     3    0.00   15.97   15.91  384.15 ^ _32393_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _19916_ (net)
+                 16.69    4.92  389.07 ^ _32493_/B (gt2_6t_nand3_x1_w31_elvt)
+     2    0.00   10.34   11.80  400.86 v _32493_/Y (gt2_6t_nand3_x1_w31_elvt)
+                                         _19925_ (net)
+                 10.34    0.18  401.05 v rebuffer11159/A (gt2_6t_buf_x3_w31_elvt)
+     4    0.00    3.37   10.80  411.84 v rebuffer11159/Y (gt2_6t_buf_x3_w31_elvt)
+                                         net11143 (net)
+                  3.52    1.44  413.29 v _33339_/A (gt2_6t_nor3_x1_w31_elvt)
+     3    0.00   10.76   10.39  423.67 ^ _33339_/Y (gt2_6t_nor3_x1_w31_elvt)
+                                         _20020_ (net)
+                 10.76    0.77  424.44 ^ rebuffer11169/A (gt2_6t_buf_x2_w31_elvt)
+     4    0.00    3.23    9.32  433.76 ^ rebuffer11169/Y (gt2_6t_buf_x2_w31_elvt)
+                                         net11153 (net)
+                  3.28    0.89  434.65 ^ _32976_/A2 (gt2_6t_aoi211_x1_w31_elvt)
+     1    0.00   11.46    5.71  440.36 v _32976_/Y (gt2_6t_aoi211_x1_w31_elvt)
+                                         _17762_ (net)
+                 11.46    0.13  440.49 v _32977_/B (gt2_6t_aoi21_x1_w31_elvt)
+     2    0.00   13.68    8.68  449.17 ^ _32977_/Y (gt2_6t_aoi21_x1_w31_elvt)
+                                         _17763_ (net)
+                 13.68    0.51  449.68 ^ _32978_/B (gt2_6t_and2_x1_w31_elvt)
+     1    0.00    2.70    9.17  458.85 ^ _32978_/Y (gt2_6t_and2_x1_w31_elvt)
+                                         net5088 (net)
+                  2.70    0.33  459.18 ^ output5104/A (gt2_6t_buf_x1_w31_elvt)
+     1    0.00    1.17    4.74  463.91 ^ output5104/Y (gt2_6t_buf_x1_w31_elvt)
+                                         dmem_write_data[21] (net)
+                  1.17    0.11  464.03 ^ dmem_write_data[21] (out)
+                                464.03   data arrival time
+
+                        525.00  525.00   clock clk (rise edge)
+                          0.00  525.00   clock network delay (propagated)
+                        -20.00  505.00   clock uncertainty
+                          0.00  505.00   clock reconvergence pessimism
+                        -78.75  426.25   output external delay
+                                426.25   data required time
+-----------------------------------------------------------------------------
+                                426.25   data required time
+                               -464.03   data arrival time
+-----------------------------------------------------------------------------
+                                -37.78   slack (VIOLATED)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+863.5297241210938
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+1000.0
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.8635
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+0.06331956386566162
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+0.06871999800205231
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.9214
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 44
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+finish report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_id_ex.rs2_addr_out[2]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ex_mem.muldiv_result_out[0]$_DFFE_PN0N_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+  16.51   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+  14.64   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+  24.54   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  22.77   78.46 ^ clkbuf_1_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.11   97.57 ^ clkbuf_2_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.28  116.85 ^ clkbuf_3_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  24.02  140.87 ^ clkbuf_4_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  28.73  169.60 ^ clkbuf_6_13__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  18.99  188.59 ^ clkbuf_leaf_668_clk/Y (gt2_6t_buf_x2_w31_lvt)
+   1.15  189.74 ^ u_id_ex.rs2_addr_out[2]$_DFFE_PN0P_/CLK (gt2_6t_dffasync_x1_w31_elvt)
+  20.16  209.90 ^ u_id_ex.rs2_addr_out[2]$_DFFE_PN0P_/Q (gt2_6t_dffasync_x1_w31_elvt)
+  10.81  220.71 ^ rebuffer11360/Y (gt2_6t_buf_x1_w31_elvt)
+   9.47  230.18 ^ place10918/Y (gt2_6t_buf_x1_w31_ulvt)
+  70.05  300.23 v _38199_/Y (gt2_6t_nor2_x1_w13_hvt)
+  18.07  318.30 ^ _38210_/Y (gt2_6t_nand3_x1_w13_elvt)
+   9.10  327.39 v _33439_/Y (gt2_6t_nor3_x1_w31_elvt)
+  47.04  374.44 v place10331/Y (gt2_6t_buf_x1_w31_ulvt)
+  30.78  405.22 ^ _22183_/Y (gt2_6t_aoi22_x1_w13_hvt)
+  32.24  437.46 v _22191_/Y (gt2_6t_nand3_x1_w13_hvt)
+  16.33  453.79 ^ _22192_/Y (gt2_6t_aoi21_x1_w13_hvt)
+  35.29  489.08 ^ _22194_/Y (gt2_6t_oa21_x1_w13_hvt)
+  38.12  527.20 v _22197_/Y (gt2_6t_aoi211_x1_w13_hvt)
+  47.94  575.14 ^ _22198_/Y (gt2_6t_aoi21_x1_w13_hvt)
+  62.48  637.62 v _24169_/Y (gt2_6t_oai211_x1_w13_hvt)
+  41.24  678.86 v _24171_/Y (gt2_6t_oa21_x1_w13_hvt)
+   0.15  679.02 v u_ex_mem.muldiv_result_out[0]$_DFFE_PN0N_/D (gt2_6t_dffasync_x1_w31_lvt)
+         679.02   data arrival time
+
+ 525.00  525.00   clock clk (rise edge)
+   0.00  525.00   clock source latency
+   0.00  525.00 ^ clk (in)
+  16.51  541.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+  14.64  556.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+  24.54  580.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  22.77  603.46 ^ clkbuf_1_0_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.19  622.65 ^ clkbuf_2_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.52  642.17 ^ clkbuf_3_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  22.74  664.91 ^ clkbuf_4_6_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  29.75  694.66 ^ clkbuf_6_24__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  18.84  713.50 ^ clkbuf_leaf_660_clk/Y (gt2_6t_buf_x2_w31_lvt)
+   1.71  715.21 ^ u_ex_mem.muldiv_result_out[0]$_DFFE_PN0N_/CLK (gt2_6t_dffasync_x1_w31_lvt)
+ -20.00  695.21   clock uncertainty
+   0.00  695.21   clock reconvergence pessimism
+  -6.82  688.39   library setup time
+         688.39   data required time
+---------------------------------------------------------
+         688.39   data required time
+        -679.02   data arrival time
+---------------------------------------------------------
+           9.37   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: u_muldiv.state[3]$_DFF_PN0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_muldiv.done$_DFF_PN0_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+  16.51   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+  14.64   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+  24.54   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  22.94   78.63 ^ clkbuf_1_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.12   97.75 ^ clkbuf_2_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.04  116.79 ^ clkbuf_3_6_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  24.19  140.98 ^ clkbuf_4_12_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  32.94  173.92 ^ clkbuf_6_50__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  19.62  193.54 ^ clkbuf_leaf_302_clk/Y (gt2_6t_buf_x2_w31_lvt)
+   1.04  194.58 ^ u_muldiv.state[3]$_DFF_PN0_/CLK (gt2_6t_dffasync_x1_w31_lvt)
+  19.52  214.10 ^ u_muldiv.state[3]$_DFF_PN0_/Q (gt2_6t_dffasync_x1_w31_lvt)
+   0.78  214.88 ^ u_muldiv.done$_DFF_PN0_/D (gt2_6t_dffasync_x1_w31_lvt)
+         214.88   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+  16.51   16.51 ^ wire11158/Y (gt2_6t_buf_x2_w13_lvt)
+  14.64   31.16 ^ wire11157/Y (gt2_6t_buf_x1_w31_elvt)
+  24.54   55.69 ^ clkbuf_0_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  22.94   78.63 ^ clkbuf_1_1_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.12   97.75 ^ clkbuf_2_3_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  19.04  116.79 ^ clkbuf_3_6_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  24.19  140.98 ^ clkbuf_4_12_0_clk/Y (gt2_6t_buf_x3_w31_hvt)
+  32.94  173.92 ^ clkbuf_6_50__f_clk/Y (gt2_6t_buf_x1_w31_lvt)
+  20.00  193.91 ^ clkbuf_leaf_301_clk/Y (gt2_6t_buf_x2_w31_lvt)
+   0.90  194.82 ^ u_muldiv.done$_DFF_PN0_/CLK (gt2_6t_dffasync_x1_w31_lvt)
+   5.00  199.82   clock uncertainty
+   0.00  199.82   clock reconvergence pessimism
+   5.47  205.29   library hold time
+         205.29   data required time
+---------------------------------------------------------
+         205.29   data required time
+        -214.88   data arrival time
+---------------------------------------------------------
+           9.59   slack (MET)
+
+
+
+==========================================================================
+finish critical path target clock latency max path
+--------------------------------------------------------------------------
+192.5746
+
+==========================================================================
+finish critical path target clock latency min path
+--------------------------------------------------------------------------
+198.5692
+
+==========================================================================
+finish critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+464.0272
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+-37.7772
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+-8.141161
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             6.50e-03   1.56e-04   1.34e-04   6.79e-03  43.1%
+Combinational          7.02e-04   1.42e-03   4.57e-04   2.58e-03  16.4%
+Clock                  2.41e-03   3.94e-03   3.93e-05   6.39e-03  40.5%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  9.61e-03   5.51e-03   6.31e-04   1.58e-02 100.0%
+                          61.0%      35.0%       4.0%
